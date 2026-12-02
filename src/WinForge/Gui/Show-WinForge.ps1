@@ -28,7 +28,9 @@ namespace __NS__ {
         public string Category { get { return _cat; } set { _cat = value; Raise("Category"); } }
         public string RiskText { get { return _risk; } set { _risk = value; Raise("RiskText"); } }
         public string Meta { get { return _meta; } set { _meta = value; Raise("Meta"); } }
-        public bool Selected { get { return _selected; } set { if (_selected != value) { _selected = value; Raise("Selected"); } } }
+        public bool Selected { get { return _selected; } set { if (_selected != value) { _selected = value; Raise("Selected"); var h = SelectedChanged; if (h != null) h(this, EventArgs.Empty); } } }
+        // En skupen dogodek samo ob spremembi izbire: PowerShell se tako ne kliče ob vsaki spremembi besedila ali stanja.
+        public static event EventHandler SelectedChanged;
         public bool Selectable { get { return _selectable; } set { _selectable = value; Raise("Selectable"); } }
         public string Status { get { return _status; } set { _status = value; Raise("Status"); } }
         public string StatusKey { get { return _statusKey; } set { _statusKey = value; Raise("StatusKey"); } }
@@ -47,40 +49,105 @@ namespace __NS__ {
     }
     // "Masonry" razporeditev: vsak element gre v trenutno najkrajši stolpec,
     // širina stolpcev se prilagodi razpoložljivemu prostoru - brez praznin pod krajšimi skupinami.
+    // Če je SpanTall vklopljen, gre skupina, ki je sama višja od povprečne višine stolpca
+    // (npr. 26 nadzornih plošč), pod ostale čez celotno širino - sicer bi en stolpec štrlel daleč pod ostale.
     public class MasonryPanel : System.Windows.Controls.Panel {
         public double MinColumnWidth = 250;
         public double Gap = 12;
+        public bool SpanTall = false;
+        private bool[] _span = new bool[0];
         private int Columns(double width) { return Math.Max(1, (int)Math.Floor((width + Gap) / (MinColumnWidth + Gap))); }
         private static int Shortest(double[] h) { int i = 0; for (int k = 1; k < h.Length; k++) if (h[k] < h[i] - 0.5) i = k; return i; }
+        private bool IsSpan(int k) { return k < _span.Length && _span[k]; }
+        // Razporedi otroke; če arrange == true, jih tudi postavi. Vrne skupno višino.
+        private double Layout(double width, bool arrange) {
+            int cols = Columns(width);
+            double colW = (width - Gap * (cols - 1)) / cols;
+            double[] h = new double[cols];
+            for (int k = 0; k < InternalChildren.Count; k++) {
+                System.Windows.UIElement c = InternalChildren[k];
+                if (IsSpan(k)) continue;
+                if (c.DesiredSize.Height <= 0) { if (arrange) c.Arrange(new System.Windows.Rect(0, 0, 0, 0)); continue; }
+                int i = Shortest(h);
+                if (arrange) c.Arrange(new System.Windows.Rect(i * (colW + Gap), h[i], colW, c.DesiredSize.Height));
+                h[i] += c.DesiredSize.Height + Gap;
+            }
+            double y = 0; foreach (double v in h) if (v > y) y = v;
+            for (int k = 0; k < InternalChildren.Count; k++) {
+                if (!IsSpan(k)) continue;
+                System.Windows.UIElement c = InternalChildren[k];
+                if (c.DesiredSize.Height <= 0) { if (arrange) c.Arrange(new System.Windows.Rect(0, 0, 0, 0)); continue; }
+                if (arrange) c.Arrange(new System.Windows.Rect(0, y, width, c.DesiredSize.Height));
+                y += c.DesiredSize.Height + Gap;
+            }
+            return Math.Max(0, y - Gap);
+        }
         protected override System.Windows.Size MeasureOverride(System.Windows.Size available) {
             double width = double.IsInfinity(available.Width) ? 1000 : available.Width;
             int cols = Columns(width);
             double colW = (width - Gap * (cols - 1)) / cols;
-            double[] h = new double[cols];
+            int n = InternalChildren.Count;
+            _span = new bool[n];
+            double total = 0; int visible = 0;
             foreach (System.Windows.UIElement c in InternalChildren) {
                 c.Measure(new System.Windows.Size(colW, double.PositiveInfinity));
-                if (c.DesiredSize.Height <= 0) continue;
-                int i = Shortest(h);
-                h[i] += c.DesiredSize.Height + Gap;
+                if (c.DesiredSize.Height > 0) { total += c.DesiredSize.Height + Gap; visible++; }
             }
-            double max = 0; foreach (double v in h) if (v > max) max = v;
-            return new System.Windows.Size(width, Math.Max(0, max - Gap));
+            if (SpanTall && cols > 1 && visible > 1) {
+                double ideal = total / cols;
+                for (int k = 0; k < n; k++) {
+                    System.Windows.UIElement c = InternalChildren[k];
+                    if (c.DesiredSize.Height > ideal) { _span[k] = true; c.Measure(new System.Windows.Size(width, double.PositiveInfinity)); }
+                }
+            }
+            return new System.Windows.Size(width, Layout(width, false));
         }
         protected override System.Windows.Size ArrangeOverride(System.Windows.Size final) {
-            int cols = Columns(final.Width);
-            double colW = (final.Width - Gap * (cols - 1)) / cols;
-            double[] h = new double[cols];
-            foreach (System.Windows.UIElement c in InternalChildren) {
-                if (c.DesiredSize.Height <= 0) { c.Arrange(new System.Windows.Rect(0, 0, 0, 0)); continue; }
-                int i = Shortest(h);
-                c.Arrange(new System.Windows.Rect(i * (colW + Gap), h[i], colW, c.DesiredSize.Height));
-                h[i] += c.DesiredSize.Height + Gap;
-            }
+            Layout(final.Width, true);
             return final;
         }
     }
+    // Pogled Gumbi: skupine kategorij; previsoka skupina se raztegne čez vso širino.
+    public class GroupMasonryPanel : MasonryPanel { public GroupMasonryPanel() { SpanTall = true; } }
     // Širši stolpci za kartice z informacijami o sistemu.
     public class WideMasonryPanel : MasonryPanel { public WideMasonryPanel() { MinColumnWidth = 440; Gap = 14; } }
+    // Gumbi znotraj skupine: v ozkem stolpcu en pod drugim, v široki (raztegnjeni) skupini v več stolpcih.
+    public class TileGrid : System.Windows.Controls.Panel {
+        public double MinItemWidth = 300;
+        public double HGap = 8;
+        private int Columns(double width) { return double.IsInfinity(width) ? 1 : Math.Max(1, (int)Math.Floor((width + HGap) / (MinItemWidth + HGap))); }
+        private double Layout(double width, bool arrange) {
+            int cols = Columns(width);
+            double itemW = double.IsInfinity(width) ? double.PositiveInfinity : (width - HGap * (cols - 1)) / cols;
+            double y = 0;
+            int n = InternalChildren.Count;
+            for (int start = 0; start < n; start += cols) {
+                double rowH = 0;
+                for (int k = start; k < Math.Min(n, start + cols); k++) { double dh = InternalChildren[k].DesiredSize.Height; if (dh > rowH) rowH = dh; }
+                if (arrange) {
+                    for (int k = start; k < Math.Min(n, start + cols); k++)
+                        InternalChildren[k].Arrange(new System.Windows.Rect((k - start) * (itemW + HGap), y, itemW, rowH));
+                }
+                y += rowH;
+            }
+            return y;
+        }
+        protected override System.Windows.Size MeasureOverride(System.Windows.Size available) {
+            int cols = Columns(available.Width);
+            double itemW = double.IsInfinity(available.Width) ? double.PositiveInfinity : (available.Width - HGap * (cols - 1)) / cols;
+            double maxW = 0;
+            foreach (System.Windows.UIElement c in InternalChildren) {
+                c.Measure(new System.Windows.Size(itemW, double.PositiveInfinity));
+                if (c.DesiredSize.Width > maxW) maxW = c.DesiredSize.Width;
+            }
+            double w = double.IsInfinity(available.Width) ? maxW : available.Width;
+            return new System.Windows.Size(w, Layout(available.Width, false));
+        }
+        protected override System.Windows.Size ArrangeOverride(System.Windows.Size final) {
+            Layout(final.Width, true);
+            return final;
+        }
+    }
 }
 '@
     $sha = [Security.Cryptography.SHA1]::Create()
@@ -94,6 +161,8 @@ namespace __NS__ {
     $script:NativeType = "$ns.Native" -as [type]
     $script:MasonryType = "$ns.MasonryPanel" -as [type]
     $script:WideMasonryType = "$ns.WideMasonryPanel" -as [type]
+    $script:GroupMasonryType = "$ns.GroupMasonryPanel" -as [type]
+    $script:TileGridType = "$ns.TileGrid" -as [type]
 }
 
 function Test-WFIsItem($Object) { $null -ne $Object -and $script:ItemType.IsInstanceOfType($Object) }
@@ -187,7 +256,11 @@ function Get-WFItemMeta {
             if (-not $pkg) { $pkg = '-' }
             '{0}: {1}  ·  {2}' -f $script:Settings.source, $pkg, (Get-WFProp $Entry 'publisher' '')
         }
-        'Tweaks'  { (@($Entry.actions) | Group-Object type | ForEach-Object { '{0}: {1}' -f (tr "act.$($_.Name)"), $_.Count }) -join '  ·  ' }
+        'Tweaks'  {
+            $n = [ordered]@{}
+            foreach ($a in @($Entry.actions)) { $t = [string]$a.type; if ($n.Contains($t)) { $n[$t]++ } else { $n[$t] = 1 } }
+            (@(foreach ($t in $n.Keys) { '{0}: {1}' -f (Get-WFRawString "act.$t"), $n[$t] })) -join '  ·  '
+        }
         'Debloat' { $Entry.id }
         'Repairs' { Get-WFProp $Entry 'command' '' }
     }
@@ -215,7 +288,7 @@ function Update-WFItemStatusText {
             if ($code -eq 'Installed') { $textKey = 'st.Present' }
         }
     }
-    $Item.Status = tr $textKey
+    $Item.Status = Get-WFRawString $textKey
     $Item.StatusKey = $key
 }
 
@@ -227,13 +300,54 @@ function Set-WFItemStatus {
 
 function Update-WFItemText {
     param($Item)
-    $e = $script:CatalogById[$Item.Kind][$Item.Id]
-    $Item.Name = Get-WFText $e.name
-    $Item.Description = Get-WFText $e.description
-    $Item.Category = tr "cat.$($e.category)"
-    $Item.RiskText = if ($Item.Risk) { tr "risk.$($Item.Risk)" } else { '' }
-    $Item.Meta = Get-WFItemMeta $Item.Kind $e
-    Update-WFItemStatusText $Item
+    Update-WFItemTexts @($Item)
+}
+
+function Update-WFItemTexts {
+    <# Besedila (ime, opis, kategorija, tveganje, meta, stanje) za več elementov hkrati.
+       Vse je v eni zanki brez klicev funkcij za vsak element: klic funkcije v PowerShellu stane
+       ~0,4 ms, kar je pri ~450 elementih ob zagonu in menjavi jezika pomenilo več sekund. #>
+    param([object[]]$Items, [switch]$Fresh)
+    if (-not $script:Strings) { Initialize-WFStrings }
+    $lang = $script:Lang
+    $str = $script:Strings[$lang]; $en = $script:Strings['en']
+    $settingsVar = Get-Variable -Name Settings -Scope Script -ErrorAction SilentlyContinue
+    $source = if ($settingsVar -and $settingsVar.Value) { $settingsVar.Value.source } else { 'winget' }
+    $checking = $str['st.Checking']; if ($null -eq $checking) { $checking = $en['st.Checking'] }
+    foreach ($Item in $Items) {
+        $e = $script:CatalogById[$Item.Kind][$Item.Id]
+        $ep = $e.PSObject.Properties   # strogi način: neobvezna polja beremo prek Properties
+        foreach ($f in 'name', 'description') {
+            $q = $ep[$f]; $v = if ($q) { $q.Value } else { $null }; $t = ''
+            if ($v -is [string]) { $t = $v }
+            elseif ($null -ne $v) {
+                foreach ($l in $lang, 'en', 'sl') { $q = $v.PSObject.Properties[$l]; if ($q -and $q.Value) { $t = $q.Value; break } }
+            }
+            if ($f -eq 'name') { $Item.Name = [string]$t } else { $Item.Description = [string]$t }
+        }
+        $k = "cat.$($e.category)"; $t = $str[$k]; if ($null -eq $t) { $t = $en[$k] }; if ($null -eq $t) { $t = $k }
+        $Item.Category = $t
+        if ($Item.Risk) { $k = "risk.$($Item.Risk)"; $t = $str[$k]; if ($null -eq $t) { $t = $en[$k] }; if ($null -eq $t) { $t = $k }; $Item.RiskText = $t }
+        else { $Item.RiskText = '' }
+        switch ($Item.Kind) {
+            'Apps' {
+                $pkg = if ($source -eq 'choco') { if ($ep['choco']) { [string]$e.choco } else { '' } } elseif ($ep['winget']) { [string]$e.winget } else { $e.id }
+                if (-not $pkg) { $pkg = '-' }
+                $Item.Meta = '{0}: {1}  ·  {2}' -f $source, $pkg, $(if ($ep['publisher']) { [string]$e.publisher } else { '' })
+            }
+            'Tweaks' {
+                $n = [ordered]@{}
+                foreach ($a in @($e.actions)) { $ty = [string]$a.type; if ($n.Contains($ty)) { $n[$ty]++ } else { $n[$ty] = 1 } }
+                $Item.Meta = (@(foreach ($ty in $n.Keys) { $k = "act.$ty"; $t = $str[$k]; if ($null -eq $t) { $t = $en[$k] }; if ($null -eq $t) { $t = $ty }; '{0}: {1}' -f $t, $n[$ty] })) -join '  ·  '
+            }
+            'Debloat' { $Item.Meta = $e.id }
+            'Repairs' { $Item.Meta = if ($ep['command']) { [string]$e.command } else { '' } }
+        }
+        # Stanje: ob ustvarjanju je vedno "Preverjam" ali prazno - brez klica funkcije.
+        if ($Fresh -and -not $Item.StatusCode) { $Item.Status = ''; $Item.StatusKey = 'na' }
+        elseif ($Fresh -and $Item.StatusCode -eq 'Checking') { $Item.Status = $checking; $Item.StatusKey = 'na' }
+        else { Update-WFItemStatusText $Item }
+    }
 }
 
 # Ikone (Segoe MDL2 Assets) za klasične plošče, po cilju "open" iz repairs.json.
@@ -252,24 +366,27 @@ function New-WFGuiItems {
     param([string]$Kind)
     $col = [Activator]::CreateInstance([System.Collections.ObjectModel.ObservableCollection`1].MakeGenericType($script:ItemType))
     $script:CatalogById[$Kind] = @{}
+    $list = New-Object System.Collections.Generic.List[object]
+    $status = if ($Kind -eq 'Repairs') { '' } else { 'Checking' }
     foreach ($c in Get-WFCatalog -Kind $Kind) {
         $script:CatalogById[$Kind][$c.id] = $c
         $i = [Activator]::CreateInstance($script:ItemType)
         $i.Kind = $Kind; $i.Id = $c.id
-        $i.Risk = [string](Get-WFProp $c 'risk' '')
-        $i.Recommended = [bool](Get-WFProp $c 'recommended' $false)
-        $i.StatusCode = if ($Kind -eq 'Repairs') { '' } else { 'Checking' }
-        $openTarget = if ($Kind -eq 'Repairs') { [string](Get-WFProp $c 'open' '') } else { '' }
+        $p = $c.PSObject.Properties
+        $i.Risk = if ($p['risk']) { [string]$c.risk } else { '' }
+        $i.Recommended = [bool]($p['recommended'] -and $c.recommended)
+        $i.StatusCode = $status
+        $openTarget = if ($Kind -eq 'Repairs' -and $p['open']) { [string]$c.open } else { '' }
         if ($openTarget) {
             # Plošče niso izbira, ampak gumbi: brez potrditvenega polja, z ikono; klik jih odpre.
             $i.Selectable = $false; $i.IsAction = $true
             $glyph = if ($script:PanelIcons.ContainsKey($openTarget)) { $script:PanelIcons[$openTarget] } else { 0xE8A7 }
             $i.Icon = [string][char]$glyph
         }
-        Update-WFItemText $i
-        $i.add_PropertyChanged({ param($s, $e) if ($e.PropertyName -eq 'Selected') { Update-WFSelCount } })
-        $col.Add($i)
+        $list.Add($i)
     }
+    Update-WFItemTexts $list.ToArray() -Fresh
+    foreach ($i in $list) { $col.Add($i) }
     , $col
 }
 
@@ -295,7 +412,17 @@ function Test-WFFilter {
     $false
 }
 
-function Update-WFViews { foreach ($v in $script:Views.Values) { $v.Refresh() }; Update-WFSelectAllButton }
+function Update-WFViews {
+    <# Osveži samo pogled trenutne strani (ostali se osvežijo ob preklopu nanje). Filter v PowerShellu se
+       uporabi le, ko je kaj filtrirano - sicer bi se za vsak element ob vsakem osveževanju klical skript. #>
+    if ($script:Views.ContainsKey($script:Page)) {
+        $v = $script:Views[$script:Page]
+        $needed = $script:StatusFilter -ne 'all' -or $script:CategoryFilter -or $script:FilterText
+        $want = if ($needed) { $script:FilterPredicate } else { $null }
+        if ($v.Filter -ne $want) { $v.Filter = $want } else { $v.Refresh() }
+    }
+    Update-WFSelectAllButton
+}
 
 function Set-WFStatusFilter {
     param([string]$Filter)
@@ -312,7 +439,9 @@ function Test-WFEssential {
 function Get-WFVisibleCandidates {
     <# Prikazani elementi, ki jih je smiselno izbrati (izbirni in še ne uveljavljeni/nameščeni). #>
     if (-not $script:Views.ContainsKey($script:Page)) { return @() }
-    @($script:Views[$script:Page] | Where-Object { $_.Selectable -and $_.StatusKey -ne 'good' })
+    $list = New-Object System.Collections.Generic.List[object]
+    foreach ($i in $script:Views[$script:Page]) { if ($i.Selectable -and $i.StatusKey -ne 'good') { $list.Add($i) } }
+    , $list.ToArray()
 }
 
 function Select-WFVisible {
@@ -345,17 +474,22 @@ function Update-WFStatusCounts {
     <# Števila v seznamu "Prikaži" (osvežijo se ob odprtju, po osvežitvi stanja in ob izbiri). #>
     $ui = $script:UI
     if (-not $script:Items.ContainsKey($script:Page)) { return }
-    $items = @($script:Items[$script:Page])
+    # Vsa števila v enem prehodu (cevovodi Where-Object so pri stotinah elementov opazno počasni).
+    $c = @{ all = 0; selected = 0; done = 0; updates = 0; todo = 0; recommended = 0; essential = 0 }
+    $cat = $script:CatalogById[$script:Page]
+    foreach ($i in $script:Items[$script:Page]) {
+        $c.all++
+        if ($i.Selected) { $c.selected++ }
+        $k = $i.StatusKey
+        if ($k -eq 'good' -or $k -eq 'update') { $c.done++ }
+        if ($k -eq 'update') { $c.updates++ }
+        if ($k -eq 'none' -or $k -eq 'partial') { $c.todo++ }
+        if ($i.Recommended) { $c.recommended++ }
+        $e = $cat[$i.Id]
+        if ($e.PSObject.Properties['essential'] -and $e.essential) { $c.essential++ }
+    }
     foreach ($ci in $ui.StatusCombo.Items) {
-        $n = switch ([string]$ci.Tag) {
-            'all'         { $items.Count }
-            'selected'    { @($items | Where-Object { $_.Selected }).Count }
-            'done'        { @($items | Where-Object { $_.StatusKey -in 'good', 'update' }).Count }
-            'updates'     { @($items | Where-Object { $_.StatusKey -eq 'update' }).Count }
-            'todo'        { @($items | Where-Object { $_.StatusKey -in 'none', 'partial' }).Count }
-            'recommended' { @($items | Where-Object { $_.Recommended }).Count }
-            'essential'   { @($items | Where-Object { Test-WFEssential $_ }).Count }
-        }
+        $n = $c[[string]$ci.Tag]
         $label = ([string]$ci.Content) -replace '\s+\(\d+\)$', ''
         $ci.Content = '{0}  ({1})' -f $label, $n
     }
@@ -375,8 +509,15 @@ function Update-WFFilterBar {
     $opts.Add(@('selected', (tr 'ui.filter.selected')))
     if ($labels.ContainsKey($page)) { $opts.Add(@('done', (tr $labels[$page][0]))); $opts.Add(@('todo', (tr $labels[$page][1]))) }
     if ($page -eq 'Apps') { $opts.Add(@('updates', (tr 'ui.filter.updates'))) }
-    if (@($script:Items[$page] | Where-Object { Test-WFEssential $_ }).Count) { $opts.Add(@('essential', (tr 'ui.filter.essential'))) }
-    if (@($script:Items[$page] | Where-Object { $_.Recommended }).Count) { $opts.Add(@('recommended', (tr 'ui.filter.recommended'))) }
+    $hasEssential = $false; $hasRecommended = $false
+    foreach ($i in $script:Items[$page]) {
+        if ($i.Recommended) { $hasRecommended = $true }
+        $e = $script:CatalogById[$page][$i.Id]
+        if ($e.PSObject.Properties['essential'] -and $e.essential) { $hasEssential = $true }
+        if ($hasEssential -and $hasRecommended) { break }
+    }
+    if ($hasEssential) { $opts.Add(@('essential', (tr 'ui.filter.essential'))) }
+    if ($hasRecommended) { $opts.Add(@('recommended', (tr 'ui.filter.recommended'))) }
     $script:UpdatingCats = $true
     try {
         $ui.StatusCombo.Items.Clear()
@@ -420,12 +561,13 @@ function Update-WFFilterBar {
 }
 
 function Get-WFSelection {
-    @{
-        Apps    = @($script:Items.Apps    | Where-Object { $_.Selected } | ForEach-Object { $_.Id })
-        Tweaks  = @($script:Items.Tweaks  | Where-Object { $_.Selected } | ForEach-Object { $_.Id })
-        Debloat = @($script:Items.Debloat | Where-Object { $_.Selected } | ForEach-Object { $_.Id })
-        Repairs = @($script:Items.Repairs | Where-Object { $_.Selected } | ForEach-Object { $_.Id })
+    $sel = @{}
+    foreach ($k in 'Apps', 'Tweaks', 'Debloat', 'Repairs') {
+        $ids = New-Object System.Collections.Generic.List[string]
+        foreach ($i in $script:Items[$k]) { if ($i.Selected) { $ids.Add($i.Id) } }
+        $sel[$k] = $ids.ToArray()
     }
+    $sel
 }
 
 function Update-WFSelCount {
@@ -491,8 +633,12 @@ function Set-WFUiLanguage {
     $res = $script:UI.Window.Resources
     $strings = Get-WFUiStrings
     foreach ($k in $strings.Keys) { if ($k.StartsWith('ui.')) { $res[$k] = [string]$strings[$k] } }
-    foreach ($kind in $script:TabKinds) { foreach ($i in $script:Items[$kind]) { Update-WFItemText $i } }
-    foreach ($v in $script:Views.Values) { $v.Refresh() }
+    # Besedila elementov le, če so v drugem jeziku (ob zagonu so že izrisana v pravem).
+    if ($script:ItemsLang -ne $Lang) {
+        foreach ($kind in $script:TabKinds) { Update-WFItemTexts @($script:Items[$kind]) }
+        $script:ItemsLang = $Lang
+        foreach ($v in $script:Views.Values) { $v.Refresh() }
+    }
     Update-WFPageHeader
     Update-WFFilterBar
     Update-WFSignature
@@ -541,7 +687,12 @@ function Set-WFSource {
     $script:AppStatus = $null
     $script:AppUpdates = @{}
     $script:AppsChecked = $false
-    foreach ($i in $script:Items.Apps) { $i.Meta = Get-WFItemMeta 'Apps' $script:CatalogById.Apps[$i.Id]; Set-WFItemStatus $i 'Checking' }
+    # Ob zagonu so elementi že pripravljeni za ta vir - ponovni izris le ob dejanski menjavi.
+    if ($script:ItemsSource -ne $Source) {
+        foreach ($i in $script:Items.Apps) { $i.Meta = Get-WFItemMeta 'Apps' $script:CatalogById.Apps[$i.Id] }
+        $script:ItemsSource = $Source
+    }
+    foreach ($i in $script:Items.Apps) { if ($i.StatusCode -ne 'Checking') { Set-WFItemStatus $i 'Checking' } }
     Update-WFChocoBanner
     if ($script:DetailItem -and $script:DetailItem.Kind -eq 'Apps') { Show-WFDetail $script:DetailItem }
     if ($script:Started) { Start-WFRefresh }
@@ -1025,7 +1176,11 @@ function Format-WFPlanText {
     $lines -join "`n"
 }
 
-function Get-WFPlanResult { param($Res) @($Res | Where-Object { $_ -and $_.PSObject.Properties['Change'] }) }
+function Get-WFPlanResult {
+    # Vejica: tudi seznam z eno samo spremembo ostane seznam (sicer ga PowerShell razpakira in .Count v strogem načinu ne obstaja).
+    param($Res)
+    , @($Res | Where-Object { $_ -and $_.PSObject.Properties['Change'] })
+}
 #endregion
 
 function Show-WinForge {
@@ -1062,7 +1217,8 @@ function Show-WinForge {
         if (Test-Path $ico) { $win.Icon = [Windows.Media.Imaging.BitmapFrame]::Create((New-Object Uri $ico)) }
     } catch { }
     # Pogled z gumbi: skupine v "masonry" stolpcih (tip je dinamičen, zato ga nastavimo v kodi).
-    $ui.TileList.GroupStyle[0].Panel = New-Object Windows.Controls.ItemsPanelTemplate (New-Object Windows.FrameworkElementFactory $script:MasonryType)
+    $ui.TileList.GroupStyle[0].Panel = New-Object Windows.Controls.ItemsPanelTemplate (New-Object Windows.FrameworkElementFactory $script:GroupMasonryType)
+    $ui.TileList.ItemsPanel = New-Object Windows.Controls.ItemsPanelTemplate (New-Object Windows.FrameworkElementFactory $script:TileGridType)
     $ui.SysList.ItemsPanel = New-Object Windows.Controls.ItemsPanelTemplate (New-Object Windows.FrameworkElementFactory $script:WideMasonryType)
 
     $script:UI = $ui
@@ -1096,14 +1252,19 @@ function Show-WinForge {
     Set-WFLanguage $script:Settings.lang
     $script:Items = @{}
     $script:Views = @{}
+    $script:FilterPredicate = [Predicate[object]] { param($o) Test-WFFilter $o }
     foreach ($k in $script:TabKinds) {
         $col = New-WFGuiItems $k
         $script:Items[$k] = $col
         $view = [Windows.Data.CollectionViewSource]::GetDefaultView($col)
         $view.GroupDescriptions.Add((New-Object Windows.Data.PropertyGroupDescription 'Category'))
-        $view.Filter = [Predicate[object]] { param($o) Test-WFFilter $o }
-        $script:Views[$k] = $view
+        $script:Views[$k] = $view   # filter se doda šele, ko je potreben (Update-WFViews)
     }
+    $script:ItemsLang = Get-WFLanguage
+    $script:ItemsSource = $script:Settings.source
+    # Število izbranih: en dogodek ob spremembi izbire (namesto obravnave na vsakem elementu).
+    $script:SelHandler = [EventHandler] { Update-WFSelCount }
+    $script:ItemType::add_SelectedChanged($script:SelHandler)
 
     # Podpis avtorja (branding.json)
     $script:Branding = Get-WFBranding
@@ -1255,7 +1416,7 @@ function Show-WinForge {
     $ui.BtnPlan.Add_Click({
         Start-WFJob -Work $script:JobScripts.Plan -Params (Get-WFJobParams) -BusyText (tr 'ui.btn.plan') -OnDone {
             param($res)
-            $plan = Get-WFPlanResult $res
+            $plan = @(Get-WFPlanResult $res)
             if ($plan.Count -eq 0) { Write-WFUiLog (tr 'log.planNone'); return }
             Write-WFUiLog (tr 'log.planHeader' $plan.Count)
             foreach ($x in $plan) { Write-WFUiLog (tr 'log.planLine' "@kind.$($x.Kind)" $x.NameRef $x.ChangeRef) }
@@ -1269,7 +1430,7 @@ function Show-WinForge {
         }
         Start-WFJob -Work $script:JobScripts.Plan -Params (Get-WFJobParams) -BusyText (tr 'ui.btn.plan') -OnDone {
             param($res)
-            $plan = Get-WFPlanResult $res
+            $plan = @(Get-WFPlanResult $res)
             if ($plan.Count -eq 0) { Write-WFUiLog (tr 'log.noChanges'); return }
             $msg = tr 'msg.confirmApply' $plan.Count (Format-WFPlanText $plan 25)
             $ans = [Windows.MessageBox]::Show($script:UI.Window, $msg, (tr 'msg.confirmTitle'), 'YesNo', 'Question')
@@ -1366,6 +1527,7 @@ function Show-WinForge {
         [void]$win.ShowDialog()
     } finally {
         $timer.Stop()
+        try { $script:ItemType::remove_SelectedChanged($script:SelHandler) } catch { }
         $global:WFLogQueue = $null
         if ($script:CurrentJob) { try { $script:CurrentJob.PS.Stop() } catch { } }
     }

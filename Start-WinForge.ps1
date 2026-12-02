@@ -38,7 +38,8 @@ if ($CreateShortcut) {
         $lnk.IconLocation = "$icon,0"
         $lnk.Description = 'WinForge - Made by Marko Kosednar'
         $lnk.Save()
-        Write-Host "Bližnjica: $(Join-Path $dir 'WinForge.lnk')" -ForegroundColor Green
+        $label = if ([Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName -eq 'sl') { 'Bližnjica' } else { 'Shortcut' }
+        Write-Host "${label}: $(Join-Path $dir 'WinForge.lnk')" -ForegroundColor Green
     }
     return
 }

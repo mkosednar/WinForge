@@ -44,6 +44,15 @@ function Get-WFString {
 }
 Set-Alias -Name tr -Value Get-WFString
 
+function Get-WFRawString {
+    <# Hiter prevod ključa brez argumentov in brez zapisa za dnevnik (za izris stotin elementov). #>
+    param([string]$Key)
+    if (-not $script:Strings) { Initialize-WFStrings }
+    $s = $script:Strings[$script:Lang][$Key]
+    if ($null -eq $s) { $s = $script:Strings['en'][$Key] }
+    if ($null -eq $s) { $Key } else { $s }
+}
+
 function Resolve-WFTextArg {
     param($Value)
     if ($Value -isnot [string] -or -not $Value.StartsWith('@')) { return $Value }

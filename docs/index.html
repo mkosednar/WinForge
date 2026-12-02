@@ -6,59 +6,86 @@
 <title>WinForge – varno nastavljanje Windows</title>
 <meta name="description" content="WinForge: varna, pregledna in povratna alternativa WinUtil. Aplikacije (winget/Chocolatey), nastavitve, debloat in popravila s predogledom in razveljavitvijo.">
 <meta name="author" content="Marko Kosednar">
+<meta name="theme-color" content="#0c110e">
+<script>/* tema in jezik kot na kosednar.eu (isti ključi v localStorage), nastavljeno pred izrisom */try{var p=JSON.parse(localStorage.getItem("/.__palette")||"null");document.documentElement.setAttribute("data-md-color-scheme",p&&p.color&&p.color.scheme==="default"?"default":"slate");var l=localStorage.getItem("lang")||localStorage.getItem("wf-lang");if(l==="sl"||l==="en")document.documentElement.lang=l}catch(e){document.documentElement.setAttribute("data-md-color-scheme","slate")}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <meta property="og:title" content="WinForge">
 <meta property="og:description" content="Safe, transparent and reversible Windows setup – made by Marko Kosednar">
 <meta property="og:image" content="screenshot.png">
 <style>
-  :root { --bg:#0f1115; --side:#0b0d11; --surface:#171a21; --surface2:#1f232c; --border:#2a2f3a; --text:#e8eaf0; --muted:#9aa3b2; --accent:#5b8cff; --accent2:#a855f7; --good:#4ade80; }
+  /* Barve in ozadje domene kosednar.eu: luna (temna, terminal zelena) in sonce (svetla, papir + zelena) */
+  :root, html[data-md-color-scheme="slate"] {
+    --bg:#080b09; --surface:#0f1511; --surface2:#131b16; --border:rgba(61,220,132,.17); --text:#d5ded7; --muted:#7d8c80;
+    --accent:#3ddc84; --accent2:#22d3ee; --accent-rgb:61,220,132; --on-accent:#04130a; --link:#58e698; --shadow:rgba(0,0,0,.55);
+  }
+  html[data-md-color-scheme="default"] {
+    --bg:#f5f7f3; --surface:#ffffff; --surface2:#eaeee8; --border:rgba(15,120,70,.22); --text:#14201a; --muted:#5a6a60;
+    --accent:#0f9d58; --accent2:#0e8a7a; --accent-rgb:15,157,88; --on-accent:#ffffff; --link:#0b7a44; --shadow:rgba(20,32,26,.18);
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-  a { color: var(--accent); text-decoration: none; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; overflow-x:clip; transition: background-color .2s, color .2s; }
+  /* rahle vodoravne črte kot na kosednar.eu (samo temna tema) */
+  html[data-md-color-scheme="slate"] body::after { content:""; position:fixed; inset:0; z-index:50; pointer-events:none; opacity:.18;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.5) 0 1px, transparent 1px 3px); }
+  a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:18px 0; gap:12px; }
   .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; }
   .brand img { width:36px; height:36px; }
+  .tools { display:flex; align-items:center; gap:10px; }
   .lang button { background:var(--surface); color:var(--muted); border:1px solid var(--border); padding:6px 12px; cursor:pointer; font:inherit; }
   .lang button:first-child { border-radius:8px 0 0 8px; } .lang button:last-child { border-radius:0 8px 8px 0; }
-  .lang button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
-  .hero { text-align:center; padding:48px 0 28px; }
+  .lang button.on { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .hbtn { display:inline-grid; place-items:center; width:36px; height:36px; border:1px solid var(--border); border-radius:50%; background:transparent; color:var(--text); cursor:pointer; }
+  .hbtn:hover { background:rgba(var(--accent-rgb),.12); border-color:var(--accent); }
+  .hbtn svg { width:20px; height:20px; fill:currentColor; }
+  .hbtn .sun { display:none; } html[data-md-color-scheme="default"] .hbtn .sun { display:block; } html[data-md-color-scheme="default"] .hbtn .moon { display:none; }
+  /* Ozadje uvoda: zelen sij in mreža kot na kosednar.eu */
+  .hero { position:relative; text-align:center; padding:48px 0 28px; isolation:isolate; }
+  .hero::before { content:""; position:absolute; inset:-120px -50vw 0; z-index:-1;
+    background: radial-gradient(55% 50% at 50% 0%, rgba(var(--accent-rgb),.2), transparent 70%),
+                linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 80% at 50% 10%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 60% 80% at 50% 10%, #000 30%, transparent 75%); }
   .hero img.logo { width:88px; height:88px; }
   h1 { font-size:46px; margin:14px 0 6px; letter-spacing:-.5px; }
   .tag { font-size:19px; color:var(--muted); max-width:760px; margin:0 auto 26px; }
   .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:600; border:1px solid var(--border); background:var(--surface2); color:var(--text); }
-  .btn.primary { background:linear-gradient(90deg,var(--accent),var(--accent2)); border:0; color:#fff; }
-  .btn:hover { text-decoration:none; filter:brightness(1.08); }
-  .shot { margin:34px auto 10px; border-radius:14px; border:1px solid var(--border); box-shadow:0 20px 60px rgba(0,0,0,.45); max-width:100%; display:block; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn:hover { text-decoration:none; border-color:var(--accent); }
+  .btn.primary:hover { filter:brightness(1.08); }
+  .shot { margin:34px auto 10px; border-radius:14px; border:1px solid var(--border); box-shadow:0 20px 60px var(--shadow); max-width:100%; display:block; }
   h2 { font-size:28px; margin:56px 0 18px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
   .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; }
   .card h3 { margin:0 0 6px; font-size:16px; color:var(--accent); }
   .card p { margin:0; color:var(--muted); font-size:14.5px; }
-  pre { background:#0a0c10; border:1px solid var(--border); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:13.5px; color:#c9d1de; }
+  /* Bloki kode so v obeh temah temni (kot na kosednar.eu) */
+  pre { background:#0a0f0c; border:1px solid rgba(61,220,132,.17); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:13.5px; color:#d5ded7; }
   code { font-family: Consolas, "Cascadia Mono", monospace; }
-  .steps { counter-reset: s; list-style:none; padding:0; }
-  .steps li { counter-increment:s; position:relative; padding-left:44px; margin:14px 0; }
-  .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%; background:var(--surface2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent); }
   .note { color:var(--muted); font-size:14px; }
   table { width:100%; border-collapse:collapse; font-size:14.5px; }
   td, th { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
   footer { margin:70px 0 30px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:14px; }
   .sig { font-weight:600; }
-  [data-en] { display:none; }
-  html[lang="en"] [data-sl] { display:none; } html[lang="en"] [data-en] { display:revert; }
+  html:not([lang="en"]) [data-en], html[lang="en"] [data-sl] { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { body::after { display:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand"><img src="winforge.png" alt=""> WinForge</div>
-    <div class="lang"><button id="bSl" class="on" onclick="setLang('sl')">SL</button><button id="bEn" onclick="setLang('en')">EN</button></div>
+    <div class="tools">
+      <div class="lang"><button id="bSl" class="on" onclick="setLang('sl')">SL</button><button id="bEn" onclick="setLang('en')">EN</button></div>
+      <button class="hbtn" onclick="toggleTheme()" title="Tema / Theme" aria-label="Tema / Theme"><svg class="moon" viewBox="0 0 24 24"><path d="M17.75 4.09 15.22 6.03l.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3 3.19.09m3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95 2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31Z"/></svg><svg class="sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5c-.84 0-1.65.15-2.39.42L12 2M3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29L3.34 7m.02 10 1.76-3.77a7.13 7.13 0 0 0 2.38 4.14L3.36 17M20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15l4.15.36m-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29L20.64 17M12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44L12 22Z"/></svg></button>
+    </div>
   </header>
 
   <section class="hero">
@@ -69,8 +96,8 @@
       <span data-en>Safe, transparent and reversible Windows setup. Apps, tweaks, debloat and repairs – every change has a preview and can be undone.</span>
     </p>
     <div class="btns">
-      <a class="btn primary" id="dl" href="#"><span data-sl>Prenesi WinForge</span><span data-en>Download WinForge</span></a>
-      <a class="btn" href="#install"><span data-sl>Namestitev</span><span data-en>Install</span></a>
+      <a class="btn primary" href="#install"><span data-sl>Zaženi WinForge</span><span data-en>Run WinForge</span></a>
+      <a class="btn" id="dl" href="#"><span data-sl>Prenesi ZIP</span><span data-en>Download ZIP</span></a>
       <a class="btn" id="gh" href="#">GitHub</a>
     </div>
     <img class="shot" src="screenshot.png" alt="WinForge" width="1280" height="800">
@@ -80,21 +107,24 @@
   <div class="grid">
     <div class="card"><h3><span data-sl>Najprej predogled</span><span data-en>Preview first</span></h3><p><span data-sl>Vidiš vsako vrednost registra, storitev ali paket, ki se bo spremenil – preden se karkoli zgodi.</span><span data-en>See every registry value, service or package that will change – before anything happens.</span></p></div>
     <div class="card"><h3><span data-sl>Razveljavitev z enim klikom</span><span data-en>One-click undo</span></h3><p><span data-sl>Pred vsako spremembo se shrani natančno prejšnje stanje; Zgodovina ga povrne.</span><span data-en>The exact previous state is saved before every change; History restores it.</span></p></div>
-    <div class="card"><h3><span data-sl>Preverjena namestitev</span><span data-en>Verified install</span></h3><p><span data-sl>Tudi kratki ukaz najprej preveri SHA256 (in podpis) uradne izdaje – WinForge nato teče iz preverjenih lokalnih datotek.</span><span data-en>Even the one-liner first verifies the SHA256 (and signature) of the official release – WinForge then runs from verified local files.</span></p></div>
+    <div class="card"><h3><span data-sl>Preverjena namestitev</span><span data-en>Verified install</span></h3><p><span data-sl>Tudi kratki ukaz najprej preveri SHA256 (in podpis) uradne izdaje – WinForge nato teče iz preverjenih datotek.</span><span data-en>Even the one-liner first verifies the SHA256 (and signature) of the official release – WinForge then runs from verified files.</span></p></div>
+    <div class="card"><h3><span data-sl>Brez sledi pri uporabniku</span><span data-en>No traces on user PCs</span></h3><p><span data-sl>Privzeto teče brez namestitve in bližnjic – po zaprtju na računalniku ne ostane nič.</span><span data-en>By default it runs without installing or shortcuts – nothing stays on the PC after it closes.</span></p></div>
     <div class="card"><h3><span data-sl>293 aplikacij</span><span data-en>293 apps</span></h3><p><span data-sl>winget ali Chocolatey, z izdajateljem, moderacijo in preverjanjem SHA256/podpisa. Posodobitve z enim klikom.</span><span data-en>winget or Chocolatey, with publisher, moderation and SHA256/signature checks. One-click updates.</span></p></div>
     <div class="card"><h3><span data-sl>84 nastavitev</span><span data-en>84 tweaks</span></h3><p><span data-sl>Zasebnost, zmogljivost, videz, DNS, napajanje, Windows funkcije, varnost – vse povratno.</span><span data-en>Privacy, performance, appearance, DNS, power, Windows features, security – all reversible.</span></p></div>
-    <div class="card"><h3><span data-sl>Za podjetja</span><span data-en>Enterprise ready</span></h3><p><span data-sl>VPN, oddaljena podpora, gonilniki, IT orodja, profili v JSON in ukazna vrstica za avtomatizacijo.</span><span data-en>VPN, remote support, drivers, IT tools, JSON profiles and a command line for automation.</span></p></div>
+    <div class="card"><h3><span data-sl>Za podjetja</span><span data-en>Enterprise ready</span></h3><p><span data-sl>VPN, oddaljena podpora, gonilniki, IT orodja, WSUS, profili v JSON in ukazna vrstica za avtomatizacijo.</span><span data-en>VPN, remote support, drivers, IT tools, WSUS, JSON profiles and a command line for automation.</span></p></div>
   </div>
 
   <h2 id="install"><span data-sl>Namestitev</span><span data-en>Install</span></h2>
-  <p><span data-sl>Odpri <b>PowerShell</b> in zaženi:</span><span data-en>Open <b>PowerShell</b> and run:</span></p>
-  <pre><code id="cmd2"></code></pre>
-  <p class="note"><span data-sl>Ukaz prenese uradno izdajo z GitHuba, preveri SHA256 (in podpis), jo namesti v tvojo uporabniško mapo, ustvari bližnjico in zažene WinForge.</span><span data-en>The command downloads the official release from GitHub, verifies SHA256 (and the signature), installs it into your user folder, creates a shortcut and starts WinForge.</span></p>
+  <p><span data-sl>Odpri <b>PowerShell</b> (po možnosti kot skrbnik) in zaženi:</span><span data-en>Open <b>PowerShell</b> (preferably as administrator) and run:</span></p>
+  <pre><code id="cmdRun"></code></pre>
+  <p class="note"><span data-sl>Ukaz prenese uradno izdajo z GitHuba, preveri SHA256 (in podpis) in WinForge zažene <b>brez namestitve</b> – po zaprtju se začasne datoteke pobrišejo, bližnjic ni.</span><span data-en>The command downloads the official release from GitHub, verifies SHA256 (and the signature) and runs WinForge <b>without installing</b> – temporary files are removed when it closes, no shortcuts.</span></p>
+  <p><span data-sl><b>Trajna namestitev</b> na lasten računalnik (<code>%LOCALAPPDATA%\WinForge</code>), z <code>-Shortcut</code> še bližnjici:</span><span data-en><b>Install permanently</b> on your own PC (<code>%LOCALAPPDATA%\WinForge</code>), add <code>-Shortcut</code> for shortcuts:</span></p>
+  <pre><code id="cmdInstall"></code></pre>
   <p><span data-sl><b>Najprej pregled</b> – skripto shrani, preglej in nato zaženi:</span><span data-en><b>Review first</b> – save the script, read it, then run it:</span></p>
-  <pre><code id="cmd1"></code></pre>
+  <pre><code id="cmdReview"></code></pre>
   <p><span data-sl><b>Ročno</b> – prenesi <b>WinForge.zip</b>, preveri kontrolno vsoto (primerjaj z <code>WinForge.zip.sha256</code>), razširi in dvoklikni <code>Start-WinForge.cmd</code>:</span><span data-en><b>Manually</b> – download <b>WinForge.zip</b>, verify the checksum (compare with <code>WinForge.zip.sha256</code>), extract and double-click <code>Start-WinForge.cmd</code>:</span></p>
-  <pre><code>(Get-FileHash .\WinForge.zip -Algorithm SHA256).Hash
-.\Start-WinForge.ps1 -CreateShortcut</code></pre>
+  <pre><code>(Get-FileHash .\WinForge.zip -Algorithm SHA256).Hash</code></pre>
+
   <h2><span data-sl>Kaj je namerno izpuščeno</span><span data-en>Deliberately left out</span></h2>
   <table>
     <tr><th><span data-sl>Možnost</span><span data-en>Option</span></th><th><span data-sl>Zakaj</span><span data-en>Why</span></th></tr>
@@ -104,7 +134,7 @@
 
   <footer>
     <div class="sig"><span data-sl>Izdelal Marko Kosednar · Sistemski inženir</span><span data-en>Made by Marko Kosednar · System Engineer</span></div>
-    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a></div>
+    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a> · <a href="https://www.kosednar.eu/">kosednar.eu</a></div>
   </footer>
 </div>
 <script>
@@ -117,20 +147,33 @@
   document.getElementById('gh2').href = gh;
   document.getElementById('lic').href = gh + '/blob/main/LICENSE';
   document.getElementById('dl').href = gh + '/releases/latest/download/WinForge.zip';
-  document.getElementById('cmd1').textContent =
+  document.getElementById('cmdRun').textContent = 'irm ' + SHORT + ' | iex';
+  document.getElementById('cmdInstall').textContent = '& ([scriptblock]::Create((irm ' + SHORT + '))) -Install -Shortcut';
+  document.getElementById('cmdReview').textContent =
     'irm ' + SHORT + ' -OutFile "$env:TEMP\\winforge-install.ps1"\n' +
     'notepad "$env:TEMP\\winforge-install.ps1"\n' +
     'powershell -ExecutionPolicy Bypass -File "$env:TEMP\\winforge-install.ps1"';
-  document.getElementById('cmd2').textContent = 'irm ' + SHORT + ' | iex';
+  // Jezik: isti ključ "lang" kot na kosednar.eu
   function setLang(l) {
     document.documentElement.lang = l;
     document.getElementById('bSl').classList.toggle('on', l === 'sl');
     document.getElementById('bEn').classList.toggle('on', l === 'en');
     document.title = l === 'en' ? 'WinForge – safe Windows setup' : 'WinForge – varno nastavljanje Windows';
-    try { localStorage.setItem('wf-lang', l); } catch (e) {}
+    try { localStorage.setItem('lang', l); } catch (e) {}
   }
-  let saved = null; try { saved = localStorage.getItem('wf-lang'); } catch (e) {}
-  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('sl') ? 'sl' : 'en'));
+  let saved = null; try { saved = localStorage.getItem('lang') || localStorage.getItem('wf-lang'); } catch (e) {}
+  setLang(saved === 'sl' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().startsWith('sl') ? 'sl' : 'en'));
+  // Tema: luna (slate) / sonce (default) - shranjeno kot paleta MkDocs Material na kosednar.eu
+  function applyTheme(s) {
+    document.documentElement.setAttribute('data-md-color-scheme', s);
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', s === 'default' ? '#f5f7f3' : '#0c110e');
+  }
+  function toggleTheme() {
+    const s = document.documentElement.getAttribute('data-md-color-scheme') === 'default' ? 'slate' : 'default';
+    applyTheme(s);
+    try { localStorage.setItem('/.__palette', JSON.stringify({ index: s === 'slate' ? 0 : 1, color: { media: '', scheme: s, primary: 'custom', accent: 'custom' } })); } catch (e) {}
+  }
+  applyTheme(document.documentElement.getAttribute('data-md-color-scheme') || 'slate');
 </script>
 </body>
 </html>

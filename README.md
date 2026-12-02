@@ -36,7 +36,14 @@ Open PowerShell and run:
 ```powershell
 irm https://kosednar.eu/winforge | iex
 ```
-It downloads the latest release from GitHub, verifies its SHA256 (and signature), installs it to `%LOCALAPPDATA%\WinForge`, creates a shortcut and starts WinForge. To review the script first, download it with `irm https://kosednar.eu/winforge -OutFile winforge-install.ps1`.
+It downloads the latest release from GitHub, verifies its SHA256 (and signature) and **runs WinForge without installing it**: from a temporary folder that only administrators can modify, deleted again when WinForge is closed. No shortcuts, nothing left on the PC — handy on users' computers. Undo backups and logs stay in `%ProgramData%\WinForge`.
+
+Install permanently on your own PC (`%LOCALAPPDATA%\WinForge`), optionally with Desktop and Start-menu shortcuts:
+```powershell
+& ([scriptblock]::Create((irm https://kosednar.eu/winforge))) -Install
+& ([scriptblock]::Create((irm https://kosednar.eu/winforge))) -Install -Shortcut
+```
+To review the script first, download it with `irm https://kosednar.eu/winforge -OutFile winforge-install.ps1`.
 
 **Manual install:**
 

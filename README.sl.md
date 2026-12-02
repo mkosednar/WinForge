@@ -36,7 +36,14 @@ Odpri PowerShell in zaženi:
 ```powershell
 irm https://kosednar.eu/winforge | iex
 ```
-Ukaz prenese zadnjo izdajo z GitHuba, preveri SHA256 (in podpis), jo namesti v `%LOCALAPPDATA%\WinForge`, ustvari bližnjico in zažene WinForge. Če želiš skripto najprej pregledati, jo prenesi z `irm https://kosednar.eu/winforge -OutFile winforge-install.ps1`.
+Ukaz prenese zadnjo izdajo z GitHuba, preveri SHA256 (in podpis) in **WinForge zažene brez namestitve**: iz začasne mape, ki jo lahko spreminjajo le skrbniki in se po zaprtju pobriše. Brez bližnjic, na računalniku ne ostane nič – primerno za računalnike uporabnikov. Varnostne kopije za razveljavitev in dnevniki ostanejo v `%ProgramData%\WinForge`.
+
+Trajna namestitev na lasten računalnik (`%LOCALAPPDATA%\WinForge`), po želji z bližnjicama na namizju in v meniju Start:
+```powershell
+& ([scriptblock]::Create((irm https://kosednar.eu/winforge))) -Install
+& ([scriptblock]::Create((irm https://kosednar.eu/winforge))) -Install -Shortcut
+```
+Če želiš skripto najprej pregledati, jo prenesi z `irm https://kosednar.eu/winforge -OutFile winforge-install.ps1`.
 
 **Ročna namestitev:**
 

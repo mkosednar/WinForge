@@ -191,6 +191,14 @@ Test-Case 'Podpis - branding.json in manifest' {
     Assert ((Import-PowerShellDataFile (Join-Path $root 'src\WinForge\WinForge.psd1')).Author -eq 'Marko Kosednar') 'Author v manifestu'
     $lic = Join-Path $root 'LICENSE'
     Assert ((Test-Path $lic) -and ((Get-Content $lic -Raw) -match 'MIT License' -and (Get-Content $lic -Raw) -match 'Copyright \(c\) 2026 Marko Kosednar')) 'Licenca MIT'
+    # install.ps1 se prenese z "irm" brez navedbe kodiranja: mora biti cisti ASCII in brez napak v sintaksi.
+    $inst = [IO.File]::ReadAllBytes((Join-Path $root 'docs\install.ps1'))
+    Assert (-not ($inst | Where-Object { $_ -gt 127 })) 'install.ps1 je cisti ASCII'
+    $perr = $null; [void][Management.Automation.PSParser]::Tokenize([Text.Encoding]::ASCII.GetString($inst), [ref]$perr)
+    Assert (@($perr).Count -eq 0) 'install.ps1 brez napak v sintaksi'
+    # Predogled z eno samo spremembo: seznam se ne sme razpakirati (strogi nacin, .Count).
+    $one = InModule { Set-StrictMode -Version 2.0; $p = @(Get-WFPlanResult @([pscustomobject]@{ Change = 'x' }, 'log')); $p.Count }
+    Assert ($one -eq 1) "Get-WFPlanResult z eno spremembo: $one"
 }
 
 Write-Host "`nRegistry: uveljavi -> razveljavi" -ForegroundColor Cyan
