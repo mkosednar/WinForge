@@ -52,7 +52,7 @@
 
   /* Uvod: zelen sij in mreža kot na kosednar.eu */
   .hero { position:relative; text-align:center; padding:72px 0 40px; isolation:isolate; }
-  .hero::before { content:""; position:absolute; inset:-62px -50vw 0; z-index:-1;
+  .hero::before { content:""; position:absolute; inset:-62px 0 0; z-index:-1;
     background: radial-gradient(50% 48% at 50% 0%, rgba(var(--accent-rgb),.22), transparent 72%),
                 linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
     background-size: auto, 48px 48px, 48px 48px;
@@ -111,7 +111,8 @@
   .copy:hover { border-color:#3ddc84; color:#3ddc84; }
   .copy.done { border-color:#3ddc84; color:#3ddc84; }
   .note { color:var(--muted); font-size:14.5px; margin:0 0 30px; }
-  .modes { display:grid; gap:14px; }
+  .modes { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+  .mode, .cmd { min-width:0; }
   .mode { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 22px; }
   .mode h3 { margin:0 0 4px; font-size:16.5px; }
   .mode p { margin:0 0 12px; color:var(--muted); font-size:14.5px; }
@@ -190,7 +191,7 @@
 <section class="hero">
   <div class="wrap">
     <img class="logo" src="winforge.png" alt="WinForge">
-    <div><span class="badge"><span id="ver">v0.4.4</span> · MIT · <span data-sl>odprta koda</span><span data-en>open source</span></span></div>
+    <div><span class="badge"><span id="ver">v0.4.5</span> · MIT · <span data-sl>odprta koda</span><span data-en>open source</span></span></div>
     <h1><span class="grad">WinForge</span></h1>
     <p class="lead">
       <span data-sl>Varno, pregledno in povratno nastavljanje Windows. Aplikacije, nastavitve, debloat in popravila – vsaka sprememba ima predogled in jo lahko razveljaviš.</span>
@@ -451,7 +452,7 @@
   const REPO = 'mkosednar/WinForge';
   const SITE = 'https://www.kosednar.eu/winforge';
   const SHORT = 'https://kosednar.eu/winforge';   // PowerShell na tem naslovu dobi install.ps1, brskalnik to stran
-  const VERSION = 'v0.4.4';
+  const VERSION = 'v0.4.5';
   const gh = 'https://github.com/' + REPO;
   for (const id of ['gh', 'gh2', 'gh3']) document.getElementById(id).href = gh;
   for (const a of document.querySelectorAll('.ghlink')) a.href = gh;

@@ -122,7 +122,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File .\Tests\Run-Tests.p
 .\tools\New-WinForgeIcon.ps1                          # ponovno ustvari ikono
 ```
 
-Izdaje: oznaka `v*` na GitHubu zgradi `WinForge.zip` + SHA256. Projekt je zrcaljen tudi na GitLab; s skrivnostjo `GITLAB_TOKEN` (žeton projekta GitLab, pravica `api`) se vsaka izdaja ustvari tudi na GitLabu, s povezavami na datoteke na GitHubu. Starejše oznake: *Actions → GitLab release → Run workflow*.
+Izdaje: oznaka `v*` na GitHubu zgradi `WinForge.zip` + SHA256. Projekt je zrcaljen tudi na GitLab: s skrivnostjo `GITLAB_TOKEN` (žeton projekta GitLab, vloga Maintainer, pravici `api` in `write_repository`) se vsaka sprememba na `main` in vsaka oznaka samodejno prenese na GitLab (*GitLab mirror*), vsaka izdaja pa se ustvari tudi na GitLabu, s povezavami na datoteke na GitHubu. Starejše oznake: *Actions → GitLab release → Run workflow*.
 Datoteke `.ps1/.psm1/.psd1` morajo biti shranjene kot **UTF-8 z BOM** (Windows PowerShell 5.1); `Build-Release.ps1` to uredi samodejno.
 
 ## Licenca

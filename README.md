@@ -138,7 +138,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File .\Tests\Run-Tests.p
 .\tools\New-WinForgeIcon.ps1                          # regenerate the icon
 ```
 
-Releases: pushing a tag `v*` builds `WinForge.zip` + SHA256 on GitHub. The project is mirrored to GitLab; with the `GITLAB_TOKEN` secret (GitLab project access token, `api` scope) every release is also created on GitLab, linking to the GitHub files. Older tags: *Actions → GitLab release → Run workflow*.
+Releases: pushing a tag `v*` builds `WinForge.zip` + SHA256 on GitHub. The project is mirrored to GitLab: with the `GITLAB_TOKEN` secret (GitLab project access token, role Maintainer, `api` and `write_repository` scopes) every push to `main` and every tag is copied to GitLab automatically (*GitLab mirror*), and every release is also created on GitLab, linking to the GitHub files. Older tags: *Actions → GitLab release → Run workflow*.
 `.ps1/.psm1/.psd1` files must be saved as **UTF-8 with BOM** (Windows PowerShell 5.1); `Build-Release.ps1` enforces it.
 
 ```
