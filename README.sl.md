@@ -19,7 +19,7 @@ WinForge je sodobna alternativa ukazom, kot je `irm christitus.com/win | iex` (W
 
 | | |
 |---|---|
-| **372 aplikacij** v 21 kategorijah | brskalniki, Microsoft 365/Teams/OneNote, orodja, varnost, šifriranje, varnostne kopije, oddaljena podpora (TeamViewer, AnyDesk, RustDesk, ISL Light …), omrežje in VPN (FortiClient, OpenVPN, WinBox …), gonilniki (Snappy Driver Installer, orodja Dell/Lenovo/HP), razvoj in DevOps, baze podatkov (pgAdmin, MySQL Workbench, DBeaver, MongoDB Compass …), multimedija, igre … |
+| **393 aplikacij** v 21 kategorijah | brskalniki, Microsoft 365/Teams/OneNote, orodja, varnost, šifriranje, varnostne kopije, oddaljena podpora (TeamViewer, AnyDesk, RustDesk, ISL Light …), omrežje in VPN (FortiClient, OpenVPN, WinBox …), gonilniki (Snappy Driver Installer, orodja Dell/Lenovo/HP), razvoj in DevOps, baze podatkov (pgAdmin, MySQL Workbench, DBeaver, MongoDB Compass …), multimedija, igre … |
 | **Dva vira paketov** | **winget** ali **Chocolatey** – preklop v stranski vrstici. Chocolatey je lahko **prenosni** (mapa samo za WinForge, PATH nespremenjen) ali nameščen v sistem. |
 | **Preverjanje legitimnosti** | winget: izdajatelj, SHA256 iz manifesta, *Prenesi in preveri* (SHA256 + podpis Authenticode). Chocolatey: moderacija, avtomatski testi, VirusTotal, SHA512 paketa. |
 | **Posodobitve** | Nameščene aplikacije pokažejo *Posodobljeno* ali *Posodobitev → različica*; *Prikaži → Posodobitve* + *Označi vse* + *Uveljavi* posodobi vse. |

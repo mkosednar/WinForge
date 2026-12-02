@@ -5244,6 +5244,302 @@
                 "sl": "Samodejna prijava v Windows (geslo shranjeno šifrirano).",
                 "en": "Automatic Windows sign-in (password stored encrypted)."
             }
+        },
+        {
+            "id": "ownCloud.ownCloudDesktop",
+            "choco": "owncloud-client",
+            "category": "cloud",
+            "publisher": "ownCloud",
+            "name": {
+                "sl": "ownCloud",
+                "en": "ownCloud"
+            },
+            "description": {
+                "sl": "Namizni odjemalec za sinhronizacijo z lastnim strežnikom ownCloud.",
+                "en": "Desktop sync client for your own ownCloud server."
+            }
+        },
+        {
+            "id": "CeruleanStudios.Trillian",
+            "choco": "trillian",
+            "category": "communication",
+            "publisher": "Cerulean Studios",
+            "name": {
+                "sl": "Trillian",
+                "en": "Trillian"
+            },
+            "description": {
+                "sl": "Klepet in sporočila za več storitev v enem programu.",
+                "en": "Chat and messaging for several services in one app."
+            }
+        },
+        {
+            "id": "Winamp.Winamp",
+            "choco": "winamp",
+            "category": "media",
+            "publisher": "Winamp",
+            "name": {
+                "sl": "Winamp",
+                "en": "Winamp"
+            },
+            "description": {
+                "sl": "Klasičen predvajalnik glasbe.",
+                "en": "Classic music player."
+            }
+        },
+        {
+            "id": "MusicBee.MusicBee",
+            "choco": "musicbee",
+            "category": "media",
+            "publisher": "Steven Mayall",
+            "name": {
+                "sl": "MusicBee",
+                "en": "MusicBee"
+            },
+            "description": {
+                "sl": "Upravljanje in predvajanje glasbene zbirke.",
+                "en": "Manage and play your music library."
+            }
+        },
+        {
+            "id": "GOMLab.GOMPlayer",
+            "choco": "gom-player",
+            "category": "media",
+            "publisher": "GOM & Company",
+            "name": {
+                "sl": "GOM Player",
+                "en": "GOM Player"
+            },
+            "description": {
+                "sl": "Predvajalnik videa z vgrajenimi kodeki.",
+                "en": "Video player with built-in codecs."
+            }
+        },
+        {
+            "id": "VentisMedia.MediaMonkey",
+            "winget": "",
+            "choco": "mediamonkey",
+            "category": "media",
+            "publisher": "Ventis Media",
+            "name": {
+                "sl": "MediaMonkey",
+                "en": "MediaMonkey"
+            },
+            "description": {
+                "sl": "Upravljanje velikih glasbenih zbirk in sinhronizacija z napravami.",
+                "en": "Manage large music libraries and sync with devices."
+            }
+        },
+        {
+            "id": "FastStone.Viewer",
+            "choco": "fsviewer",
+            "category": "imaging",
+            "publisher": "FastStone Soft",
+            "name": {
+                "sl": "FastStone Image Viewer",
+                "en": "FastStone Image Viewer"
+            },
+            "description": {
+                "sl": "Hiter pregledovalnik in urejevalnik slik.",
+                "en": "Fast image viewer and editor."
+            }
+        },
+        {
+            "id": "AcroSoftware.CutePDFWriter",
+            "choco": "cutepdf",
+            "category": "documents",
+            "publisher": "Acro Software",
+            "name": {
+                "sl": "CutePDF Writer",
+                "en": "CutePDF Writer"
+            },
+            "description": {
+                "sl": "Virtualni tiskalnik za shranjevanje v PDF.",
+                "en": "Virtual printer that saves to PDF."
+            }
+        },
+        {
+            "id": "Apache.OpenOffice",
+            "choco": "openoffice",
+            "category": "documents",
+            "publisher": "Apache Software Foundation",
+            "name": {
+                "sl": "Apache OpenOffice",
+                "en": "Apache OpenOffice"
+            },
+            "description": {
+                "sl": "Brezplačen pisarniški paket.",
+                "en": "Free office suite."
+            }
+        },
+        {
+            "id": "Avira.Avira",
+            "winget": "",
+            "choco": "avirafreeantivirus",
+            "category": "security",
+            "publisher": "Avira",
+            "name": {
+                "sl": "Avira Free Security",
+                "en": "Avira Free Security"
+            },
+            "description": {
+                "sl": "Brezplačen protivirusni program. Ob namestitvi se Microsoft Defender umakne.",
+                "en": "Free antivirus. Microsoft Defender steps aside when it is installed."
+            }
+        },
+        {
+            "id": "Evernote.Evernote",
+            "choco": "evernote",
+            "category": "documents",
+            "publisher": "Evernote",
+            "name": {
+                "sl": "Evernote",
+                "en": "Evernote"
+            },
+            "description": {
+                "sl": "Zapiski, sinhronizirani med napravami.",
+                "en": "Notes synced across devices."
+            }
+        },
+        {
+            "id": "Google.EarthPro",
+            "choco": "googleearthpro",
+            "category": "utilities",
+            "publisher": "Google",
+            "name": {
+                "sl": "Google Earth Pro",
+                "en": "Google Earth Pro"
+            },
+            "description": {
+                "sl": "3D zemljevid sveta s satelitskimi posnetki.",
+                "en": "3D globe with satellite imagery."
+            }
+        },
+        {
+            "id": "NVAccess.NVDA",
+            "choco": "nvda",
+            "category": "utilities",
+            "publisher": "NV Access",
+            "name": {
+                "sl": "NVDA",
+                "en": "NVDA"
+            },
+            "description": {
+                "sl": "Brezplačen bralnik zaslona za slepe in slabovidne.",
+                "en": "Free screen reader for blind and visually impaired users."
+            }
+        },
+        {
+            "id": "LIGHTNINGUK.ImgBurn",
+            "choco": "imgburn",
+            "category": "utilities",
+            "publisher": "LIGHTNING UK!",
+            "name": {
+                "sl": "ImgBurn",
+                "en": "ImgBurn"
+            },
+            "description": {
+                "sl": "Zapisovanje slik ISO na CD/DVD/Blu-ray.",
+                "en": "Burn ISO images to CD/DVD/Blu-ray."
+            }
+        },
+        {
+            "id": "RealVNC.VNCServer",
+            "category": "remote",
+            "publisher": "RealVNC",
+            "name": {
+                "sl": "RealVNC Server",
+                "en": "RealVNC Server"
+            },
+            "description": {
+                "sl": "Strežnik VNC za oddaljen dostop do tega računalnika.",
+                "en": "VNC server for remote access to this PC."
+            }
+        },
+        {
+            "id": "Open-Shell.Open-Shell-Menu",
+            "choco": "open-shell",
+            "category": "utilities",
+            "publisher": "Open-Shell",
+            "name": {
+                "sl": "Open-Shell",
+                "en": "Open-Shell"
+            },
+            "description": {
+                "sl": "Klasičen meni Start (brezplačen).",
+                "en": "Classic Start menu (free)."
+            }
+        },
+        {
+            "id": "Glarysoft.GlaryUtilities",
+            "choco": "glaryutilities-free",
+            "category": "utilities",
+            "publisher": "Glarysoft",
+            "name": {
+                "sl": "Glary Utilities",
+                "en": "Glary Utilities"
+            },
+            "description": {
+                "sl": "Zbirka orodij za čiščenje in vzdrževanje.",
+                "en": "Cleanup and maintenance toolkit."
+            }
+        },
+        {
+            "id": "EclipseAdoptium.Temurin.8.JDK",
+            "choco": "temurin8",
+            "category": "development",
+            "publisher": "Eclipse Adoptium",
+            "name": {
+                "sl": "Temurin 8 JDK",
+                "en": "Temurin 8 JDK"
+            },
+            "description": {
+                "sl": "Brezplačna distribucija OpenJDK 8 (LTS).",
+                "en": "Free OpenJDK 8 distribution (LTS)."
+            }
+        },
+        {
+            "id": "EclipseAdoptium.Temurin.11.JDK",
+            "choco": "temurin11",
+            "category": "development",
+            "publisher": "Eclipse Adoptium",
+            "name": {
+                "sl": "Temurin 11 JDK",
+                "en": "Temurin 11 JDK"
+            },
+            "description": {
+                "sl": "Brezplačna distribucija OpenJDK 11 (LTS).",
+                "en": "Free OpenJDK 11 distribution (LTS)."
+            }
+        },
+        {
+            "id": "EclipseAdoptium.Temurin.17.JDK",
+            "choco": "temurin17",
+            "category": "development",
+            "publisher": "Eclipse Adoptium",
+            "name": {
+                "sl": "Temurin 17 JDK",
+                "en": "Temurin 17 JDK"
+            },
+            "description": {
+                "sl": "Brezplačna distribucija OpenJDK 17 (LTS).",
+                "en": "Free OpenJDK 17 distribution (LTS)."
+            }
+        },
+        {
+            "id": "EclipseFoundation.EclipseIDE",
+            "winget": "",
+            "choco": "eclipse",
+            "category": "development",
+            "publisher": "Eclipse Foundation",
+            "name": {
+                "sl": "Eclipse IDE",
+                "en": "Eclipse IDE"
+            },
+            "description": {
+                "sl": "Razvojno okolje za Javo in druge jezike.",
+                "en": "IDE for Java and other languages."
+            }
         }
     ]
 }

@@ -3,6 +3,14 @@
 Seznam sprememb za uporabnike. Opis vsake izdaje na GitHubu in GitLabu se samodejno vzame iz tega
 dokumenta (razdelek `## vX.Y.Z`).
 
+## v0.5.1
+
+- **21 novih aplikacij** (skupaj 393): ownCloud, GOM Player, MusicBee, MediaMonkey, Winamp, FastStone Image Viewer, CutePDF Writer, Apache OpenOffice, Evernote, Google Earth Pro, NVDA, ImgBurn, RealVNC Server, Open-Shell, Glary Utilities, Trillian, Avira Free Security, Eclipse IDE in Temurin JDK 8/11/17.
+
+**English**
+
+- **21 new apps** (393 in total): ownCloud, GOM Player, MusicBee, MediaMonkey, Winamp, FastStone Image Viewer, CutePDF Writer, Apache OpenOffice, Evernote, Google Earth Pro, NVDA, ImgBurn, RealVNC Server, Open-Shell, Glary Utilities, Trillian, Avira Free Security, Eclipse IDE and Temurin JDK 8/11/17.
+
 ## v0.5.0
 
 - **79 novih aplikacij** (skupaj 372), med njimi Zen Browser, Proton Mail/Pass/Drive, Cursor, Zed, Python 3.14, Node.js, Rust, uv, Visual Studio 2026, Amazon Corretto, PDF-XChange Editor, PDFgear, Jellyfin, Plex, Sunshine, Mullvad VPN, Cloudflare WARP, Files, Total Commander, StartAllBack, TranslucentTB, O&O ShutUp10++, NTLite, DISMTools in orodja Sysinternals (RDCMan, PsTools, TCPView, Autologon).
