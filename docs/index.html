@@ -468,7 +468,7 @@
 <div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="ckTitle" hidden>
   <div class="box">
     <h4 id="ckTitle"><span data-sl>Piškotki in zasebnost</span><span data-en>Cookies and privacy</span></h4>
-    <p><span data-sl>Uporabljam analitiko obiska (Google Analytics prek Google Tag Manager), da vidim, katere strani so uporabne. Brez tvojega soglasja se ne vklopi. Več: <a href="https://www.kosednar.eu/piskotki/">piškotki</a> in <a href="https://www.kosednar.eu/zasebnost/">zasebnost</a>.</span><span data-en>I use visit analytics (Google Analytics via Google Tag Manager) to see which pages are useful. It stays off unless you agree. More: <a href="https://www.kosednar.eu/piskotki/">cookies</a> and <a href="https://www.kosednar.eu/zasebnost/">privacy</a>.</span></p>
+    <p><span data-sl>Uporabljam analitiko obiska (Google Analytics in Microsoft Clarity), da vidim, katere strani so uporabne. Brez tvojega soglasja se ne vklopi. Več: <a href="https://www.kosednar.eu/piskotki/">piškotki</a> in <a href="https://www.kosednar.eu/zasebnost/">zasebnost</a>.</span><span data-en>I use visit analytics (Google Analytics and Microsoft Clarity) to see which pages are useful. It stays off unless you agree. More: <a href="https://www.kosednar.eu/piskotki/">cookies</a> and <a href="https://www.kosednar.eu/zasebnost/">privacy</a>.</span></p>
     <div class="btns"><button id="ckYes"><span data-sl>Sprejmi</span><span data-en>Accept</span></button><button id="ckNo"><span data-sl>Zavrni</span><span data-en>Reject</span></button></div>
   </div>
 </div>
@@ -477,7 +477,7 @@
   // Analitika (Google Tag Manager) - samo na kosednar.eu in samo po soglasju.
   // Soglasje je shranjeno pod istim ključem kot na kosednar.eu (MkDocs Material), zato velja za obe strani.
   (function () {
-    const GTM = 'GTM-WF4ZV3NS', HOSTS = ['kosednar.eu', 'www.kosednar.eu'], KEY = '/.__consent';
+    const GTM = 'GTM-WF4ZV3NS', CLARITY = 'zmu3u2khn7', HOSTS = ['kosednar.eu', 'www.kosednar.eu'], KEY = '/.__consent';
     const box = document.getElementById('consent'), ck = document.querySelector('footer .ck');
     if (HOSTS.indexOf(location.hostname) < 0) { ck.hidden = true; return; }
     function load() {
@@ -488,12 +488,15 @@
       dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
       document.head.appendChild(s);
+      // Microsoft Clarity (posnetki obiskov, toplotne karte) - isti projekt kot kosednar.eu; vnosi v obrazce so zakriti.
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY);
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
     }
     function clearGa() {
       const doms = ['', location.hostname, '.kosednar.eu'];
       document.cookie.split(';').forEach(function (k) {
         const n = k.split('=')[0].trim();
-        if (/^(_ga|_gid|_gat)/.test(n)) doms.forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+        if (/^(_ga|_gid|_gat|_clck|_clsk)/.test(n)) doms.forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
       });
     }
     function save(v) {
