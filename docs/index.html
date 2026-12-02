@@ -193,6 +193,15 @@
   .ot-result strong { display:block; font-size:20px; letter-spacing:-.02em; }
   .ot-result span { color:var(--muted); font-size:14px; }
   @media (max-width: 860px) { .ot { grid-template-columns:1fr; padding:22px; gap:26px; } .ot-chips .ot-chip { flex-basis:calc(50% - 5px); } }
+  /* Nazaj na vrh (kot na osebni strani: pokaže se ob pomiku navzgor) */
+  .to-top { position:fixed; top:74px; left:50%; z-index:45; display:inline-flex; align-items:center; gap:8px; padding:8px 16px 8px 12px;
+            border:1px solid var(--border); border-radius:32px; background:var(--bg);
+            color:var(--muted); font:500 14px var(--sans); cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,.25), 0 0 1px rgba(0,0,0,.25);
+            opacity:0; pointer-events:none; transform:translate(-50%, -12px); transition:opacity .2s, transform .2s, color .15s, border-color .15s; }
+  .to-top.show { opacity:1; pointer-events:auto; transform:translate(-50%, 0); }
+  .to-top:hover, .to-top:focus-visible { color:var(--accent); border-color:var(--accent); outline:none; }
+  .to-top svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  @media (prefers-reduced-motion: reduce) { .to-top { transition:none; } }
 </style>
 </head>
 <body>
@@ -497,6 +506,25 @@
     document.getElementById('ckYes').addEventListener('click', function () { save(true); });
     document.getElementById('ckNo').addEventListener('click', function () { save(false); });
     document.getElementById('ckOpen').addEventListener('click', function (e) { e.preventDefault(); box.hidden = false; });
+  })();
+</script>
+
+<button type="button" class="to-top" id="toTop" aria-label="Nazaj na vrh / Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span data-sl>Nazaj na vrh</span><span data-en>Back to top</span></button>
+
+<script>
+  // Nazaj na vrh: gumb se pokaže, ko se uporabnik pomika navzgor in je dovolj nizko na strani.
+  (function () {
+    const b = document.getElementById('toTop');
+    let last = window.scrollY;
+    window.addEventListener('scroll', function () {
+      const y = window.scrollY;
+      b.classList.toggle('show', y > 600 && y < last);
+      last = y;
+    }, { passive: true });
+    b.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      b.classList.remove('show'); b.blur();
+    });
   })();
 </script>
 
