@@ -140,6 +140,34 @@
     .copy { top:auto; bottom:9px; }
     .btns { flex-direction:column; align-items:stretch; max-width:380px; margin:0 auto; }
   }
+  /* Obvestilo o piškotkih (isto soglasje kot na kosednar.eu, ključ "/.__consent") */
+  .consent { position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; padding:0 16px 16px; background:rgba(0,0,0,.38); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+  .consent[hidden] { display:none; }
+  .consent .box { width:100%; max-width:640px; padding:24px 28px; border-radius:22px; background:var(--bg); color:var(--text); border:1px solid var(--border); box-shadow:0 28px 90px rgba(0,0,0,.35); }
+  .consent h4 { margin:0 0 8px; font-size:21px; letter-spacing:-.015em; }
+  .consent p { margin:6px 0 20px; font-size:15px; color:var(--muted); }
+  .consent .btns { display:flex; gap:10px; flex-wrap:wrap; flex-direction:row; justify-content:flex-start; align-items:center; max-width:none; margin:0; }
+  .consent button { min-height:44px; padding:0 23px; border-radius:999px; font:600 15.5px var(--sans); cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:var(--on-accent); }
+  .consent button:hover { filter:brightness(1.08); }
+  @media (max-width: 760px) { .consent { padding:0 12px 12px; } .consent .box { padding:20px; border-radius:20px; } }
+  /* Navodila za začetnike */
+  .steps { display:grid; gap:18px; counter-reset:st; margin-top:8px; }
+  .step { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap:26px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .step > * { min-width:0; }
+  .step h3 { display:flex; align-items:center; gap:12px; margin:0 0 8px; font-size:19px; }
+  .step h3::before { counter-increment:st; content:counter(st); flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--on-accent); font:800 16px var(--sans); }
+  .step p { margin:0 0 8px; color:var(--muted); }
+  .step p:last-child { margin-bottom:0; }
+  .step .tip { font-size:14px; padding:10px 12px; border-left:3px solid var(--accent); background:rgba(var(--accent-rgb),.07); border-radius:0 8px 8px 0; color:var(--text); }
+  .step svg.ill { width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 0 0 1px var(--border), 0 14px 40px var(--shadow); }
+  kbd { display:inline-block; min-width:1.6em; padding:1px 7px; border:1px solid var(--border); border-bottom-width:3px; border-radius:6px; background:var(--surface2); color:var(--text); font:600 13px var(--sans); text-align:center; }
+  .faq { display:grid; gap:10px; margin-top:22px; }
+  .faq details { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 18px; }
+  .faq summary { cursor:pointer; font-weight:600; }
+  .faq details p { margin:10px 0 0; color:var(--muted); font-size:15px; }
+  .faq details p b { color:var(--text); }
+  .newbie { display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-weight:600; }
+  @media (max-width: 760px) { .step { grid-template-columns:1fr; padding:18px; gap:16px; } }
 </style>
 </head>
 <body>
@@ -162,7 +190,7 @@
 <section class="hero">
   <div class="wrap">
     <img class="logo" src="winforge.png" alt="WinForge">
-    <div><span class="badge"><span id="ver">v0.4.3</span> · MIT · <span data-sl>odprta koda</span><span data-en>open source</span></span></div>
+    <div><span class="badge"><span id="ver">v0.4.4</span> · MIT · <span data-sl>odprta koda</span><span data-en>open source</span></span></div>
     <h1><span class="grad">WinForge</span></h1>
     <p class="lead">
       <span data-sl>Varno, pregledno in povratno nastavljanje Windows. Aplikacije, nastavitve, debloat in popravila – vsaka sprememba ima predogled in jo lahko razveljaviš.</span>
@@ -173,6 +201,7 @@
       <a class="btn" id="dl" href="#"><span data-sl>Prenesi ZIP</span><span data-en>Download ZIP</span></a>
       <a class="btn" id="gh3" href="#">GitHub</a>
     </div>
+    <a class="newbie" href="#zacetniki"><span data-sl>Prvič? Ne veš, kaj je PowerShell? Navodila korak za korakom →</span><span data-en>First time? Not sure what PowerShell is? Step-by-step guide →</span></a>
     <div class="term" role="img" aria-label="PowerShell">
       <div class="bar"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
 <pre><span class="p">PS&gt;</span> <span class="c" id="heroCmd"></span>
@@ -223,7 +252,7 @@
   <div class="wrap">
     <p class="eyebrow"><span data-sl>Namestitev</span><span data-en>Install</span></p>
     <h2><span data-sl>En ukaz in WinForge teče</span><span data-en>One command and WinForge runs</span></h2>
-    <p class="sub"><span data-sl>Odpri <b>PowerShell</b> (po možnosti kot skrbnik) in zaženi:</span><span data-en>Open <b>PowerShell</b> (preferably as administrator) and run:</span></p>
+    <p class="sub"><span data-sl>Odpri <b>PowerShell</b> (po možnosti kot skrbnik) in zaženi:</span><span data-en>Open <b>PowerShell</b> (preferably as administrator) and run:</span> <a href="#zacetniki"><span data-sl>Kako?</span><span data-en>How?</span></a></p>
     <div class="cmd"><pre id="cmdRun"></pre><button class="copy" data-copy="cmdRun"><span data-sl>Kopiraj</span><span data-en>Copy</span></button></div>
     <p class="note"><span data-sl>Ukaz prenese uradno izdajo z GitHuba, preveri SHA256 (in podpis) in WinForge zažene <b>brez namestitve</b> – po zaprtju se začasne datoteke pobrišejo, bližnjic ni.</span><span data-en>The command downloads the official release from GitHub, verifies SHA256 (and the signature) and runs WinForge <b>without installing</b> – temporary files are removed when it closes, no shortcuts.</span></p>
     <div class="modes">
@@ -246,6 +275,112 @@
   </div>
 </section>
 
+<section class="band" id="zacetniki">
+  <div class="wrap">
+    <p class="eyebrow"><span data-sl>Za začetnike</span><span data-en>For beginners</span></p>
+    <h2><span data-sl>Prvič? Korak za korakom</span><span data-en>First time? Step by step</span></h2>
+    <p class="sub"><span data-sl><b>PowerShell</b> je program, ki je že nameščen v vsakem Windows. V njem računalniku napišeš ukaz z besedilom namesto s kliki. Ničesar ti ni treba nameščati – sledi štirim korakom spodaj (približno 1 minuta).</span><span data-en><b>PowerShell</b> is a program that already comes with every Windows. In it you give the computer a command by typing text instead of clicking. You don't need to install anything – just follow the four steps below (about 1 minute).</span></p>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3><span data-sl>Poišči PowerShell</span><span data-en>Find PowerShell</span></h3>
+          <p><span data-sl>Pritisni tipko <kbd>⊞ Win</kbd> na tipkovnici (ali klikni gumb Start spodaj na zaslonu) in natipkaj <b>powershell</b>. Med zadetki se pokaže <b>Windows PowerShell</b> z modro ikono.</span><span data-en>Press the <kbd>⊞ Win</kbd> key on your keyboard (or click the Start button at the bottom of the screen) and type <b>powershell</b>. <b>Windows PowerShell</b> with a blue icon appears in the results.</span></p>
+        </div>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="Iskanje PowerShell v meniju Start / Searching for PowerShell in the Start menu">
+  <rect width="400" height="250" fill="#1f2a37"/>
+  <rect x="40" y="18" width="320" height="190" rx="10" fill="#2b3340" stroke="#3d4757"/>
+  <rect x="58" y="34" width="284" height="30" rx="15" fill="#1b212b" stroke="#3ddc84"/>
+  <circle cx="76" cy="49" r="6" fill="none" stroke="#c9d1d9" stroke-width="2"/><line x1="80" y1="53" x2="85" y2="58" stroke="#c9d1d9" stroke-width="2"/>
+  <text x="94" y="54" fill="#fff" font-family="Segoe UI, sans-serif" font-size="14">powershell</text><rect x="168" y="41" width="1.6" height="16" fill="#fff"/>
+  <text x="60" y="88" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="11">Best match / Najboljše ujemanje</text>
+  <rect x="58" y="96" width="284" height="50" rx="8" fill="#3a4454"/>
+  <rect x="70" y="106" width="30" height="30" rx="6" fill="#012456"/><text x="76" y="127" fill="#fff" font-family="Consolas, monospace" font-size="15" font-weight="700">&gt;_</text>
+  <text x="112" y="119" fill="#fff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Windows PowerShell</text>
+  <text x="112" y="136" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="11">App / Aplikacija</text>
+  <rect x="0" y="222" width="400" height="28" fill="#111821"/>
+  <rect x="186" y="227" width="28" height="18" rx="4" fill="#2b3340"/>
+  <g fill="#4cc2ff"><rect x="193" y="230" width="6" height="6"/><rect x="201" y="230" width="6" height="6"/><rect x="193" y="238" width="6" height="6"/><rect x="201" y="238" width="6" height="6"/></g>
+  <circle cx="200" cy="236" r="17" fill="none" stroke="#3ddc84" stroke-width="2.5"/>
+</svg>
+      </div>
+      <div class="step">
+        <div>
+          <h3><span data-sl>Zaženi ga kot skrbnik</span><span data-en>Run it as administrator</span></h3>
+          <p><span data-sl>Na desni strani menija klikni <b>Zaženi kot skrbnik</b> (Run as administrator). Lahko pa na Windows PowerShell klikneš z <b>desnim</b> gumbom miške in izbereš isto.</span><span data-en>On the right side of the menu click <b>Run as administrator</b>. You can also <b>right</b>-click Windows PowerShell and choose the same.</span></p>
+          <p class="tip"><span data-sl>Bližnjica: pritisni <kbd>⊞ Win</kbd> + <kbd>X</kbd> in izberi <b>Terminal (skrbnik)</b> ali <b>Windows PowerShell (skrbnik)</b>.</span><span data-en>Shortcut: press <kbd>⊞ Win</kbd> + <kbd>X</kbd> and choose <b>Terminal (Admin)</b> or <b>Windows PowerShell (Admin)</b>.</span></p>
+        </div>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="Zaženi kot skrbnik / Run as administrator">
+  <rect width="400" height="250" fill="#1f2a37"/>
+  <rect x="40" y="18" width="320" height="214" rx="10" fill="#2b3340" stroke="#3d4757"/>
+  <rect x="150" y="34" width="60" height="60" rx="12" fill="#012456"/><text x="162" y="74" fill="#fff" font-family="Consolas, monospace" font-size="26" font-weight="700">&gt;_</text>
+  <text x="200" y="116" fill="#fff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Windows PowerShell</text>
+  <rect x="80" y="132" width="240" height="1" fill="#3d4757"/>
+  <text x="100" y="158" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="13">Open / Odpri</text>
+  <rect x="84" y="170" width="232" height="32" rx="6" fill="rgba(61,220,132,.18)" stroke="#3ddc84" stroke-width="2"/>
+  <path d="M100 178 l7 3 v6 c0 4-3 7-7 8 c-4-1-7-4-7-8 v-6z" fill="#4cc2ff"/><path d="M100 178 v17 c4-1 7-4 7-8 v-6z" fill="#febc2e"/>
+  <text x="116" y="191" fill="#fff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Run as administrator</text>
+  <text x="116" y="216" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="11">Zaženi kot skrbnik</text>
+  <path d="M290 196 l0 22 l6 -6 l5 10 l4 -2 l-5 -10 l8 0 z" fill="#fff" stroke="#000" stroke-width="1"/>
+</svg>
+      </div>
+      <div class="step">
+        <div>
+          <h3><span data-sl>Dovoli spremembe</span><span data-en>Allow changes</span></h3>
+          <p><span data-sl>Windows vpraša, ali dovoliš tej aplikaciji spremembe v napravi. Klikni <b>Da</b>. To je običajno – brez tega WinForge ne more spreminjati nastavitev.</span><span data-en>Windows asks whether you want to allow this app to make changes to your device. Click <b>Yes</b>. This is normal – without it WinForge cannot change settings.</span></p>
+          <p class="tip"><span data-sl>Odpre se modro (ali črno) okno z utripajočim kazalcem. To je PowerShell.</span><span data-en>A blue (or black) window with a blinking cursor opens. That's PowerShell.</span></p>
+        </div>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="Okno za dovoljenje: kliknite Da / Permission window: click Yes">
+  <rect width="400" height="250" fill="#0b1520"/>
+  <rect x="50" y="26" width="300" height="198" rx="8" fill="#2b3340" stroke="#3d4757"/>
+  <rect x="50" y="26" width="300" height="46" rx="8" fill="#1f6feb"/><rect x="50" y="56" width="300" height="16" fill="#1f6feb"/>
+  <text x="66" y="54" fill="#fff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">User Account Control</text>
+  <text x="66" y="96" fill="#fff" font-family="Segoe UI, sans-serif" font-size="13">Do you want to allow this app to make</text>
+  <text x="66" y="113" fill="#fff" font-family="Segoe UI, sans-serif" font-size="13">changes to your device?</text>
+  <rect x="66" y="126" width="22" height="22" rx="4" fill="#012456"/><text x="69" y="142" fill="#fff" font-family="Consolas, monospace" font-size="11" font-weight="700">&gt;_</text>
+  <text x="96" y="141" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="12">Windows PowerShell · Microsoft</text>
+  <rect x="66" y="178" width="130" height="30" rx="5" fill="#3ddc84"/><text x="131" y="198" fill="#04130a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Yes / Da</text>
+  <rect x="206" y="178" width="130" height="30" rx="5" fill="#3a4454"/><text x="271" y="198" fill="#fff" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle">No / Ne</text>
+  <path d="M178 200 l0 22 l6 -6 l5 10 l4 -2 l-5 -10 l8 0 z" fill="#fff" stroke="#000" stroke-width="1"/>
+</svg>
+      </div>
+      <div class="step">
+        <div>
+          <h3><span data-sl>Prilepi ukaz in pritisni Enter</span><span data-en>Paste the command and press Enter</span></h3>
+          <p><span data-sl>Klikni <b>Kopiraj</b> spodaj, nato klikni v modro okno in prilepi z <kbd>Ctrl</kbd> + <kbd>V</kbd> (ali z desnim klikom miške). Pritisni <kbd>Enter</kbd>.</span><span data-en>Click <b>Copy</b> below, then click into the blue window and paste with <kbd>Ctrl</kbd> + <kbd>V</kbd> (or right-click). Press <kbd>Enter</kbd>.</span></p>
+          <div class="cmd"><pre id="cmdRun2"></pre><button class="copy" data-copy="cmdRun2"><span data-sl>Kopiraj</span><span data-en>Copy</span></button></div>
+          <p><span data-sl>Čez nekaj sekund se odpre WinForge. <b>Nič se ne spremeni samo od sebe</b> – vsako spremembo najprej vidiš v predogledu in jo potrdiš sam.</span><span data-en>After a few seconds WinForge opens. <b>Nothing changes on its own</b> – you see every change in a preview first and confirm it yourself.</span></p>
+        </div>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="Prilepite ukaz v modro okno in pritisnite Enter / Paste the command into the blue window and press Enter">
+  <rect width="400" height="250" fill="#1f2a37"/>
+  <rect x="20" y="20" width="360" height="190" rx="8" fill="#012456" stroke="#3d4757"/>
+  <rect x="20" y="20" width="360" height="26" rx="8" fill="#0b1b3a"/><rect x="20" y="38" width="360" height="8" fill="#0b1b3a"/>
+  <text x="32" y="38" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="11">Administrator: Windows PowerShell</text>
+  <text x="32" y="70" fill="#c9d1d9" font-family="Consolas, monospace" font-size="11">PS C:\WINDOWS\system32&gt;</text>
+  <text x="32" y="88" fill="#ffff66" font-family="Consolas, monospace" font-size="12" font-weight="700">irm https://kosednar.eu/winforge | iex</text>
+  <rect x="308" y="78" width="1.8" height="13" fill="#fff"/>
+  <text x="32" y="120" fill="#3ddc84" font-family="Consolas, monospace" font-size="11">==&gt; Downloading the latest release</text>
+  <text x="32" y="137" fill="#3ddc84" font-family="Consolas, monospace" font-size="11">    ✔ SHA256 verified</text>
+  <rect x="236" y="216" width="70" height="26" rx="5" fill="#2b3340" stroke="#8b949e" stroke-width="1.5"/><text x="271" y="234" fill="#fff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Enter ↵</text>
+  <rect x="96" y="216" width="40" height="26" rx="5" fill="#2b3340" stroke="#8b949e" stroke-width="1.5"/><text x="116" y="234" fill="#fff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Ctrl</text>
+  <text x="146" y="234" fill="#fff" font-family="Segoe UI, sans-serif" font-size="14">+</text>
+  <rect x="160" y="216" width="30" height="26" rx="5" fill="#2b3340" stroke="#8b949e" stroke-width="1.5"/><text x="175" y="234" fill="#fff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" text-anchor="middle">V</text>
+  <text x="213" y="234" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="14">→</text>
+</svg>
+      </div>
+    </div>
+    <div class="faq">
+      <details open><summary><span data-sl>Ali je to varno?</span><span data-en>Is this safe?</span></summary>
+        <p><span data-sl><b>Koda je odprta.</b> WinForge je odprtokoden (licenca MIT), zato lahko vsak sam pregleda, kaj točno počne – celotna koda je na <a class="ghlink" href="#">GitHubu</a>. Če želiš skripto prebrati pred zagonom, uporabi način »Najprej pregled« zgoraj.</span><span data-en><b>The code is open.</b> WinForge is open source (MIT licence), so anyone can check exactly what it does – the full code is on <a class="ghlink" href="#">GitHub</a>. If you want to read the script before running it, use “Review first” above.</span></p>
+        <p><span data-sl><b>Aplikacije so originalne.</b> WinForge aplikacij ne hrani in jih ne predeluje. Prek winget (ali Chocolatey) se prenesejo neposredno s strežnikov proizvajalcev, pred namestitvijo pa se preveri njihova kontrolna vsota <b>SHA256</b>. Če bi bila datoteka kakorkoli spremenjena, se vsota ne bi ujemala in namestitev bi se ustavila. Izvorni naslov in SHA256 vidiš pri vsaki aplikaciji v WinForge.</span><span data-en><b>The apps are original.</b> WinForge does not host or modify apps. Through winget (or Chocolatey) they are downloaded directly from the publishers' servers, and their <b>SHA256</b> checksum is verified before installing. If a file had been changed in any way, the checksum would not match and the install would stop. You can see the source URL and SHA256 for every app in WinForge.</span></p>
+        <p><span data-sl><b>Tudi WinForge sam je preverjen.</b> Ukaz prenese samo uradno izdajo z GitHuba in pred zagonom preveri njen SHA256. Vsako spremembo lahko pozneje razveljaviš v zavihku Zgodovina.</span><span data-en><b>WinForge itself is verified too.</b> The command only downloads the official release from GitHub and verifies its SHA256 before running it. Every change can be undone later in the History tab.</span></p>
+      </details>
+      <details><summary><span data-sl>Piše »ni prepoznan kot ime cmdleta« ali rdeče besedilo</span><span data-en>It says “is not recognized as the name of a cmdlet” or shows red text</span></summary><p><span data-sl>Najverjetneje se ukaz ni prilepil v celoti. Zapri okno, ponovi korake in ukaz prilepi s <b>Kopiraj</b>, ne ga prepisuj ročno. Preveri tudi, da imaš internetno povezavo.</span><span data-en>Most likely the command was not pasted completely. Close the window, repeat the steps and paste the command using <b>Copy</b> instead of typing it. Also check that you are connected to the internet.</span></p></details>
+      <details><summary><span data-sl>Pri koraku 3 zahteva geslo</span><span data-en>Step 3 asks for a password</span></summary><p><span data-sl>Nimaš skrbniških pravic na tem računalniku (pogosto v službi). Prosi skrbnika ali IT podporo, ali pa WinForge zaženi brez »Zaženi kot skrbnik« – nekatere možnosti takrat ne bodo na voljo.</span><span data-en>You don't have administrator rights on this computer (common at work). Ask your administrator or IT support, or run WinForge without “Run as administrator” – some options will not be available then.</span></p></details>
+      <details><summary><span data-sl>Kako ga zaprem?</span><span data-en>How do I close it?</span></summary><p><span data-sl>Zapri okno WinForge z ✕ zgoraj desno, nato še modro okno PowerShell. Začasne datoteke se pobrišejo same.</span><span data-en>Close the WinForge window with ✕ in the top-right corner, then the blue PowerShell window. Temporary files are removed automatically.</span></p></details>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <p class="eyebrow"><span data-sl>Varnost</span><span data-en>Safety</span></p>
@@ -263,24 +398,70 @@
 <footer>
   <div class="wrap">
     <div class="sig"><span data-sl>Izdelal Marko Kosednar · Sistemski inženir</span><span data-en>Made by Marko Kosednar · System Engineer</span></div>
-    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a> · <a href="https://www.kosednar.eu/">kosednar.eu</a></div>
+    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a> · <a href="https://www.kosednar.eu/">kosednar.eu</a><span class="ck"> · <a href="#" id="ckOpen"><span data-sl>Nastavitve piškotkov</span><span data-en>Cookie settings</span></a></span></div>
   </div>
 </footer>
+
+<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="ckTitle" hidden>
+  <div class="box">
+    <h4 id="ckTitle"><span data-sl>Piškotki in zasebnost</span><span data-en>Cookies and privacy</span></h4>
+    <p><span data-sl>Uporabljam analitiko obiska (Google Analytics prek Google Tag Manager), da vidim, katere strani so uporabne. Brez tvojega soglasja se ne vklopi. Več: <a href="https://www.kosednar.eu/piskotki/">piškotki</a> in <a href="https://www.kosednar.eu/zasebnost/">zasebnost</a>.</span><span data-en>I use visit analytics (Google Analytics via Google Tag Manager) to see which pages are useful. It stays off unless you agree. More: <a href="https://www.kosednar.eu/piskotki/">cookies</a> and <a href="https://www.kosednar.eu/zasebnost/">privacy</a>.</span></p>
+    <div class="btns"><button id="ckYes"><span data-sl>Sprejmi</span><span data-en>Accept</span></button><button id="ckNo"><span data-sl>Zavrni</span><span data-en>Reject</span></button></div>
+  </div>
+</div>
+
+<script>
+  // Analitika (Google Tag Manager) - samo na kosednar.eu in samo po soglasju.
+  // Soglasje je shranjeno pod istim ključem kot na kosednar.eu (MkDocs Material), zato velja za obe strani.
+  (function () {
+    const GTM = 'GTM-WF4ZV3NS', HOSTS = ['kosednar.eu', 'www.kosednar.eu'], KEY = '/.__consent';
+    const box = document.getElementById('consent'), ck = document.querySelector('footer .ck');
+    if (HOSTS.indexOf(location.hostname) < 0) { ck.hidden = true; return; }
+    function load() {
+      if (window.__gtmLoaded) return; window.__gtmLoaded = 1;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+      document.head.appendChild(s);
+    }
+    function clearGa() {
+      const doms = ['', location.hostname, '.kosednar.eu'];
+      document.cookie.split(';').forEach(function (k) {
+        const n = k.split('=')[0].trim();
+        if (/^(_ga|_gid|_gat)/.test(n)) doms.forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+      });
+    }
+    function save(v) {
+      try { localStorage.setItem(KEY, JSON.stringify(v ? { analytics: true } : {})); } catch (e) {}
+      box.hidden = true;
+      if (v) load(); else if (window.__gtmLoaded) location.reload(); else clearGa();
+    }
+    let c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (c && c.analytics) load(); else if (c) clearGa(); else box.hidden = false;
+    document.getElementById('ckYes').addEventListener('click', function () { save(true); });
+    document.getElementById('ckNo').addEventListener('click', function () { save(false); });
+    document.getElementById('ckOpen').addEventListener('click', function (e) { e.preventDefault(); box.hidden = false; });
+  })();
+</script>
 
 <script>
   // Repozitorij in naslov strani - spremeni tukaj.
   const REPO = 'mkosednar/WinForge';
   const SITE = 'https://www.kosednar.eu/winforge';
   const SHORT = 'https://kosednar.eu/winforge';   // PowerShell na tem naslovu dobi install.ps1, brskalnik to stran
-  const VERSION = 'v0.4.3';
+  const VERSION = 'v0.4.4';
   const gh = 'https://github.com/' + REPO;
   for (const id of ['gh', 'gh2', 'gh3']) document.getElementById(id).href = gh;
+  for (const a of document.querySelectorAll('.ghlink')) a.href = gh;
   document.getElementById('lic').href = gh + '/blob/main/LICENSE';
   document.getElementById('dl').href = gh + '/releases/latest/download/WinForge.zip';
   document.getElementById('ver').textContent = VERSION;
   const run = 'irm ' + SHORT + ' | iex';
   document.getElementById('heroCmd').textContent = run;
   document.getElementById('cmdRun').textContent = run;
+  document.getElementById('cmdRun2').textContent = run;
   document.getElementById('cmdInstall').textContent = '& ([scriptblock]::Create((irm ' + SHORT + '))) -Install -Shortcut';
   document.getElementById('cmdReview').textContent =
     'irm ' + SHORT + ' -OutFile "$env:TEMP\\winforge-install.ps1"\n' +

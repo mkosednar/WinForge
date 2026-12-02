@@ -32,8 +32,10 @@ function Get-WFRegValue {
 function Get-WFMaskedKey {
     param([string]$Key)
     if (-not $Key) { return '' }
-    if ($Key -match '^(.+)-(\w{5})$') { return ('XXXXX-XXXXX-XXXXX-XXXXX-' + $Matches[2]) }
-    $Key
+    # Skrit ključ je v celoti zakrit, da se ob »Pokaži ključ« jasno vidi razlika
+    # (delni ključi XXXXX-...-ABCDE so vedno vidni, ker Windows hrani le zadnjih 5 znakov).
+    if ($Key -match '^[\w-]+$') { return ($Key -replace '\w', [string][char]0x2022) }
+    [string][char]0x2022 * 8
 }
 
 function Get-WFInstalledWindowsKey {

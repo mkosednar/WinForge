@@ -49,38 +49,61 @@ namespace __NS__ {
     }
     // "Masonry" razporeditev: vsak element gre v trenutno najkrajši stolpec,
     // širina stolpcev se prilagodi razpoložljivemu prostoru - brez praznin pod krajšimi skupinami.
-    // Če je SpanTall vklopljen, gre skupina, ki je sama višja od povprečne višine stolpca
-    // (npr. 26 nadzornih plošč), pod ostale čez celotno širino - sicer bi en stolpec štrlel daleč pod ostale.
+    // Če je SpanTall vklopljen, se skupina, ki je sama višja od povprečne višine stolpca
+    // (npr. 26 nadzornih plošč), raztegne čez celotno širino - sicer bi en stolpec štrlel daleč pod ostale.
+    // Skupine ostanejo v vrstnem redu kataloga (npr. Debloat: Microsoft zgoraj, Xbox spodaj).
     public class MasonryPanel : System.Windows.Controls.Panel {
         public double MinColumnWidth = 250;
         public double Gap = 12;
         public bool SpanTall = false;
+        public bool StretchLast = false;
         private bool[] _span = new bool[0];
         private int Columns(double width) { return Math.Max(1, (int)Math.Floor((width + Gap) / (MinColumnWidth + Gap))); }
         private static int Shortest(double[] h) { int i = 0; for (int k = 1; k < h.Length; k++) if (h[k] < h[i] - 0.5) i = k; return i; }
         private bool IsSpan(int k) { return k < _span.Length && _span[k]; }
         // Razporedi otroke; če arrange == true, jih tudi postavi. Vrne skupno višino.
+        // Vrstni red kataloga ostane: skupina čez vso širino gre pod vse dotedanje, naslednje se nadaljujejo pod njo.
+        // Če je StretchLast vklopljen, se zadnja skupina v vsakem stolpcu raztegne do skupnega dna (brez lukenj).
         private double Layout(double width, bool arrange) {
             int cols = Columns(width);
             double colW = (width - Gap * (cols - 1)) / cols;
+            int n = InternalChildren.Count;
             double[] h = new double[cols];
-            for (int k = 0; k < InternalChildren.Count; k++) {
+            int[] last = new int[cols];
+            for (int j = 0; j < cols; j++) last[j] = -1;
+            double[] X = new double[n], Y = new double[n], W = new double[n], H = new double[n];
+            for (int k = 0; k < n; k++) {
                 System.Windows.UIElement c = InternalChildren[k];
-                if (IsSpan(k)) continue;
-                if (c.DesiredSize.Height <= 0) { if (arrange) c.Arrange(new System.Windows.Rect(0, 0, 0, 0)); continue; }
+                if (c.DesiredSize.Height <= 0) continue;
+                if (IsSpan(k)) {
+                    double top = Fill(h, last, Y, H);
+                    X[k] = 0; Y[k] = top; W[k] = width; H[k] = c.DesiredSize.Height;
+                    top += H[k] + Gap;
+                    for (int j = 0; j < cols; j++) { h[j] = top; last[j] = -1; }
+                    continue;
+                }
                 int i = Shortest(h);
-                if (arrange) c.Arrange(new System.Windows.Rect(i * (colW + Gap), h[i], colW, c.DesiredSize.Height));
-                h[i] += c.DesiredSize.Height + Gap;
+                X[k] = i * (colW + Gap); Y[k] = h[i]; W[k] = colW; H[k] = c.DesiredSize.Height;
+                h[i] += H[k] + Gap;
+                last[i] = k;
             }
-            double y = 0; foreach (double v in h) if (v > y) y = v;
-            for (int k = 0; k < InternalChildren.Count; k++) {
-                if (!IsSpan(k)) continue;
-                System.Windows.UIElement c = InternalChildren[k];
-                if (c.DesiredSize.Height <= 0) { if (arrange) c.Arrange(new System.Windows.Rect(0, 0, 0, 0)); continue; }
-                if (arrange) c.Arrange(new System.Windows.Rect(0, y, width, c.DesiredSize.Height));
-                y += c.DesiredSize.Height + Gap;
+            double bottom = Fill(h, last, Y, H);
+            if (arrange) {
+                for (int k = 0; k < n; k++) InternalChildren[k].Arrange(new System.Windows.Rect(X[k], Y[k], W[k], H[k]));
             }
-            return Math.Max(0, y - Gap);
+            return Math.Max(0, bottom - Gap);
+        }
+        // Vrne najnižji rob stolpcev; ob StretchLast zadnjo skupino vsakega stolpca podaljša do njega.
+        private double Fill(double[] h, int[] last, double[] Y, double[] H) {
+            double bottom = 0;
+            foreach (double v in h) if (v > bottom) bottom = v;
+            if (StretchLast) {
+                for (int j = 0; j < h.Length; j++) {
+                    int k = last[j];
+                    if (k >= 0) H[k] = Math.Max(H[k], bottom - Gap - Y[k]);
+                }
+            }
+            return bottom;
         }
         protected override System.Windows.Size MeasureOverride(System.Windows.Size available) {
             double width = double.IsInfinity(available.Width) ? 1000 : available.Width;
@@ -108,7 +131,7 @@ namespace __NS__ {
         }
     }
     // Pogled Gumbi: skupine kategorij; previsoka skupina se raztegne čez vso širino.
-    public class GroupMasonryPanel : MasonryPanel { public GroupMasonryPanel() { SpanTall = true; } }
+    public class GroupMasonryPanel : MasonryPanel { public GroupMasonryPanel() { SpanTall = true; StretchLast = true; } }
     // Širši stolpci za kartice z informacijami o sistemu.
     public class WideMasonryPanel : MasonryPanel { public WideMasonryPanel() { MinColumnWidth = 440; Gap = 14; } }
     // Gumbi znotraj skupine: v ozkem stolpcu en pod drugim, v široki (raztegnjeni) skupini v več stolpcih.
