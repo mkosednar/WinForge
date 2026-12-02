@@ -177,10 +177,18 @@ function Write-WFLog {
     $entry = [pscustomobject]@{ Time = (Get-Date -Format 'HH:mm:ss'); Level = $Level; Text = $Message; Key = $null; Args = @() }
     if ($last -and $last.Text -ceq $Message) { $entry.Key = $last.Key; $entry.Args = @($last.Args) }
     $line = Format-WFLogEntry $entry
+    # Dnevnik v %ProgramData%\WinForge\logs; ta mapa je po skrbniškem zagonu zaklenjena (samo branje za
+    # uporabnike), zato brez skrbniških pravic pišemo v %LOCALAPPDATA%\WinForge\logs - brez napak v dnevniku.
+    $logName = '{0:yyyy-MM-dd}.log' -f (Get-Date)
     try {
-        $logFile = Join-Path (Get-WFDataPath 'logs') ('{0:yyyy-MM-dd}.log' -f (Get-Date))
-        Add-Content -Path $logFile -Value $line -Encoding UTF8
-    } catch { }
+        Add-Content -Path (Join-Path (Get-WFDataPath 'logs') $logName) -Value $line -Encoding UTF8 -ErrorAction Stop
+    } catch {
+        try {
+            $alt = Join-Path $env:LOCALAPPDATA 'WinForge\logs'
+            if (-not (Test-Path $alt)) { New-Item -ItemType Directory -Path $alt -Force -ErrorAction Stop | Out-Null }
+            Add-Content -Path (Join-Path $alt $logName) -Value $line -Encoding UTF8 -ErrorAction Stop
+        } catch { }
+    }
     $queue = Get-Variable -Name WFLogQueue -Scope Global -ValueOnly -ErrorAction SilentlyContinue
     if ($null -ne $queue) {
         $queue.Enqueue($entry)

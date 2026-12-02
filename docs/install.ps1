@@ -66,7 +66,7 @@ param(
             uac       = "Potrdite skrbni${sv}ke pravice v oknu Nadzor uporabni${sv}kih ra${cv}unov."
             noAdmin   = "Skrbni${sv}ke pravice niso bile odobrene - WinForge te${cv}e v na${cv}inu predogleda."
             closed    = "WinForge je zaprt, za${cv}asne datoteke so pobrisane."
-            runFail   = 'WinForge se ni zagnal (koda {0}).'
+            runFail   = "WinForge se je kon${cv}al z napako (koda {0}). Podrobnosti so v dnevniku %ProgramData%\WinForge\logs."
             install   = "Name${sv}${cv}am WinForge {0} v {1}"
             update    = 'Posodabljam WinForge {0} -> {1} v {2}'
             inUse     = 'Stare razli' + $cv + 'ice ni mogo' + $cv + 'e zamenjati - zaprite WinForge in poskusite znova.'
@@ -94,7 +94,7 @@ param(
             uac       = 'Confirm administrator rights in the User Account Control prompt.'
             noAdmin   = 'Administrator rights were not granted - WinForge runs in preview-only mode.'
             closed    = 'WinForge closed, temporary files removed.'
-            runFail   = 'WinForge did not start (exit code {0}).'
+            runFail   = 'WinForge ended with an error (exit code {0}). Details are in the log under %ProgramData%\WinForge\logs.'
             install   = 'Installing WinForge {0} to {1}'
             update    = 'Updating WinForge {0} -> {1} in {2}'
             inUse     = 'The previous version cannot be replaced - close WinForge and try again.'

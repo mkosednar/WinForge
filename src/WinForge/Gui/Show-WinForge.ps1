@@ -441,7 +441,9 @@ function Get-WFVisibleCandidates {
     if (-not $script:Views.ContainsKey($script:Page)) { return @() }
     $list = New-Object System.Collections.Generic.List[object]
     foreach ($i in $script:Views[$script:Page]) { if ($i.Selectable -and $i.StatusKey -ne 'good') { $list.Add($i) } }
-    , $list.ToArray()
+    # Brez vejice: klicatelji uporabljajo @(...). Z vejico bi prazen seznam postal en element (prazen seznam),
+    # Where-Object { $_.Selected } pa bi v strogem načinu sprožil napako in zaprl WinForge.
+    $list.ToArray()
 }
 
 function Select-WFVisible {
@@ -1483,6 +1485,16 @@ function Show-WinForge {
         } catch { Write-WFUiLog (tr 'log.profileError' $_.Exception.Message) 'Error' }
     })
 
+    # Varovalka: nepričakovana napaka v obravnavi dogodka se zapiše v dnevnik, okno pa ostane odprto
+    # (sicer WPF ob neujeti napaki zapre celoten program).
+    $win.Dispatcher.add_UnhandledException({
+        param($s, $e)
+        $x = $e.Exception
+        while ($x.InnerException -and -not ($x.PSObject.Properties['ErrorRecord'] -and $x.ErrorRecord)) { $x = $x.InnerException }
+        $where = if ($x.PSObject.Properties['ErrorRecord'] -and $x.ErrorRecord) { ' [' + $x.ErrorRecord.InvocationInfo.ScriptName + ':' + $x.ErrorRecord.InvocationInfo.ScriptLineNumber + ']' } else { '' }
+        try { Write-WFUiLog ($x.Message + $where) 'Error' } catch { }
+        $e.Handled = $true
+    })
     $win.Add_SourceInitialized({
         $script:Hwnd = (New-Object Windows.Interop.WindowInteropHelper $script:UI.Window).Handle
         $script:NativeType::SetDarkTitleBar($script:Hwnd, ($script:Settings.theme -eq 'dark'))

@@ -265,6 +265,10 @@ function New-WFRestorePoint {
         if ($w) { Write-WFLog (tr 'log.rpSkipped' ($w -join ' ')) Warn }
         else { Write-WFLog (tr 'log.rpCreated') Ok }
     } catch {
-        Write-WFLog (tr 'log.rpFailed' $_.Exception.Message) Warn
+        # Izklopljena zaščita sistema (RPSessionInterval 0) - Windows javi zavajajoče "service is disabled".
+        $protection = $null
+        try { $protection = [int](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore' -Name RPSessionInterval -ErrorAction Stop).RPSessionInterval } catch { }
+        if ($protection -eq 0) { Write-WFLog (tr 'log.rpDisabled') Warn }
+        else { Write-WFLog (tr 'log.rpFailed' $_.Exception.Message) Warn }
     }
 }

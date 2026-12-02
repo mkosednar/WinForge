@@ -1667,6 +1667,29 @@
                                   ]
                   },
                   {
+                      "id":  "system.restore-protection",
+                      "category":  "system",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Vklopi zaščito sistema (točke obnovitve)",
+                                   "en":  "Turn on System Protection (restore points)"
+                               },
+                      "description":  {
+                                          "sl":  "Vklopi zaščito sistema na sistemskem disku, da Windows (in WinForge pred vsako spremembo) lahko ustvarja točke obnovitve. Porabi nekaj prostora na disku za senčne kopije.",
+                                          "en":  "Turns on System Protection for the system drive so Windows (and WinForge before every change) can create restore points. Uses some disk space for shadow copies."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "Enable-ComputerRestore -Drive C:\\",
+                                          "test":  "try { [int](Get-ItemProperty \u0027HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore\u0027 -Name RPSessionInterval -ErrorAction Stop).RPSessionInterval -ge 1 } catch { $false }",
+                                          "apply":  "Enable-ComputerRestore -Drive ($env:SystemDrive + \u0027\\\u0027)",
+                                          "undo":  "Disable-ComputerRestore -Drive ($env:SystemDrive + \u0027\\\u0027)"
+                                      }
+                                  ]
+                  },
+                  {
                       "id":  "perf.visual-effects",
                       "category":  "performance",
                       "risk":  "low",

@@ -199,6 +199,9 @@ Test-Case 'Podpis - branding.json in manifest' {
     # Predogled z eno samo spremembo: seznam se ne sme razpakirati (strogi nacin, .Count).
     $one = InModule { Set-StrictMode -Version 2.0; $p = @(Get-WFPlanResult @([pscustomobject]@{ Change = 'x' }, 'log')); $p.Count }
     Assert ($one -eq 1) "Get-WFPlanResult z eno spremembo: $one"
+    # Filter brez prikazanih elementov: seznam kandidatov mora biti prazen (sicer se WinForge zapre).
+    $empty = InModule { Set-StrictMode -Version 2.0; $script:Views = @{ Apps = @() }; $script:Page = 'Apps'; $c = @(Get-WFVisibleCandidates); $n = $c.Count; $null = @($c | Where-Object { -not $_.Selected }); $n }
+    Assert ($empty -eq 0) "Get-WFVisibleCandidates pri praznem pogledu: $empty"
 }
 
 Write-Host "`nRegistry: uveljavi -> razveljavi" -ForegroundColor Cyan
