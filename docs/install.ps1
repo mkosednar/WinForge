@@ -201,7 +201,7 @@ try {
     # WinForge runs in its own process; this one waits and then removes the folder (no open file handles left).
     $wfArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-WindowStyle', 'Hidden', '-File', ('"{0}"' -f (Join-Path $dir 'Start-WinForge.ps1')))
     if (-not $elevated) { $wfArgs += '-NoElevate' }
-    $wf = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $wfArgs -WorkingDirectory $env:SystemRoot -Wait -PassThru
+    $wf = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $wfArgs -WorkingDirectory $env:SystemRoot -WindowStyle Hidden -Wait -PassThru
     $code = $wf.ExitCode
 } finally {
     Set-Location $env:SystemRoot
@@ -218,13 +218,13 @@ exit $code
             }
             $proc = $null
             if ($isAdmin) {
-                $proc = Start-Process -FilePath $ps -ArgumentList (& $makeArgs $true) -Wait -PassThru
+                $proc = Start-Process -FilePath $ps -ArgumentList (& $makeArgs $true) -WindowStyle Hidden -Wait -PassThru
             } else {
                 Write-Info (T 'uac') 'Yellow'
-                try { $proc = Start-Process -FilePath $ps -ArgumentList (& $makeArgs $true) -Verb RunAs -Wait -PassThru }
+                try { $proc = Start-Process -FilePath $ps -ArgumentList (& $makeArgs $true) -Verb RunAs -WindowStyle Hidden -Wait -PassThru }
                 catch {
                     Write-Info (T 'noAdmin') 'Yellow'
-                    $proc = Start-Process -FilePath $ps -ArgumentList (& $makeArgs $false) -Wait -PassThru
+                    $proc = Start-Process -FilePath $ps -ArgumentList (& $makeArgs $false) -WindowStyle Hidden -Wait -PassThru
                 }
             }
             if ($proc -and $proc.ExitCode -ne 0) { throw (T 'runFail' $proc.ExitCode) }
@@ -256,7 +256,7 @@ exit $code
         }
         if (-not $NoLaunch) {
             Write-Step (T 'start')
-            Start-Process powershell.exe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"{0}"' -f (Join-Path $app 'Start-WinForge.ps1')))
+            Start-Process powershell.exe -WindowStyle Hidden -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"{0}"' -f (Join-Path $app 'Start-WinForge.ps1')))
         }
         Write-Host ''
         Write-Host (T 'done' $newVer) -ForegroundColor Green

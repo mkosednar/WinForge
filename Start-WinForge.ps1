@@ -59,6 +59,8 @@ if ($needsAdmin -or -not $isDesktop -or -not $isSta) {
     if (-not $ProfilePath) { $argList = @('-WindowStyle', 'Hidden') + $argList } else { $argList = @('-NoExit') + $argList }
     $start = @{ FilePath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"; ArgumentList = $argList }
     if ($needsAdmin) { $start.Verb = 'RunAs' }
+    # Okno skrije že Windows ob zagonu (sicer bi se konzola za trenutek ali trajno pokazala).
+    if (-not $ProfilePath) { $start.WindowStyle = 'Hidden' }
     Start-Process @start
     return
 }
