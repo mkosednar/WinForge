@@ -6,6 +6,7 @@ Samostojni testi (brez Pesterja). Spreminjajo samo testni ključ HKCU:\Software\
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 Import-Module (Join-Path $root 'src\WinForge\WinForge.psd1') -Force
+$env:WINFORGE_NOLOG = '1'   # testi ne pišejo v pravi dnevnik (%ProgramData%\WinForge\logs)
 $mod = Get-Module WinForge
 
 $script:Pass = 0; $script:Fail = 0

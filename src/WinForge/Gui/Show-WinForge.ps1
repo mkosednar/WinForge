@@ -609,6 +609,8 @@ function Set-WFStatuses {
     $script:DebloatStatus = $Result.Debloat
     foreach ($i in $script:Items.Debloat) { Set-WFItemStatus $i $Result.Debloat[$i.Id] }
     Update-WFStatusCounts
+    # Stanja so nova - pogled s filtrom (npr. Nameščeno, Posodobitve) se mora ponovno izrisati.
+    Update-WFViews
     if ($script:DetailItem) { Show-WFDetail $script:DetailItem }
 }
 #endregion
@@ -695,6 +697,7 @@ function Set-WFSource {
         $script:ItemsSource = $Source
     }
     foreach ($i in $script:Items.Apps) { if ($i.StatusCode -ne 'Checking') { Set-WFItemStatus $i 'Checking' } }
+    if ($script:Started) { Update-WFStatusCounts; Update-WFViews }
     Update-WFChocoBanner
     if ($script:DetailItem -and $script:DetailItem.Kind -eq 'Apps') { Show-WFDetail $script:DetailItem }
     if ($script:Started) { Start-WFRefresh }

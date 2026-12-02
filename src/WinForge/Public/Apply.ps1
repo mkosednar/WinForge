@@ -121,6 +121,14 @@ function Invoke-WFApply {
 
     if (-not $NoRestorePoint) { New-WFRestorePoint }
 
+    # Namestitve in posodobitve potrebujejo prostor (npr. Adobe kopira datoteke v C:\Config.Msi).
+    if (@($plan | Where-Object { $_.Kind -eq 'App' }).Count) {
+        try {
+            $sysDisk = Get-CimInstance -ClassName Win32_LogicalDisk -Filter ("DeviceID='{0}'" -f $env:SystemDrive) -ErrorAction Stop
+            if ($sysDisk.FreeSpace -lt 5GB) { Write-WFLog (tr 'log.lowDisk' ('{0:N1}' -f ($sysDisk.FreeSpace / 1GB)) $env:SystemDrive) Warn }
+        } catch { }
+    }
+
     $backup = [pscustomobject]@{
         id       = (Get-Date -Format 'yyyyMMdd-HHmmss')
         created  = (Get-Date).ToString('s')
@@ -173,6 +181,7 @@ function Invoke-WFApply {
         } catch {
             $fail++
             Write-WFLog (tr 'log.change' $p.NameRef $_.Exception.Message) Error
+            if ($p.Kind -eq 'App') { Write-WFLog (tr 'log.appFailHint') Warn }
         }
     }
     if ($backup.entries.Count -gt 0) {

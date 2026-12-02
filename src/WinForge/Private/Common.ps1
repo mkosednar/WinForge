@@ -179,15 +179,18 @@ function Write-WFLog {
     $line = Format-WFLogEntry $entry
     # Dnevnik v %ProgramData%\WinForge\logs; ta mapa je po skrbniškem zagonu zaklenjena (samo branje za
     # uporabnike), zato brez skrbniških pravic pišemo v %LOCALAPPDATA%\WinForge\logs - brez napak v dnevniku.
-    $logName = '{0:yyyy-MM-dd}.log' -f (Get-Date)
-    try {
-        Add-Content -Path (Join-Path (Get-WFDataPath 'logs') $logName) -Value $line -Encoding UTF8 -ErrorAction Stop
-    } catch {
+    # Testi (WINFORGE_NOLOG=1) ne pišejo v pravi dnevnik uporabnika.
+    if ($env:WINFORGE_NOLOG -ne '1') {
+        $logName = '{0:yyyy-MM-dd}.log' -f (Get-Date)
         try {
-            $alt = Join-Path $env:LOCALAPPDATA 'WinForge\logs'
-            if (-not (Test-Path $alt)) { New-Item -ItemType Directory -Path $alt -Force -ErrorAction Stop | Out-Null }
-            Add-Content -Path (Join-Path $alt $logName) -Value $line -Encoding UTF8 -ErrorAction Stop
-        } catch { }
+            Add-Content -Path (Join-Path (Get-WFDataPath 'logs') $logName) -Value $line -Encoding UTF8 -ErrorAction Stop
+        } catch {
+            try {
+                $alt = Join-Path $env:LOCALAPPDATA 'WinForge\logs'
+                if (-not (Test-Path $alt)) { New-Item -ItemType Directory -Path $alt -Force -ErrorAction Stop | Out-Null }
+                Add-Content -Path (Join-Path $alt $logName) -Value $line -Encoding UTF8 -ErrorAction Stop
+            } catch { }
+        }
     }
     $queue = Get-Variable -Name WFLogQueue -Scope Global -ValueOnly -ErrorAction SilentlyContinue
     if ($null -ne $queue) {
