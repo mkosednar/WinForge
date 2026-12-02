@@ -1,466 +1,1180 @@
 {
-    "items":  [
-                  {
-                      "id":  "Microsoft.BingNews",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Novice (Bing News)",
-                                   "en":  "News (Bing News)"
-                               },
-                      "description":  {
-                                          "sl":  "Aplikacija z novicami.",
-                                          "en":  "News app."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.BingWeather",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Vreme (Bing Weather)",
-                                   "en":  "Weather (Bing Weather)"
-                               },
-                      "description":  {
-                                          "sl":  "Vremenska aplikacija.",
-                                          "en":  "Weather app."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.GetHelp",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Pomoč (Get Help)",
-                                   "en":  "Get Help"
-                               },
-                      "description":  {
-                                          "sl":  "Aplikacija za podporo.",
-                                          "en":  "Support app."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.Getstarted",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Nasveti (Tips)",
-                                   "en":  "Tips"
-                               },
-                      "description":  {
-                                          "sl":  "Nasveti za Windows.",
-                                          "en":  "Windows tips."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.MicrosoftSolitaireCollection",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Solitaire Collection",
-                                   "en":  "Solitaire Collection"
-                               },
-                      "description":  {
-                                          "sl":  "Igre s kartami z oglasi.",
-                                          "en":  "Card games with ads."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.MicrosoftOfficeHub",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Office Hub / Microsoft 365",
-                                   "en":  "Office Hub / Microsoft 365"
-                               },
-                      "description":  {
-                                          "sl":  "Promocijska aplikacija za Office.",
-                                          "en":  "Office promotional app."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.People",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Ljudje (People)",
-                                   "en":  "People"
-                               },
-                      "description":  {
-                                          "sl":  "Stiki.",
-                                          "en":  "Contacts."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.WindowsFeedbackHub",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Središče za povratne informacije",
-                                   "en":  "Feedback Hub"
-                               },
-                      "description":  {
-                                          "sl":  "Feedback Hub.",
-                                          "en":  "Feedback Hub."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.WindowsMaps",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Zemljevidi",
-                                   "en":  "Maps"
-                               },
-                      "description":  {
-                                          "sl":  "Windows Maps.",
-                                          "en":  "Windows Maps."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.MixedReality.Portal",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Mixed Reality Portal",
-                                   "en":  "Mixed Reality Portal"
-                               },
-                      "description":  {
-                                          "sl":  "Portal za VR naglavne naprave.",
-                                          "en":  "Portal for VR headsets."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.SkypeApp",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Skype",
-                                   "en":  "Skype"
-                               },
-                      "description":  {
-                                          "sl":  "Skype (UWP).",
-                                          "en":  "Skype (UWP)."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.549981C3F5F10",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Cortana",
-                                   "en":  "Cortana"
-                               },
-                      "description":  {
-                                          "sl":  "Glasovna pomočnica Cortana.",
-                                          "en":  "Cortana voice assistant."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.Todos",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Microsoft To Do",
-                                   "en":  "Microsoft To Do"
-                               },
-                      "description":  {
-                                          "sl":  "Seznami opravil.",
-                                          "en":  "To-do lists."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.PowerAutomateDesktop",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Power Automate",
-                                   "en":  "Power Automate"
-                               },
-                      "description":  {
-                                          "sl":  "Avtomatizacija opravil.",
-                                          "en":  "Task automation."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.ZuneMusic",
-                      "category":  "microsoft",
-                      "risk":  "medium",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Groove / Media Player",
-                                   "en":  "Groove / Media Player"
-                               },
-                      "description":  {
-                                          "sl":  "Predvajalnik glasbe. Na Win 11 je to novi Media Player.",
-                                          "en":  "Music player. On Win 11 this is the new Media Player."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.ZuneVideo",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Filmi in TV",
-                                   "en":  "Movies \u0026 TV"
-                               },
-                      "description":  {
-                                          "sl":  "Predvajalnik videa.",
-                                          "en":  "Video player."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.YourPhone",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Povezava s telefonom",
-                                   "en":  "Phone Link"
-                               },
-                      "description":  {
-                                          "sl":  "Phone Link.",
-                                          "en":  "Phone Link."
-                                      }
-                  },
-                  {
-                      "id":  "Clipchamp.Clipchamp",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Clipchamp",
-                                   "en":  "Clipchamp"
-                               },
-                      "description":  {
-                                          "sl":  "Video urejevalnik.",
-                                          "en":  "Video editor."
-                                      }
-                  },
-                  {
-                      "id":  "MicrosoftTeams",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Teams (osebni)",
-                                   "en":  "Teams (personal)"
-                               },
-                      "description":  {
-                                          "sl":  "Osebna različica Teams (Chat).",
-                                          "en":  "Personal Teams (Chat)."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.GamingApp",
-                      "category":  "xbox",
-                      "risk":  "medium",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Xbox aplikacija",
-                                   "en":  "Xbox app"
-                               },
-                      "description":  {
-                                          "sl":  "Potrebna za Game Pass za PC.",
-                                          "en":  "Required for PC Game Pass."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.XboxGamingOverlay",
-                      "category":  "xbox",
-                      "risk":  "medium",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Xbox Game Bar",
-                                   "en":  "Xbox Game Bar"
-                               },
-                      "description":  {
-                                          "sl":  "Prekrivni sloj Win+G; nekatere igre ga uporabljajo.",
-                                          "en":  "Win+G overlay; some games use it."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.Xbox.TCUI",
-                      "category":  "xbox",
-                      "risk":  "high",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Xbox TCUI",
-                                   "en":  "Xbox TCUI"
-                               },
-                      "description":  {
-                                          "sl":  "Komponenta za Xbox prijavo v igrah. Odstrani samo, če ne igraš iger iz Microsoft Store.",
-                                          "en":  "Xbox sign-in component used by games. Remove only if you don\u0027t play Microsoft Store games."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.Copilot",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Copilot (aplikacija)",
-                                   "en":  "Copilot (app)"
-                               },
-                      "description":  {
-                                          "sl":  "Samostojna aplikacija Copilot.",
-                                          "en":  "Standalone Copilot app."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.OutlookForWindows",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Outlook (novi)",
-                                   "en":  "Outlook (new)"
-                               },
-                      "description":  {
-                                          "sl":  "Novi Outlook za Windows (spletni). Klasičnega Outlooka iz Microsoft 365 ne odstrani.",
-                                          "en":  "New web-based Outlook for Windows. Does not remove classic Outlook from Microsoft 365."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.Windows.DevHome",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Dev Home",
-                                   "en":  "Dev Home"
-                               },
-                      "description":  {
-                                          "sl":  "Nadzorna plošča za razvijalce (Microsoft jo je ukinil).",
-                                          "en":  "Developer dashboard (retired by Microsoft)."
-                                      }
-                  },
-                  {
-                      "id":  "MicrosoftCorporationII.QuickAssist",
-                      "category":  "microsoft",
-                      "risk":  "medium",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Hitra pomoč (Quick Assist)",
-                                   "en":  "Quick Assist"
-                               },
-                      "description":  {
-                                          "sl":  "Vgrajena oddaljena pomoč. Pogosto zlorabljena pri prevarah s \"tehnično podporo\".",
-                                          "en":  "Built-in remote help. Often abused in \"tech support\" scams."
-                                      }
-                  },
-                  {
-                      "id":  "MicrosoftCorporationII.MicrosoftFamily",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Microsoft Family",
-                                   "en":  "Microsoft Family"
-                               },
-                      "description":  {
-                                          "sl":  "Starševski nadzor Microsoft Family.",
-                                          "en":  "Microsoft Family parental controls."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.BingSearch",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "Bing Search",
-                                   "en":  "Bing Search"
-                               },
-                      "description":  {
-                                          "sl":  "Aplikacija Bing iskanja.",
-                                          "en":  "Bing Search app."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.WindowsAlarms",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Ura (alarmi)",
-                                   "en":  "Clock (alarms)"
-                               },
-                      "description":  {
-                                          "sl":  "Aplikacija Ura z alarmi in štoparico.",
-                                          "en":  "Clock app with alarms and stopwatch."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.WindowsSoundRecorder",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Snemalnik zvoka",
-                                   "en":  "Sound Recorder"
-                               },
-                      "description":  {
-                                          "sl":  "Snemalnik zvoka.",
-                                          "en":  "Sound Recorder."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.Microsoft3DViewer",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  true,
-                      "name":  {
-                                   "sl":  "3D pregledovalnik",
-                                   "en":  "3D Viewer"
-                               },
-                      "description":  {
-                                          "sl":  "Pregledovalnik 3D modelov.",
-                                          "en":  "3D model viewer."
-                                      }
-                  },
-                  {
-                      "id":  "Microsoft.MSPaint",
-                      "category":  "microsoft",
-                      "risk":  "low",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Paint 3D",
-                                   "en":  "Paint 3D"
-                               },
-                      "description":  {
-                                          "sl":  "Paint 3D (Windows 10). Klasičnega Slikarja ne odstrani.",
-                                          "en":  "Paint 3D (Windows 10). Does not remove classic Paint."
-                                      }
-                  },
-                  {
-                      "id":  "MicrosoftWindows.Client.WebExperience",
-                      "category":  "microsoft",
-                      "risk":  "medium",
-                      "recommended":  false,
-                      "name":  {
-                                   "sl":  "Pripomočki (Widgets)",
-                                   "en":  "Widgets"
-                               },
-                      "description":  {
-                                          "sl":  "Platforma za pripomočke v opravilni vrstici (Windows 11). Za samo skrivanje uporabi nastavitev pod Videz.",
-                                          "en":  "Taskbar widgets platform (Windows 11). To only hide them, use the setting under Appearance."
-                                      }
-                  }
-              ]
+    "items": [
+        {
+            "id": "Microsoft.BingNews",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Novice (Bing News)",
+                "en": "News (Bing News)"
+            },
+            "description": {
+                "sl": "Aplikacija z novicami.",
+                "en": "News app."
+            }
+        },
+        {
+            "id": "Microsoft.BingWeather",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Vreme (Bing Weather)",
+                "en": "Weather (Bing Weather)"
+            },
+            "description": {
+                "sl": "Vremenska aplikacija.",
+                "en": "Weather app."
+            }
+        },
+        {
+            "id": "Microsoft.GetHelp",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Pomoč (Get Help)",
+                "en": "Get Help"
+            },
+            "description": {
+                "sl": "Aplikacija za podporo.",
+                "en": "Support app."
+            }
+        },
+        {
+            "id": "Microsoft.Getstarted",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Nasveti (Tips)",
+                "en": "Tips"
+            },
+            "description": {
+                "sl": "Nasveti za Windows.",
+                "en": "Windows tips."
+            }
+        },
+        {
+            "id": "Microsoft.MicrosoftSolitaireCollection",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Solitaire Collection",
+                "en": "Solitaire Collection"
+            },
+            "description": {
+                "sl": "Igre s kartami z oglasi.",
+                "en": "Card games with ads."
+            }
+        },
+        {
+            "id": "Microsoft.MicrosoftOfficeHub",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Office Hub / Microsoft 365",
+                "en": "Office Hub / Microsoft 365"
+            },
+            "description": {
+                "sl": "Promocijska aplikacija za Office.",
+                "en": "Office promotional app."
+            }
+        },
+        {
+            "id": "Microsoft.People",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Ljudje (People)",
+                "en": "People"
+            },
+            "description": {
+                "sl": "Stiki.",
+                "en": "Contacts."
+            }
+        },
+        {
+            "id": "Microsoft.WindowsFeedbackHub",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Središče za povratne informacije",
+                "en": "Feedback Hub"
+            },
+            "description": {
+                "sl": "Feedback Hub.",
+                "en": "Feedback Hub."
+            }
+        },
+        {
+            "id": "Microsoft.WindowsMaps",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Zemljevidi",
+                "en": "Maps"
+            },
+            "description": {
+                "sl": "Windows Maps.",
+                "en": "Windows Maps."
+            }
+        },
+        {
+            "id": "Microsoft.MixedReality.Portal",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Mixed Reality Portal",
+                "en": "Mixed Reality Portal"
+            },
+            "description": {
+                "sl": "Portal za VR naglavne naprave.",
+                "en": "Portal for VR headsets."
+            }
+        },
+        {
+            "id": "Microsoft.SkypeApp",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Skype",
+                "en": "Skype"
+            },
+            "description": {
+                "sl": "Skype (UWP).",
+                "en": "Skype (UWP)."
+            }
+        },
+        {
+            "id": "Microsoft.549981C3F5F10",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Cortana",
+                "en": "Cortana"
+            },
+            "description": {
+                "sl": "Glasovna pomočnica Cortana.",
+                "en": "Cortana voice assistant."
+            }
+        },
+        {
+            "id": "Microsoft.Todos",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Microsoft To Do",
+                "en": "Microsoft To Do"
+            },
+            "description": {
+                "sl": "Seznami opravil.",
+                "en": "To-do lists."
+            }
+        },
+        {
+            "id": "Microsoft.PowerAutomateDesktop",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Power Automate",
+                "en": "Power Automate"
+            },
+            "description": {
+                "sl": "Avtomatizacija opravil.",
+                "en": "Task automation."
+            }
+        },
+        {
+            "id": "Microsoft.ZuneMusic",
+            "category": "microsoft",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Groove / Media Player",
+                "en": "Groove / Media Player"
+            },
+            "description": {
+                "sl": "Predvajalnik glasbe. Na Win 11 je to novi Media Player.",
+                "en": "Music player. On Win 11 this is the new Media Player."
+            }
+        },
+        {
+            "id": "Microsoft.ZuneVideo",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Filmi in TV",
+                "en": "Movies & TV"
+            },
+            "description": {
+                "sl": "Predvajalnik videa.",
+                "en": "Video player."
+            }
+        },
+        {
+            "id": "Microsoft.YourPhone",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Povezava s telefonom",
+                "en": "Phone Link"
+            },
+            "description": {
+                "sl": "Phone Link.",
+                "en": "Phone Link."
+            }
+        },
+        {
+            "id": "Clipchamp.Clipchamp",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Clipchamp",
+                "en": "Clipchamp"
+            },
+            "description": {
+                "sl": "Video urejevalnik.",
+                "en": "Video editor."
+            }
+        },
+        {
+            "id": "MicrosoftTeams",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Teams (osebni)",
+                "en": "Teams (personal)"
+            },
+            "description": {
+                "sl": "Osebna različica Teams (Chat).",
+                "en": "Personal Teams (Chat)."
+            }
+        },
+        {
+            "id": "Microsoft.GamingApp",
+            "category": "xbox",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Xbox aplikacija",
+                "en": "Xbox app"
+            },
+            "description": {
+                "sl": "Potrebna za Game Pass za PC.",
+                "en": "Required for PC Game Pass."
+            }
+        },
+        {
+            "id": "Microsoft.XboxGamingOverlay",
+            "category": "xbox",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Xbox Game Bar",
+                "en": "Xbox Game Bar"
+            },
+            "description": {
+                "sl": "Prekrivni sloj Win+G; nekatere igre ga uporabljajo.",
+                "en": "Win+G overlay; some games use it."
+            }
+        },
+        {
+            "id": "Microsoft.Xbox.TCUI",
+            "category": "xbox",
+            "risk": "high",
+            "recommended": false,
+            "name": {
+                "sl": "Xbox TCUI",
+                "en": "Xbox TCUI"
+            },
+            "description": {
+                "sl": "Komponenta za Xbox prijavo v igrah. Odstrani samo, če ne igraš iger iz Microsoft Store.",
+                "en": "Xbox sign-in component used by games. Remove only if you don't play Microsoft Store games."
+            }
+        },
+        {
+            "id": "Microsoft.Copilot",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Copilot (aplikacija)",
+                "en": "Copilot (app)"
+            },
+            "description": {
+                "sl": "Samostojna aplikacija Copilot.",
+                "en": "Standalone Copilot app."
+            }
+        },
+        {
+            "id": "Microsoft.OutlookForWindows",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Outlook (novi)",
+                "en": "Outlook (new)"
+            },
+            "description": {
+                "sl": "Novi Outlook za Windows (spletni). Klasičnega Outlooka iz Microsoft 365 ne odstrani.",
+                "en": "New web-based Outlook for Windows. Does not remove classic Outlook from Microsoft 365."
+            }
+        },
+        {
+            "id": "Microsoft.Windows.DevHome",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Dev Home",
+                "en": "Dev Home"
+            },
+            "description": {
+                "sl": "Nadzorna plošča za razvijalce (Microsoft jo je ukinil).",
+                "en": "Developer dashboard (retired by Microsoft)."
+            }
+        },
+        {
+            "id": "MicrosoftCorporationII.QuickAssist",
+            "category": "microsoft",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Hitra pomoč (Quick Assist)",
+                "en": "Quick Assist"
+            },
+            "description": {
+                "sl": "Vgrajena oddaljena pomoč. Pogosto zlorabljena pri prevarah s \"tehnično podporo\".",
+                "en": "Built-in remote help. Often abused in \"tech support\" scams."
+            }
+        },
+        {
+            "id": "MicrosoftCorporationII.MicrosoftFamily",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Microsoft Family",
+                "en": "Microsoft Family"
+            },
+            "description": {
+                "sl": "Starševski nadzor Microsoft Family.",
+                "en": "Microsoft Family parental controls."
+            }
+        },
+        {
+            "id": "Microsoft.BingSearch",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Bing Search",
+                "en": "Bing Search"
+            },
+            "description": {
+                "sl": "Aplikacija Bing iskanja.",
+                "en": "Bing Search app."
+            }
+        },
+        {
+            "id": "Microsoft.WindowsAlarms",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Ura (alarmi)",
+                "en": "Clock (alarms)"
+            },
+            "description": {
+                "sl": "Aplikacija Ura z alarmi in štoparico.",
+                "en": "Clock app with alarms and stopwatch."
+            }
+        },
+        {
+            "id": "Microsoft.WindowsSoundRecorder",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Snemalnik zvoka",
+                "en": "Sound Recorder"
+            },
+            "description": {
+                "sl": "Snemalnik zvoka.",
+                "en": "Sound Recorder."
+            }
+        },
+        {
+            "id": "Microsoft.Microsoft3DViewer",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "3D pregledovalnik",
+                "en": "3D Viewer"
+            },
+            "description": {
+                "sl": "Pregledovalnik 3D modelov.",
+                "en": "3D model viewer."
+            }
+        },
+        {
+            "id": "Microsoft.MSPaint",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Paint 3D",
+                "en": "Paint 3D"
+            },
+            "description": {
+                "sl": "Paint 3D (Windows 10). Klasičnega Slikarja ne odstrani.",
+                "en": "Paint 3D (Windows 10). Does not remove classic Paint."
+            }
+        },
+        {
+            "id": "MicrosoftWindows.Client.WebExperience",
+            "category": "microsoft",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Pripomočki (Widgets)",
+                "en": "Widgets"
+            },
+            "description": {
+                "sl": "Platforma za pripomočke v opravilni vrstici (Windows 11). Za samo skrivanje uporabi nastavitev pod Videz.",
+                "en": "Taskbar widgets platform (Windows 11). To only hide them, use the setting under Appearance."
+            }
+        },
+        {
+            "id": "Microsoft.3DBuilder",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "3D Builder",
+                "en": "3D Builder"
+            },
+            "description": {
+                "sl": "Stara aplikacija za 3D modele.",
+                "en": "Old 3D modelling app."
+            }
+        },
+        {
+            "id": "Microsoft.Print3D",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Print 3D",
+                "en": "Print 3D"
+            },
+            "description": {
+                "sl": "Stara aplikacija za 3D tisk.",
+                "en": "Old 3D printing app."
+            }
+        },
+        {
+            "id": "Microsoft.BingFinance",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Finance (Bing)",
+                "en": "Money (Bing)"
+            },
+            "description": {
+                "sl": "Aplikacija s finančnimi novicami.",
+                "en": "Financial news app."
+            }
+        },
+        {
+            "id": "Microsoft.BingSports",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Šport (Bing)",
+                "en": "Sports (Bing)"
+            },
+            "description": {
+                "sl": "Aplikacija s športnimi novicami.",
+                "en": "Sports news app."
+            }
+        },
+        {
+            "id": "Microsoft.BingTravel",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Potovanja (Bing)",
+                "en": "Travel (Bing)"
+            },
+            "description": {
+                "sl": "Aplikacija za potovanja.",
+                "en": "Travel app."
+            }
+        },
+        {
+            "id": "Microsoft.BingFoodAndDrink",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Hrana in pijača (Bing)",
+                "en": "Food & Drink (Bing)"
+            },
+            "description": {
+                "sl": "Aplikacija z recepti.",
+                "en": "Recipes app."
+            }
+        },
+        {
+            "id": "Microsoft.BingHealthAndFitness",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Zdravje in fitnes (Bing)",
+                "en": "Health & Fitness (Bing)"
+            },
+            "description": {
+                "sl": "Aplikacija za zdravje.",
+                "en": "Health app."
+            }
+        },
+        {
+            "id": "Microsoft.BingTranslator",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Prevajalnik (Bing)",
+                "en": "Translator (Bing)"
+            },
+            "description": {
+                "sl": "Aplikacija za prevajanje.",
+                "en": "Translation app."
+            }
+        },
+        {
+            "id": "Microsoft.Windows.AIHub",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "AI Hub",
+                "en": "AI Hub"
+            },
+            "description": {
+                "sl": "Predstavitev funkcij AI v Windows 11.",
+                "en": "Showcase of AI features in Windows 11."
+            }
+        },
+        {
+            "id": "Microsoft.Messaging",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Sporočila",
+                "en": "Messaging"
+            },
+            "description": {
+                "sl": "Stara aplikacija za sporočila.",
+                "en": "Old messaging app."
+            }
+        },
+        {
+            "id": "Microsoft.OneConnect",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Mobilni paketi",
+                "en": "Mobile Plans"
+            },
+            "description": {
+                "sl": "Aplikacija za mobilne podatkovne pakete.",
+                "en": "Mobile data plans app."
+            }
+        },
+        {
+            "id": "Microsoft.NetworkSpeedTest",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Network Speed Test",
+                "en": "Network Speed Test"
+            },
+            "description": {
+                "sl": "Preizkus hitrosti povezave.",
+                "en": "Connection speed test."
+            }
+        },
+        {
+            "id": "Microsoft.Office.Sway",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Sway",
+                "en": "Sway"
+            },
+            "description": {
+                "sl": "Aplikacija za predstavitve Sway.",
+                "en": "Sway presentation app."
+            }
+        },
+        {
+            "id": "Microsoft.Office.OneNote",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "OneNote za Windows 10",
+                "en": "OneNote for Windows 10"
+            },
+            "description": {
+                "sl": "Stara različica OneNote (namizni OneNote ostane).",
+                "en": "Old OneNote app (desktop OneNote is not affected)."
+            }
+        },
+        {
+            "id": "Microsoft.MicrosoftJournal",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Journal",
+                "en": "Journal"
+            },
+            "description": {
+                "sl": "Zapiski s pisalom.",
+                "en": "Pen note-taking app."
+            }
+        },
+        {
+            "id": "Microsoft.MicrosoftPowerBIForWindows",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Power BI (aplikacija Store)",
+                "en": "Power BI (Store app)"
+            },
+            "description": {
+                "sl": "Pregledovalnik poročil Power BI.",
+                "en": "Power BI report viewer."
+            }
+        },
+        {
+            "id": "Microsoft.MicrosoftStickyNotes",
+            "category": "microsoft",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Lepljivi listki",
+                "en": "Sticky Notes"
+            },
+            "description": {
+                "sl": "Beležke na namizju. Opombe, sinhronizirane z računom, ostanejo v oblaku.",
+                "en": "Desktop sticky notes. Notes synced to your account stay in the cloud."
+            }
+        },
+        {
+            "id": "Microsoft.Whiteboard",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Whiteboard",
+                "en": "Whiteboard"
+            },
+            "description": {
+                "sl": "Digitalna tabla.",
+                "en": "Digital whiteboard."
+            }
+        },
+        {
+            "id": "microsoft.windowscommunicationsapps",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Pošta in Koledar",
+                "en": "Mail and Calendar"
+            },
+            "description": {
+                "sl": "Stari aplikaciji Pošta in Koledar (nadomestil ju je novi Outlook).",
+                "en": "The old Mail and Calendar apps (replaced by the new Outlook)."
+            }
+        },
+        {
+            "id": "MSTeams",
+            "category": "microsoft",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Microsoft Teams (novi)",
+                "en": "Microsoft Teams (new)"
+            },
+            "description": {
+                "sl": "Novi Teams. Če ga uporabljaš za delo ali šolo, ga ne odstrani.",
+                "en": "The new Teams. Do not remove it if you use it for work or school."
+            }
+        },
+        {
+            "id": "Microsoft.M365Companions",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Microsoft 365 Companions",
+                "en": "Microsoft 365 Companions"
+            },
+            "description": {
+                "sl": "Pomožne aplikacije Microsoft 365 v opravilni vrstici.",
+                "en": "Microsoft 365 helper apps on the taskbar."
+            }
+        },
+        {
+            "id": "MicrosoftCorporationII.Windows365",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Windows 365",
+                "en": "Windows 365"
+            },
+            "description": {
+                "sl": "Odjemalec za Windows v oblaku (naročnina).",
+                "en": "Client for Windows in the cloud (subscription)."
+            }
+        },
+        {
+            "id": "Microsoft.RemoteDesktop",
+            "category": "microsoft",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "Oddaljeno namizje (aplikacija Store)",
+                "en": "Remote Desktop (Store app)"
+            },
+            "description": {
+                "sl": "Aplikacija Store za oddaljeno namizje (mstsc ostane).",
+                "en": "Store Remote Desktop app (mstsc is not affected)."
+            }
+        },
+        {
+            "id": "MicrosoftWindows.CrossDevice",
+            "category": "microsoft",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Izkušnja med napravami",
+                "en": "Cross Device Experience"
+            },
+            "description": {
+                "sl": "Povezava telefona z računalnikom v meniju Start in Raziskovalcu.",
+                "en": "Phone-to-PC integration in Start and File Explorer."
+            }
+        },
+        {
+            "id": "Microsoft.StartExperiencesApp",
+            "category": "microsoft",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Izkušnje menija Start",
+                "en": "Start Experiences"
+            },
+            "description": {
+                "sl": "Dodatki v novem meniju Start (Windows 11).",
+                "en": "Extras in the new Start menu (Windows 11)."
+            }
+        },
+        {
+            "id": "Microsoft.XboxApp",
+            "category": "xbox",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Xbox Console Companion",
+                "en": "Xbox Console Companion"
+            },
+            "description": {
+                "sl": "Stara aplikacija Xbox.",
+                "en": "Old Xbox app."
+            }
+        },
+        {
+            "id": "Microsoft.XboxGameOverlay",
+            "category": "xbox",
+            "risk": "medium",
+            "recommended": false,
+            "name": {
+                "sl": "Xbox Game Overlay",
+                "en": "Xbox Game Overlay"
+            },
+            "description": {
+                "sl": "Prekrivni sloj za igre. Potreben za Game Bar.",
+                "en": "In-game overlay. Needed by Game Bar."
+            }
+        },
+        {
+            "id": "SpotifyAB.SpotifyMusic",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Spotify (vnaprej nameščen)",
+                "en": "Spotify (preinstalled)"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Spotify.",
+                "en": "Preinstalled Spotify app."
+            }
+        },
+        {
+            "id": "4DF9E0F8.Netflix",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Netflix",
+                "en": "Netflix"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Netflix.",
+                "en": "Preinstalled Netflix app."
+            }
+        },
+        {
+            "id": "Disney.37853FC22B2CE",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Disney+",
+                "en": "Disney+"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Disney+.",
+                "en": "Preinstalled Disney+ app."
+            }
+        },
+        {
+            "id": "AmazonVideo.PrimeVideo",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Prime Video",
+                "en": "Prime Video"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Prime Video.",
+                "en": "Preinstalled Prime Video app."
+            }
+        },
+        {
+            "id": "Amazon.com.Amazon",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Amazon",
+                "en": "Amazon"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Amazon.",
+                "en": "Preinstalled Amazon app."
+            }
+        },
+        {
+            "id": "BytedancePte.Ltd.TikTok",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "TikTok",
+                "en": "TikTok"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija TikTok.",
+                "en": "Preinstalled TikTok app."
+            }
+        },
+        {
+            "id": "Facebook.Instagram",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Instagram",
+                "en": "Instagram"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Instagram.",
+                "en": "Preinstalled Instagram app."
+            }
+        },
+        {
+            "id": "Facebook.Facebook",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Facebook",
+                "en": "Facebook"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Facebook.",
+                "en": "Preinstalled Facebook app."
+            }
+        },
+        {
+            "id": "king.com.CandyCrushSaga",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Candy Crush Saga",
+                "en": "Candy Crush Saga"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena igra.",
+                "en": "Preinstalled game."
+            }
+        },
+        {
+            "id": "king.com.CandyCrushSodaSaga",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Candy Crush Soda Saga",
+                "en": "Candy Crush Soda Saga"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena igra.",
+                "en": "Preinstalled game."
+            }
+        },
+        {
+            "id": "king.com.BubbleWitch3Saga",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Bubble Witch 3 Saga",
+                "en": "Bubble Witch 3 Saga"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena igra.",
+                "en": "Preinstalled game."
+            }
+        },
+        {
+            "id": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
+            "category": "thirdparty",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Photoshop Express",
+                "en": "Photoshop Express"
+            },
+            "description": {
+                "sl": "Vnaprej nameščena aplikacija Adobe.",
+                "en": "Preinstalled Adobe app."
+            }
+        },
+        {
+            "id": "AD2F1837.HPJumpStarts",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "HP JumpStart",
+                "en": "HP JumpStart"
+            },
+            "description": {
+                "sl": "Predstavitev ob prvem zagonu HP.",
+                "en": "HP first-run tour."
+            }
+        },
+        {
+            "id": "AD2F1837.HPWelcome",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "HP Welcome",
+                "en": "HP Welcome"
+            },
+            "description": {
+                "sl": "Pozdravna aplikacija HP.",
+                "en": "HP welcome app."
+            }
+        },
+        {
+            "id": "AD2F1837.HPRegistration",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "HP Registration",
+                "en": "HP Registration"
+            },
+            "description": {
+                "sl": "Registracija izdelka HP.",
+                "en": "HP product registration."
+            }
+        },
+        {
+            "id": "AD2F1837.HPConnectedMusic",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "HP Connected Music",
+                "en": "HP Connected Music"
+            },
+            "description": {
+                "sl": "Glasbena aplikacija HP.",
+                "en": "HP music app."
+            }
+        },
+        {
+            "id": "AD2F1837.HPConnectedPhotopoweredbySnapfish",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "HP Connected Photo",
+                "en": "HP Connected Photo"
+            },
+            "description": {
+                "sl": "Aplikacija za fotografije HP (Snapfish).",
+                "en": "HP photo app (Snapfish)."
+            }
+        },
+        {
+            "id": "AD2F1837.HPPrivacySettings",
+            "category": "oem",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "HP Privacy Settings",
+                "en": "HP Privacy Settings"
+            },
+            "description": {
+                "sl": "Nastavitve zasebnosti HP.",
+                "en": "HP privacy settings."
+            }
+        },
+        {
+            "id": "AD2F1837.HPEasyClean",
+            "category": "oem",
+            "risk": "low",
+            "recommended": false,
+            "name": {
+                "sl": "HP Easy Clean",
+                "en": "HP Easy Clean"
+            },
+            "description": {
+                "sl": "Zaklep zaslona in tipkovnice za čiščenje.",
+                "en": "Locks screen and keyboard for cleaning."
+            }
+        },
+        {
+            "id": "DellInc.DellDigitalDelivery",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Dell Digital Delivery",
+                "en": "Dell Digital Delivery"
+            },
+            "description": {
+                "sl": "Prenos programov, kupljenih z računalnikom Dell.",
+                "en": "Downloads software bought with a Dell PC."
+            }
+        },
+        {
+            "id": "DellInc.DellMobileConnect",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Dell Mobile Connect",
+                "en": "Dell Mobile Connect"
+            },
+            "description": {
+                "sl": "Povezava telefona z računalnikom Dell.",
+                "en": "Phone link for Dell PCs."
+            }
+        },
+        {
+            "id": "AcerIncorporated.AcerRegistration",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Acer Registration",
+                "en": "Acer Registration"
+            },
+            "description": {
+                "sl": "Registracija izdelka Acer.",
+                "en": "Acer product registration."
+            }
+        },
+        {
+            "id": "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Samsung Welcome",
+                "en": "Samsung Welcome"
+            },
+            "description": {
+                "sl": "Pozdravna aplikacija Samsung.",
+                "en": "Samsung welcome app."
+            }
+        },
+        {
+            "id": "SAMSUNGELECTRONICSCO.LTD.Bixby",
+            "category": "oem",
+            "risk": "low",
+            "recommended": true,
+            "name": {
+                "sl": "Bixby",
+                "en": "Bixby"
+            },
+            "description": {
+                "sl": "Glasovni pomočnik Samsung.",
+                "en": "Samsung voice assistant."
+            }
+        }
+    ]
 }

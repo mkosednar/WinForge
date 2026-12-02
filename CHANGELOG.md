@@ -3,12 +3,18 @@
 Seznam sprememb za uporabnike. Opis vsake izdaje na GitHubu in GitLabu se samodejno vzame iz tega
 dokumenta (razdelek `## vX.Y.Z`).
 
-## v0.4.6
+## v0.5.0
 
+- **79 novih aplikacij** (skupaj 372), med njimi Zen Browser, Proton Mail/Pass/Drive, Cursor, Zed, Python 3.14, Node.js, Rust, uv, Visual Studio 2026, Amazon Corretto, PDF-XChange Editor, PDFgear, Jellyfin, Plex, Sunshine, Mullvad VPN, Cloudflare WARP, Files, Total Commander, StartAllBack, TranslucentTB, O&O ShutUp10++, NTLite, DISMTools in orodja Sysinternals (RDCMan, PsTools, TCPView, Autologon).
+- **42 novih nastavitev** (vse povratne, skupaj 127), med njimi: onemogoči rezervirani prostor (sprosti 7–10 GB), telemetrija Microsoft Office, Edge in Chrome brez funkcij AI, Click to Do in AI v Slikarju izklopljeni, Defender blokira neželene programe (PUA) in zaščita omrežja, zaščita LSA, onemogoči AutoPlay, onemogoči hitri zagon, strojno pospešeno razporejanje GPE, sekunde na uri, kompakten Raziskovalec, Klepet/Teams skrit iz opravilne vrstice, klasični Outlook brez samodejne selitve.
+- **Debloat: 51 novih aplikacij** (skupaj 84): dodatne Microsoftove (Bing, Sway, Pošta in Koledar, novi Teams …), vnaprej nameščene aplikacije tretjih oseb (Spotify, Netflix, Disney+, TikTok, Candy Crush …) in dodatki proizvajalcev (HP, Dell, Acer, Samsung).
 - Ob zagonu z `irm https://kosednar.eu/winforge | iex` ali z bližnjice se v ozadju ne odpirajo več dodatna okna PowerShell.
 
 **English**
 
+- **79 new apps** (372 in total), including Zen Browser, Proton Mail/Pass/Drive, Cursor, Zed, Python 3.14, Node.js, Rust, uv, Visual Studio 2026, Amazon Corretto, PDF-XChange Editor, PDFgear, Jellyfin, Plex, Sunshine, Mullvad VPN, Cloudflare WARP, Files, Total Commander, StartAllBack, TranslucentTB, O&O ShutUp10++, NTLite, DISMTools and Sysinternals tools (RDCMan, PsTools, TCPView, Autologon).
+- **42 new tweaks** (all reversible, 127 in total), including: disable reserved storage (frees 7–10 GB), Microsoft Office telemetry, Edge and Chrome without AI features, Click to Do and Paint AI off, Defender blocks unwanted apps (PUA) and network protection, LSA protection, disable AutoPlay, disable Fast Startup, hardware-accelerated GPU scheduling, seconds in the clock, compact File Explorer, Chat/Teams hidden from the taskbar, classic Outlook without automatic migration.
+- **Debloat: 51 new apps** (84 in total): more Microsoft apps (Bing, Sway, Mail and Calendar, new Teams …), preinstalled third-party apps (Spotify, Netflix, Disney+, TikTok, Candy Crush …) and manufacturer extras (HP, Dell, Acer, Samsung).
 - Starting with `irm https://kosednar.eu/winforge | iex` or from a shortcut no longer opens extra PowerShell windows in the background.
 
 ## v0.4.5

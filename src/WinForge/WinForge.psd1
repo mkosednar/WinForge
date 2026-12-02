@@ -1,6 +1,6 @@
 ﻿@{
     RootModule           = 'WinForge.psm1'
-    ModuleVersion        = '0.4.5'
+    ModuleVersion        = '0.5.0'
     GUID                 = '6f3c7f1e-2a7b-4f39-9a51-0f2a3b9d8c41'
     Author               = 'Marko Kosednar'
     CompanyName          = 'Marko Kosednar, System Engineer'

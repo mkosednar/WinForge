@@ -19,12 +19,12 @@ WinForge is a modern alternative to one-liners such as `irm christitus.com/win |
 
 | | |
 |---|---|
-| **293 apps** in 21 categories | browsers, Microsoft 365/Teams/OneNote, utilities, security, encryption, backup, remote support (TeamViewer, AnyDesk, RustDesk, ISL Light …), networking & VPN (FortiClient, OpenVPN, WinBox …), drivers (Snappy Driver Installer, Dell/Lenovo/HP tools), development & DevOps, databases (pgAdmin, MySQL Workbench, DBeaver, MongoDB Compass …), media, games … |
+| **372 apps** in 21 categories | browsers, Microsoft 365/Teams/OneNote, utilities, security, encryption, backup, remote support (TeamViewer, AnyDesk, RustDesk, ISL Light …), networking & VPN (FortiClient, OpenVPN, WinBox …), drivers (Snappy Driver Installer, Dell/Lenovo/HP tools), development & DevOps, databases (pgAdmin, MySQL Workbench, DBeaver, MongoDB Compass …), media, games … |
 | **Two package sources** | **winget** or **Chocolatey** — switch in the sidebar. Chocolatey can run **portable** (WinForge-only folder, PATH untouched) or be installed system-wide. |
 | **Legitimacy checks** | winget: publisher, manifest SHA256, *Download & verify installer* (SHA256 + Authenticode signer). Chocolatey: moderation, automated tests, VirusTotal scan, package SHA512. |
 | **Updates** | Installed apps show *Up to date* or *Update → version*; *Show → Updates* + *Select all* + *Apply* updates everything. |
-| **85 tweaks** | privacy, File Explorer, appearance, performance, updates, browsers (Edge/Brave policies), system (incl. System Protection for restore points), power (hibernation, Ultimate Performance), network (DNS, IPv4 preference, Teredo, NTP, OpenSSH), Windows features (.NET 3.5, Hyper-V, WSL, Sandbox …), security (SMB1, PowerShell 2.0). All reversible. |
-| **Debloat** | 33 preinstalled Store apps (Copilot, new Outlook, Bing apps, Xbox …) with risk labels. |
+| **127 tweaks** | privacy, File Explorer, appearance, performance, updates, browsers (Edge/Brave policies), system (incl. System Protection for restore points), power (hibernation, Ultimate Performance), network (DNS, IPv4 preference, Teredo, NTP, OpenSSH), Windows features (.NET 3.5, Hyper-V, WSL, Sandbox …), security (SMB1, PowerShell 2.0). All reversible. |
+| **Debloat** | 84 preinstalled apps (Copilot, new Outlook, Bing apps, Xbox, Spotify/Netflix/TikTok/Candy Crush, HP/Dell/Acer/Samsung extras …) with risk labels. |
 | **Repairs & panels** | SFC, DISM, Windows Update reset, WSUS client re-registration, update scan (wuauclt / UsoClient), Print Spooler repair, network reset, disk cleanup, winget repair … plus 26 classic consoles (gpedit, MMC, regedit …) as one-click buttons. |
 | **System info** | One click: model, serial number, BIOS/UEFI, Secure Boot, CPU/RAM/GPU/disks, Windows edition and activation, product and OEM keys (hidden until *Show key*), Office, user/domain/Entra ID, network, Defender/firewall/BitLocker/TPM, pending restart. Copy or save as HTML/TXT; public IP on request. |
 | **Profiles** | JSON profiles for repeatable setups (*Essentials*, *Developer*, *Gamer*, *Creator*, *Office*, *IT/Admin*), also usable from the command line. |
