@@ -59,6 +59,8 @@ namespace __NS__ {
         public double MinColumnWidth = 250;
         public double Gap = 12;
         public bool SpanTall = false;
+        public bool SpanAll = false;   // vsaka skupina čez vso širino (gumbi v enotni mreži stolpcev)
+        public bool Rows = false;      // kartice po vrsticah, v vsaki vrstici enako visoke
         private bool[] _span = new bool[0];
         private int Columns(double width) { return Math.Max(1, (int)Math.Floor((width + Gap) / (MinColumnWidth + Gap))); }
         private static int Shortest(double[] h) { int i = 0; for (int k = 1; k < h.Length; k++) if (h[k] < h[i] - 0.5) i = k; return i; }
@@ -69,6 +71,18 @@ namespace __NS__ {
             int cols = Columns(width);
             double colW = (width - Gap * (cols - 1)) / cols;
             int n = InternalChildren.Count;
+            if (Rows) {
+                double ry = 0; double rowH = 0;
+                System.Collections.Generic.List<int> vis = new System.Collections.Generic.List<int>();
+                for (int k = 0; k < n; k++) { if (InternalChildren[k].DesiredSize.Height > 0) vis.Add(k); else if (arrange) InternalChildren[k].Arrange(Hidden); }
+                for (int v = 0; v < vis.Count; v += cols) {
+                    rowH = 0;
+                    for (int q = v; q < Math.Min(vis.Count, v + cols); q++) { double dh = InternalChildren[vis[q]].DesiredSize.Height; if (dh > rowH) rowH = dh; }
+                    if (arrange) for (int q = v; q < Math.Min(vis.Count, v + cols); q++) InternalChildren[vis[q]].Arrange(new System.Windows.Rect((q - v) * (colW + Gap), ry, colW, rowH));
+                    ry += rowH + Gap;
+                }
+                return Math.Max(0, ry - Gap);
+            }
             double y = 0;
             int k0 = 0;
             for (; k0 < n; k0++) {
@@ -109,7 +123,10 @@ namespace __NS__ {
                 c.Measure(new System.Windows.Size(colW, double.PositiveInfinity));
                 if (c.DesiredSize.Height > 0) { total += c.DesiredSize.Height + Gap; visible++; }
             }
-            if (SpanTall && cols > 1 && visible > 1) {
+            if (SpanAll) {
+                for (int k = 0; k < n; k++) { _span[k] = true; InternalChildren[k].Measure(new System.Windows.Size(width, double.PositiveInfinity)); }
+            }
+            else if (SpanTall && cols > 1 && visible > 1) {
                 double ideal = total / cols;
                 double[] narrow = new double[n];
                 for (int k = 0; k < n; k++) narrow[k] = InternalChildren[k].DesiredSize.Height;
@@ -131,10 +148,10 @@ namespace __NS__ {
             return final;
         }
     }
-    // Pogled Gumbi: skupine kategorij; previsoka skupina se raztegne čez vso širino.
-    public class GroupMasonryPanel : MasonryPanel { public GroupMasonryPanel() { SpanTall = true; } }
-    // Širši stolpci za kartice z informacijami o sistemu.
-    public class WideMasonryPanel : MasonryPanel { public WideMasonryPanel() { MinColumnWidth = 440; Gap = 14; } }
+    // Pogled Gumbi: vsaka skupina čez vso širino, gumbi v enotni mreži – brez praznin, vse poravnano.
+    public class GroupMasonryPanel : MasonryPanel { public GroupMasonryPanel() { SpanAll = true; } }
+    // Kartice z informacijami o sistemu: po vrsticah, v vrstici enako visoke.
+    public class WideMasonryPanel : MasonryPanel { public WideMasonryPanel() { MinColumnWidth = 440; Gap = 14; Rows = true; } }
     // Gumbi znotraj skupine: v ozkem stolpcu en pod drugim, v široki (raztegnjeni) skupini v več stolpcih.
     public class TileGrid : System.Windows.Controls.Panel {
         public double MinItemWidth = 300;

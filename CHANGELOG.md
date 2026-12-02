@@ -3,6 +3,16 @@
 Seznam sprememb za uporabnike. Opis vsake izdaje na GitHubu in GitLabu se samodejno vzame iz tega
 dokumenta (razdelek `## vX.Y.Z`).
 
+## v0.5.2
+
+- Pogled **Gumbi**: vsaka kategorija je čez celo širino, gumbi so v enotni mreži stolpcev – brez praznih polj, vse poravnano.
+- **Sistem**: kartice v isti vrstici so enako visoke.
+
+**English**
+
+- **Tiles** view: every category spans the full width with buttons in a uniform column grid – no empty gaps, everything aligned.
+- **System**: cards in the same row have the same height.
+
 ## v0.5.1
 
 - **21 novih aplikacij** (skupaj 393): ownCloud, GOM Player, MusicBee, MediaMonkey, Winamp, FastStone Image Viewer, CutePDF Writer, Apache OpenOffice, Evernote, Google Earth Pro, NVDA, ImgBurn, RealVNC Server, Open-Shell, Glary Utilities, Trillian, Avira Free Security, Eclipse IDE in Temurin JDK 8/11/17.
