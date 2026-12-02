@@ -1,0 +1,33 @@
+﻿{
+    "$schema":  "winforge-profile/v1",
+    "name":  "Razvijalec / Developer",
+    "created":  "2026-12-01T19:07:43",
+    "packageManager":  "winget",
+    "tweaks":  [
+                   "ux.file-extensions",
+                   "ux.hidden-files",
+                   "ux.launch-this-pc"
+               ],
+    "apps":  [
+                 "Git.Git",
+                 "Microsoft.VisualStudioCode",
+                 "Microsoft.WindowsTerminal",
+                 "Microsoft.PowerShell",
+                 "Python.Python.3.13",
+                 "OpenJS.NodeJS.LTS",
+                 "GitHub.GitHubDesktop",
+                 "GitHub.cli",
+                 "Docker.DockerDesktop",
+                 "Postman.Postman",
+                 "DBeaver.DBeaver.Community",
+                 "7zip.7zip",
+                 "Notepad++.Notepad++",
+                 "WinMerge.WinMerge"
+             ],
+    "debloat":  [
+
+                ],
+    "repairs":  [
+
+                ]
+}

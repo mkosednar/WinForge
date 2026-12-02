@@ -1,0 +1,37 @@
+{
+  "$schema": "winforge-profile/v1",
+  "name": "Priporočeno (varno)",
+  "tweaks": [
+    "privacy.telemetry",
+    "privacy.telemetry-tasks",
+    "privacy.advertising-id",
+    "privacy.activity-history",
+    "privacy.tailored",
+    "privacy.suggestions",
+    "privacy.web-search",
+    "ux.file-extensions",
+    "ux.widgets-off",
+    "ux.sticky-keys",
+    "perf.gamedvr",
+    "update.no-auto-reboot",
+    "update.no-p2p"
+  ],
+  "apps": [
+    "Mozilla.Firefox",
+    "7zip.7zip",
+    "voidtools.Everything",
+    "VideoLAN.VLC",
+    "SumatraPDF.SumatraPDF"
+  ],
+  "debloat": [
+    "Microsoft.BingNews",
+    "Microsoft.GetHelp",
+    "Microsoft.Getstarted",
+    "Microsoft.MicrosoftSolitaireCollection",
+    "Microsoft.MicrosoftOfficeHub",
+    "Microsoft.WindowsFeedbackHub",
+    "Microsoft.MixedReality.Portal",
+    "Clipchamp.Clipchamp"
+  ],
+  "repairs": []
+}

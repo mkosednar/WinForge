@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinForge – varno nastavljanje Windows</title>
+<meta name="description" content="WinForge: varna, pregledna in povratna alternativa WinUtil. Aplikacije (winget/Chocolatey), nastavitve, debloat in popravila s predogledom in razveljavitvijo.">
+<meta name="author" content="Marko Kosednar">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<meta property="og:title" content="WinForge">
+<meta property="og:description" content="Safe, transparent and reversible Windows setup – made by Marko Kosednar">
+<meta property="og:image" content="screenshot.png">
+<style>
+  :root { --bg:#0f1115; --side:#0b0d11; --surface:#171a21; --surface2:#1f232c; --border:#2a2f3a; --text:#e8eaf0; --muted:#9aa3b2; --accent:#5b8cff; --accent2:#a855f7; --good:#4ade80; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; }
+  .brand img { width:36px; height:36px; }
+  .lang button { background:var(--surface); color:var(--muted); border:1px solid var(--border); padding:6px 12px; cursor:pointer; font:inherit; }
+  .lang button:first-child { border-radius:8px 0 0 8px; } .lang button:last-child { border-radius:0 8px 8px 0; }
+  .lang button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .hero { text-align:center; padding:48px 0 28px; }
+  .hero img.logo { width:88px; height:88px; }
+  h1 { font-size:46px; margin:14px 0 6px; letter-spacing:-.5px; }
+  .tag { font-size:19px; color:var(--muted); max-width:760px; margin:0 auto 26px; }
+  .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:600; border:1px solid var(--border); background:var(--surface2); color:var(--text); }
+  .btn.primary { background:linear-gradient(90deg,var(--accent),var(--accent2)); border:0; color:#fff; }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); }
+  .shot { margin:34px auto 10px; border-radius:14px; border:1px solid var(--border); box-shadow:0 20px 60px rgba(0,0,0,.45); max-width:100%; display:block; }
+  h2 { font-size:28px; margin:56px 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:16px; color:var(--accent); }
+  .card p { margin:0; color:var(--muted); font-size:14.5px; }
+  pre { background:#0a0c10; border:1px solid var(--border); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:13.5px; color:#c9d1de; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; }
+  .steps { counter-reset: s; list-style:none; padding:0; }
+  .steps li { counter-increment:s; position:relative; padding-left:44px; margin:14px 0; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%; background:var(--surface2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent); }
+  .note { color:var(--muted); font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  td, th { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  footer { margin:70px 0 30px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:14px; }
+  .sig { font-weight:600; }
+  [data-en] { display:none; }
+  html[lang="en"] [data-sl] { display:none; } html[lang="en"] [data-en] { display:revert; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="winforge.png" alt=""> WinForge</div>
+    <div class="lang"><button id="bSl" class="on" onclick="setLang('sl')">SL</button><button id="bEn" onclick="setLang('en')">EN</button></div>
+  </header>
+
+  <section class="hero">
+    <img class="logo" src="winforge.png" alt="WinForge">
+    <h1><span class="grad">WinForge</span></h1>
+    <p class="tag">
+      <span data-sl>Varno, pregledno in povratno nastavljanje Windows. Aplikacije, nastavitve, debloat in popravila – vsaka sprememba ima predogled in jo lahko razveljaviš.</span>
+      <span data-en>Safe, transparent and reversible Windows setup. Apps, tweaks, debloat and repairs – every change has a preview and can be undone.</span>
+    </p>
+    <div class="btns">
+      <a class="btn primary" id="dl" href="#"><span data-sl>Prenesi WinForge</span><span data-en>Download WinForge</span></a>
+      <a class="btn" href="#install"><span data-sl>Namestitev</span><span data-en>Install</span></a>
+      <a class="btn" id="gh" href="#">GitHub</a>
+    </div>
+    <img class="shot" src="screenshot.png" alt="WinForge" width="1280" height="800">
+  </section>
+
+  <h2><span data-sl>Zakaj WinForge</span><span data-en>Why WinForge</span></h2>
+  <div class="grid">
+    <div class="card"><h3><span data-sl>Najprej predogled</span><span data-en>Preview first</span></h3><p><span data-sl>Vidiš vsako vrednost registra, storitev ali paket, ki se bo spremenil – preden se karkoli zgodi.</span><span data-en>See every registry value, service or package that will change – before anything happens.</span></p></div>
+    <div class="card"><h3><span data-sl>Razveljavitev z enim klikom</span><span data-en>One-click undo</span></h3><p><span data-sl>Pred vsako spremembo se shrani natančno prejšnje stanje; Zgodovina ga povrne.</span><span data-en>The exact previous state is saved before every change; History restores it.</span></p></div>
+    <div class="card"><h3><span data-sl>Preverjena namestitev</span><span data-en>Verified install</span></h3><p><span data-sl>Tudi kratki ukaz najprej preveri SHA256 (in podpis) uradne izdaje – WinForge nato teče iz preverjenih lokalnih datotek.</span><span data-en>Even the one-liner first verifies the SHA256 (and signature) of the official release – WinForge then runs from verified local files.</span></p></div>
+    <div class="card"><h3><span data-sl>293 aplikacij</span><span data-en>293 apps</span></h3><p><span data-sl>winget ali Chocolatey, z izdajateljem, moderacijo in preverjanjem SHA256/podpisa. Posodobitve z enim klikom.</span><span data-en>winget or Chocolatey, with publisher, moderation and SHA256/signature checks. One-click updates.</span></p></div>
+    <div class="card"><h3><span data-sl>84 nastavitev</span><span data-en>84 tweaks</span></h3><p><span data-sl>Zasebnost, zmogljivost, videz, DNS, napajanje, Windows funkcije, varnost – vse povratno.</span><span data-en>Privacy, performance, appearance, DNS, power, Windows features, security – all reversible.</span></p></div>
+    <div class="card"><h3><span data-sl>Za podjetja</span><span data-en>Enterprise ready</span></h3><p><span data-sl>VPN, oddaljena podpora, gonilniki, IT orodja, profili v JSON in ukazna vrstica za avtomatizacijo.</span><span data-en>VPN, remote support, drivers, IT tools, JSON profiles and a command line for automation.</span></p></div>
+  </div>
+
+  <h2 id="install"><span data-sl>Namestitev</span><span data-en>Install</span></h2>
+  <p><span data-sl>Odpri <b>PowerShell</b> in zaženi:</span><span data-en>Open <b>PowerShell</b> and run:</span></p>
+  <pre><code id="cmd2"></code></pre>
+  <p class="note"><span data-sl>Ukaz prenese uradno izdajo z GitHuba, preveri SHA256 (in podpis), jo namesti v tvojo uporabniško mapo, ustvari bližnjico in zažene WinForge.</span><span data-en>The command downloads the official release from GitHub, verifies SHA256 (and the signature), installs it into your user folder, creates a shortcut and starts WinForge.</span></p>
+  <p><span data-sl><b>Najprej pregled</b> – skripto shrani, preglej in nato zaženi:</span><span data-en><b>Review first</b> – save the script, read it, then run it:</span></p>
+  <pre><code id="cmd1"></code></pre>
+  <p><span data-sl><b>Ročno</b> – prenesi <b>WinForge.zip</b>, preveri kontrolno vsoto (primerjaj z <code>WinForge.zip.sha256</code>), razširi in dvoklikni <code>Start-WinForge.cmd</code>:</span><span data-en><b>Manually</b> – download <b>WinForge.zip</b>, verify the checksum (compare with <code>WinForge.zip.sha256</code>), extract and double-click <code>Start-WinForge.cmd</code>:</span></p>
+  <pre><code>(Get-FileHash .\WinForge.zip -Algorithm SHA256).Hash
+.\Start-WinForge.ps1 -CreateShortcut</code></pre>
+  <h2><span data-sl>Kaj je namerno izpuščeno</span><span data-en>Deliberately left out</span></h2>
+  <table>
+    <tr><th><span data-sl>Možnost</span><span data-en>Option</span></th><th><span data-sl>Zakaj</span><span data-en>Why</span></th></tr>
+    <tr><td><span data-sl>Prisilna odstranitev Edge/OneDrive, seznami v hosts, icacls deny</span><span data-en>Force-removing Edge/OneDrive, hosts lists, icacls deny</span></td><td><span data-sl>Težko povratno – namesto tega povratne politike.</span><span data-en>Hard to undo – reversible policies instead.</span></td></tr>
+    <tr><td><span data-sl>Skripte za aktivacijo (npr. get.activated.win)</span><span data-en>Activation scripts (e.g. get.activated.win)</span></td><td><span data-sl>Obidejo licenciranje – WinForge odpre le Nastavitve → Aktivacija.</span><span data-en>They bypass licensing – WinForge only opens Settings → Activation.</span></td></tr>
+  </table>
+
+  <footer>
+    <div class="sig"><span data-sl>Izdelal Marko Kosednar · Sistemski inženir</span><span data-en>Made by Marko Kosednar · System Engineer</span></div>
+    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a></div>
+  </footer>
+</div>
+<script>
+  // Repozitorij in naslov strani - spremeni tukaj.
+  const REPO = 'mkosednar/WinForge';
+  const SITE = 'https://www.kosednar.eu/winforge';
+  const SHORT = 'https://kosednar.eu/winforge';   // PowerShell na tem naslovu dobi install.ps1, brskalnik to stran
+  const gh = 'https://github.com/' + REPO;
+  document.getElementById('gh').href = gh;
+  document.getElementById('gh2').href = gh;
+  document.getElementById('lic').href = gh + '/blob/main/LICENSE';
+  document.getElementById('dl').href = gh + '/releases/latest/download/WinForge.zip';
+  document.getElementById('cmd1').textContent =
+    'irm ' + SHORT + ' -OutFile "$env:TEMP\\winforge-install.ps1"\n' +
+    'notepad "$env:TEMP\\winforge-install.ps1"\n' +
+    'powershell -ExecutionPolicy Bypass -File "$env:TEMP\\winforge-install.ps1"';
+  document.getElementById('cmd2').textContent = 'irm ' + SHORT + ' | iex';
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.getElementById('bSl').classList.toggle('on', l === 'sl');
+    document.getElementById('bEn').classList.toggle('on', l === 'en');
+    document.title = l === 'en' ? 'WinForge – safe Windows setup' : 'WinForge – varno nastavljanje Windows';
+    try { localStorage.setItem('wf-lang', l); } catch (e) {}
+  }
+  let saved = null; try { saved = localStorage.getItem('wf-lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('sl') ? 'sl' : 'en'));
+</script>
+</body>
+</html>

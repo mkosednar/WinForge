@@ -1,0 +1,2434 @@
+{
+    "items":  [
+                  {
+                      "id":  "privacy.telemetry",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Zmanjšaj telemetrijo",
+                                   "en":  "Reduce telemetry"
+                               },
+                      "description":  {
+                                          "sl":  "Nastavi raven diagnostičnih podatkov na minimum in onemogoči storitev DiagTrack (Connected User Experiences and Telemetry).",
+                                          "en":  "Sets diagnostic data to the minimum level and disables the DiagTrack service (Connected User Experiences and Telemetry)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+                                          "name":  "AllowTelemetry",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+                                          "name":  "DoNotShowFeedbackNotifications",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "DiagTrack",
+                                          "startup":  "Disabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.telemetry-tasks",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Onemogoči telemetrijska opravila",
+                                   "en":  "Disable telemetry tasks"
+                               },
+                      "description":  {
+                                          "sl":  "Onemogoči načrtovana opravila Compatibility Appraiser in Customer Experience Improvement Program.",
+                                          "en":  "Disables the Compatibility Appraiser and Customer Experience Improvement Program scheduled tasks."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "task",
+                                          "path":  "\\Microsoft\\Windows\\Application Experience\\",
+                                          "name":  "Microsoft Compatibility Appraiser",
+                                          "state":  "Disabled"
+                                      },
+                                      {
+                                          "type":  "task",
+                                          "path":  "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+                                          "name":  "Consolidator",
+                                          "state":  "Disabled"
+                                      },
+                                      {
+                                          "type":  "task",
+                                          "path":  "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+                                          "name":  "UsbCeip",
+                                          "state":  "Disabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.advertising-id",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Onemogoči oglaševalski ID",
+                                   "en":  "Disable advertising ID"
+                               },
+                      "description":  {
+                                          "sl":  "Aplikacije ne morejo več uporabljati oglaševalskega ID-ja za ciljane oglase.",
+                                          "en":  "Apps can no longer use the advertising ID for targeted ads."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                                          "name":  "Enabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+                                          "name":  "DisabledByGroupPolicy",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.activity-history",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Onemogoči zgodovino dejavnosti",
+                                   "en":  "Disable activity history"
+                               },
+                      "description":  {
+                                          "sl":  "Windows ne zbira in ne nalaga zgodovine dejavnosti (Timeline).",
+                                          "en":  "Windows stops collecting and uploading activity history (Timeline)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+                                          "name":  "EnableActivityFeed",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+                                          "name":  "PublishUserActivities",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+                                          "name":  "UploadUserActivities",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.tailored",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez prilagojenih izkušenj",
+                                   "en":  "No tailored experiences"
+                               },
+                      "description":  {
+                                          "sl":  "Microsoft ne uporablja diagnostičnih podatkov za prilagojene nasvete in oglase; brez pozivov za povratne informacije.",
+                                          "en":  "Microsoft does not use diagnostic data for tailored tips and ads; no feedback prompts."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+                                          "name":  "TailoredExperiencesWithDiagnosticDataEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+                                          "name":  "NumberOfSIUFInPeriod",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.suggestions",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez predlogov in tihih namestitev",
+                                   "en":  "No suggestions or silent installs"
+                               },
+                      "description":  {
+                                          "sl":  "Brez \u0027predlaganih\u0027 aplikacij v meniju Start, nasvetov in tihih namestitev promocijskih aplikacij.",
+                                          "en":  "No \u0027suggested\u0027 apps in Start, no tips and no silent installs of promoted apps."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                          "name":  "SilentInstalledAppsEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                          "name":  "SystemPaneSuggestionsEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                          "name":  "SoftLandingEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                          "name":  "SubscribedContent-338388Enabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                          "name":  "SubscribedContent-338389Enabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                          "name":  "SubscribedContent-353694Enabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.web-search",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez spletnega iskanja (Bing) v Start",
+                                   "en":  "No web search (Bing) in Start"
+                               },
+                      "description":  {
+                                          "sl":  "Iskanje v meniju Start išče samo lokalno, brez Bing rezultatov.",
+                                          "en":  "Start menu search stays local, without Bing results."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+                                          "name":  "BingSearchEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+                                          "name":  "DisableSearchBoxSuggestions",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.copilot",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči Windows Copilot",
+                                   "en":  "Disable Windows Copilot"
+                               },
+                      "description":  {
+                                          "sl":  "Skrije in onemogoči vgrajeni Windows Copilot (politika uporabnika).",
+                                          "en":  "Hides and disables the built-in Windows Copilot (user policy)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+                                          "name":  "TurnOffWindowsCopilot",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.file-extensions",
+                      "category":  "explorer",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Prikaži končnice datotek",
+                                   "en":  "Show file extensions"
+                               },
+                      "description":  {
+                                          "sl":  "Raziskovalec prikazuje končnice (npr. .exe, .pdf). Varnostno priporočeno.",
+                                          "en":  "File Explorer shows extensions (e.g. .exe, .pdf). Recommended for security."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "HideFileExt",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.hidden-files",
+                      "category":  "explorer",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Prikaži skrite datoteke",
+                                   "en":  "Show hidden files"
+                               },
+                      "description":  {
+                                          "sl":  "Raziskovalec prikazuje skrite datoteke in mape.",
+                                          "en":  "File Explorer shows hidden files and folders."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "Hidden",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.launch-this-pc",
+                      "category":  "explorer",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Raziskovalec odpre \u0027Ta računalnik\u0027",
+                                   "en":  "Open File Explorer to \u0027This PC\u0027"
+                               },
+                      "description":  {
+                                          "sl":  "Namesto \u0027Hitrega dostopa/Domov\u0027 se Raziskovalec odpre v pogledu Ta računalnik.",
+                                          "en":  "File Explorer opens to This PC instead of Quick access/Home."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "LaunchTo",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.classic-context-menu",
+                      "category":  "explorer",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "minBuild":  22000,
+                      "name":  {
+                                   "sl":  "Klasičen kontekstni meni (Win 11)",
+                                   "en":  "Classic context menu (Win 11)"
+                               },
+                      "description":  {
+                                          "sl":  "Desni klik takoj prikaže celoten meni brez \u0027Pokaži več možnosti\u0027. Velja po ponovnem zagonu Raziskovalca.",
+                                          "en":  "Right-click shows the full menu without \u0027Show more options\u0027. Applies after restarting Explorer."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+                                          "name":  "(default)",
+                                          "valueType":  "String",
+                                          "value":  ""
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.taskbar-left",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "minBuild":  22000,
+                      "name":  {
+                                   "sl":  "Opravilna vrstica levo (Win 11)",
+                                   "en":  "Left-aligned taskbar (Win 11)"
+                               },
+                      "description":  {
+                                          "sl":  "Gumb Start in ikone poravna na levo kot v Windows 10.",
+                                          "en":  "Aligns the Start button and icons to the left like Windows 10."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "TaskbarAl",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.end-task",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "minBuild":  22631,
+                      "name":  {
+                                   "sl":  "\u0027Končaj opravilo\u0027 v opravilni vrstici (Win 11)",
+                                   "en":  "\u0027End task\u0027 in taskbar (Win 11)"
+                               },
+                      "description":  {
+                                          "sl":  "Doda možnost \u0027Končaj opravilo\u0027 v desni klik na aplikacijo v opravilni vrstici.",
+                                          "en":  "Adds \u0027End task\u0027 to the right-click menu of taskbar apps."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+                                          "name":  "TaskbarEndTask",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.widgets-off",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez pripomočkov / Novic in zanimivosti",
+                                   "en":  "No widgets / News and interests"
+                               },
+                      "description":  {
+                                          "sl":  "Odstrani vremenski/novičarski pripomoček iz opravilne vrstice (Windows 10 in 11).",
+                                          "en":  "Removes the weather/news widget from the taskbar (Windows 10 and 11)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+                                          "name":  "EnableFeeds",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+                                          "name":  "AllowNewsAndInterests",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.dark-mode",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Temni način",
+                                   "en":  "Dark mode"
+                               },
+                      "description":  {
+                                          "sl":  "Vklopi temno temo za sistem in aplikacije.",
+                                          "en":  "Enables the dark theme for the system and apps."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                                          "name":  "AppsUseLightTheme",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                                          "name":  "SystemUsesLightTheme",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.sticky-keys",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez poziva za lepljive tipke",
+                                   "en":  "No Sticky Keys prompt"
+                               },
+                      "description":  {
+                                          "sl":  "5x Shift ne odpre več poziva za lepljive tipke.",
+                                          "en":  "Pressing Shift 5 times no longer opens the Sticky Keys prompt."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Accessibility\\StickyKeys",
+                                          "name":  "Flags",
+                                          "valueType":  "String",
+                                          "value":  "506"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.gamedvr",
+                      "category":  "performance",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Onemogoči Game DVR snemanje",
+                                   "en":  "Disable Game DVR recording"
+                               },
+                      "description":  {
+                                          "sl":  "Izklopi snemanje iger v ozadju, ki lahko zmanjša FPS.",
+                                          "en":  "Turns off background game recording, which can reduce FPS."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\System\\GameConfigStore",
+                                          "name":  "GameDVR_Enabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+                                          "name":  "AllowGameDVR",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.mouse-accel",
+                      "category":  "performance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Izklopi pospeševanje miške",
+                                   "en":  "Disable mouse acceleration"
+                               },
+                      "description":  {
+                                          "sl":  "Onemogoči \u0027Izboljšaj natančnost kazalca\u0027 (1:1 premikanje). Velja po odjavi.",
+                                          "en":  "Disables \u0027Enhance pointer precision\u0027 (1:1 movement). Applies after sign-out."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Mouse",
+                                          "name":  "MouseSpeed",
+                                          "valueType":  "String",
+                                          "value":  "0"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Mouse",
+                                          "name":  "MouseThreshold1",
+                                          "valueType":  "String",
+                                          "value":  "0"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Mouse",
+                                          "name":  "MouseThreshold2",
+                                          "valueType":  "String",
+                                          "value":  "0"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.startup-delay",
+                      "category":  "performance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Brez zamika zagonskih aplikacij",
+                                   "en":  "No startup app delay"
+                               },
+                      "description":  {
+                                          "sl":  "Odstrani umetni zamik pri zagonu programov ob prijavi.",
+                                          "en":  "Removes the artificial delay before startup apps launch at sign-in."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+                                          "name":  "StartupDelayInMSec",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.sysmain-off",
+                      "category":  "performance",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči SysMain (Superfetch)",
+                                   "en":  "Disable SysMain (Superfetch)"
+                               },
+                      "description":  {
+                                          "sl":  "Lahko pomaga na starih HDD sistemih z malo RAM-a; na SSD običajno ni koristi.",
+                                          "en":  "May help on old HDD systems with little RAM; usually no benefit on SSDs."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "service",
+                                          "name":  "SysMain",
+                                          "startup":  "Disabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "update.defer-feature",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Odloži funkcijske posodobitve (365 dni)",
+                                   "en":  "Defer feature updates (365 days)"
+                               },
+                      "description":  {
+                                          "sl":  "Velike nadgradnje Windows se namestijo z enoletnim zamikom. Varnostne posodobitve niso prizadete.",
+                                          "en":  "Major Windows upgrades install with a one-year delay. Security updates are not affected."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+                                          "name":  "DeferFeatureUpdates",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+                                          "name":  "DeferFeatureUpdatesPeriodInDays",
+                                          "valueType":  "DWord",
+                                          "value":  365
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "update.defer-quality",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Odloži kakovostne posodobitve (4 dni)",
+                                   "en":  "Defer quality updates (4 days)"
+                               },
+                      "description":  {
+                                          "sl":  "Mesečne posodobitve se namestijo 4 dni po izidu, kar je čas, da se pokažejo morebitne težave.",
+                                          "en":  "Monthly updates install 4 days after release, giving time for problems to surface."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+                                          "name":  "DeferQualityUpdates",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+                                          "name":  "DeferQualityUpdatesPeriodInDays",
+                                          "valueType":  "DWord",
+                                          "value":  4
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "update.no-auto-reboot",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez samodejnega ponovnega zagona",
+                                   "en":  "No automatic restart"
+                               },
+                      "description":  {
+                                          "sl":  "Windows Update ne izvede ponovnega zagona, dokler je uporabnik prijavljen.",
+                                          "en":  "Windows Update does not restart while a user is signed in."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+                                          "name":  "NoAutoRebootWithLoggedOnUsers",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "update.no-drivers",
+                      "category":  "updates",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Brez gonilnikov prek Windows Update",
+                                   "en":  "No drivers via Windows Update"
+                               },
+                      "description":  {
+                                          "sl":  "Windows Update ne nameša gonilnikov. Uporabno, če želiš sam upravljati gonilnike (npr. GPU).",
+                                          "en":  "Windows Update won\u0027t install drivers. Useful if you manage drivers yourself (e.g. GPU)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+                                          "name":  "ExcludeWUDriversInQualityUpdate",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "update.no-p2p",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez P2P deljenja posodobitev",
+                                   "en":  "No peer-to-peer update sharing"
+                               },
+                      "description":  {
+                                          "sl":  "Delivery Optimization ne prenaša posodobitev od/do drugih računalnikov.",
+                                          "en":  "Delivery Optimization does not download updates from or upload to other PCs."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+                                          "name":  "DODownloadMode",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.consumer-features",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez samodejnih promocijskih aplikacij",
+                                   "en":  "No promoted app auto-installs"
+                               },
+                      "description":  {
+                                          "sl":  "Politika, ki Windowsu prepove samodejno nameščanje \"predlaganih\" aplikacij in iger (Candy Crush ...).",
+                                          "en":  "Policy that stops Windows from auto-installing \"suggested\" apps and games (Candy Crush ...)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+                                          "name":  "DisableWindowsConsumerFeatures",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.location",
+                      "category":  "privacy",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči sledenje lokaciji",
+                                   "en":  "Disable location tracking"
+                               },
+                      "description":  {
+                                          "sl":  "Izklopi storitev lokacije, dostop aplikacij do lokacije in samodejno posodabljanje zemljevidov.",
+                                          "en":  "Turns off the location service, app location access and automatic map updates."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "service",
+                                          "name":  "lfsvc",
+                                          "startup":  "Disabled"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+                                          "name":  "Value",
+                                          "valueType":  "String",
+                                          "value":  "Deny"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\Maps",
+                                          "name":  "AutoUpdateEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.input",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez zbiranja podatkov o tipkanju in govoru",
+                                   "en":  "No typing and speech data collection"
+                               },
+                      "description":  {
+                                          "sl":  "Onemogoči spletno prepoznavanje govora, učenje iz tipkanja/rokopisa in zbiranje stikov.",
+                                          "en":  "Disables online speech recognition, learning from typing/inking and contact harvesting."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+                                          "name":  "HasAccepted",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\InputPersonalization",
+                                          "name":  "RestrictImplicitInkCollection",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\InputPersonalization",
+                                          "name":  "RestrictImplicitTextCollection",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+                                          "name":  "HarvestContacts",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Personalization\\Settings",
+                                          "name":  "AcceptedPrivacyPolicy",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Input\\TIPC",
+                                          "name":  "Enabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.start-tracking",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Start ne beleži zagnanih programov",
+                                   "en":  "Start does not track launched apps"
+                               },
+                      "description":  {
+                                          "sl":  "Meni Start ne beleži najpogosteje zagnanih programov.",
+                                          "en":  "Start menu does not track most-used programs."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "Start_TrackProgs",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.ps-telemetry",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Brez telemetrije PowerShell 7",
+                                   "en":  "No PowerShell 7 telemetry"
+                               },
+                      "description":  {
+                                          "sl":  "Sistemska spremenljivka POWERSHELL_TELEMETRY_OPTOUT=1.",
+                                          "en":  "System variable POWERSHELL_TELEMETRY_OPTOUT=1."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment",
+                                          "name":  "POWERSHELL_TELEMETRY_OPTOUT",
+                                          "valueType":  "String",
+                                          "value":  "1"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.defender-samples",
+                      "category":  "privacy",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Defender ne pošilja vzorcev datotek",
+                                   "en":  "Defender does not submit file samples"
+                               },
+                      "description":  {
+                                          "sl":  "Microsoft Defender ne pošilja vzorcev datotek v oblak. Zmanjša zasebnostno tveganje, a nekoliko tudi zaščito.",
+                                          "en":  "Microsoft Defender does not upload file samples. Improves privacy at a small protection cost."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "Set-MpPreference -SubmitSamplesConsent 2",
+                                          "test":  "(Get-MpPreference).SubmitSamplesConsent -eq 2",
+                                          "apply":  "Set-MpPreference -SubmitSamplesConsent 2 -ErrorAction Stop",
+                                          "undo":  "Set-MpPreference -SubmitSamplesConsent 1 -ErrorAction Stop"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.recall",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "minBuild":  26100,
+                      "name":  {
+                                   "sl":  "Onemogoči Windows Recall",
+                                   "en":  "Disable Windows Recall"
+                               },
+                      "description":  {
+                                          "sl":  "Politika, ki onemogoči shranjevanje posnetkov zaslona za Recall (Windows 11 24H2, Copilot+ PC).",
+                                          "en":  "Policy that disables Recall snapshots (Windows 11 24H2, Copilot+ PCs)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+                                          "name":  "DisableAIDataAnalysis",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+                                          "name":  "AllowRecallEnablement",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.notepad-ai",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "minBuild":  22000,
+                      "name":  {
+                                   "sl":  "Brez AI funkcij v Beležnici",
+                                   "en":  "No AI features in Notepad"
+                               },
+                      "description":  {
+                                          "sl":  "Politika onemogoči Copilot/AI funkcije v Beležnici (Windows 11).",
+                                          "en":  "Policy disables Copilot/AI features in Notepad (Windows 11)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\WindowsNotepad",
+                                          "name":  "DisableAIFeatures",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "privacy.device-metadata",
+                      "category":  "privacy",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Brez samodejnih aplikacij proizvajalcev naprav",
+                                   "en":  "No device companion app downloads"
+                               },
+                      "description":  {
+                                          "sl":  "Windows ne prenaša metapodatkov in spremljevalnih aplikacij proizvajalcev ob priklopu naprave.",
+                                          "en":  "Windows does not download vendor metadata/companion apps when a device is connected."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+                                          "name":  "PreventDeviceMetadataFromNetwork",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "browser.edge-debloat",
+                      "category":  "browsers",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Edge brez navlake",
+                                   "en":  "Edge without clutter"
+                               },
+                      "description":  {
+                                          "sl":  "Politike za Edge: brez nakupovalnega pomočnika, nagrad, priporočil, stranske vrstice ozadja in diagnostike, brez bližnjice na namizju.",
+                                          "en":  "Edge policies: no shopping assistant, rewards, recommendations, background mode or diagnostics, no desktop shortcut."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "EdgeShoppingAssistantEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "ShowMicrosoftRewards",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "ShowRecommendationsEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "PersonalizationReportingEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "HideFirstRunExperience",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "UserFeedbackAllowed",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "DiagnosticData",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "StartupBoostEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "BackgroundModeEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "EdgeCollectionsEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "WebWidgetAllowed",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                                          "name":  "DefaultBrowserSettingsCampaignEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate",
+                                          "name":  "CreateDesktopShortcutDefault",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "browser.brave-debloat",
+                      "category":  "browsers",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Brave brez dodatkov",
+                                   "en":  "Brave without extras"
+                               },
+                      "description":  {
+                                          "sl":  "Politike za Brave: brez Rewards, denarnice, VPN, AI klepeta, novic in telemetrije.",
+                                          "en":  "Brave policies: no Rewards, Wallet, VPN, AI chat, News or telemetry."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "BraveRewardsDisabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "BraveWalletDisabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "BraveVPNDisabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "BraveAIChatEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "BraveNewsDisabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "BraveStatsPingEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "BraveP3AEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+                                          "name":  "MetricsReportingEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.folder-discovery",
+                      "category":  "explorer",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Brez samodejnega prepoznavanja vrste map",
+                                   "en":  "No automatic folder type discovery"
+                               },
+                      "description":  {
+                                          "sl":  "Raziskovalec mape ne preklaplja v pogled \"Glasba/Slike\" in jih odpira hitreje. Velja po odjavi.",
+                                          "en":  "Explorer does not switch folders to Music/Pictures views and opens them faster. Applies after sign-out."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+                                          "name":  "FolderType",
+                                          "valueType":  "String",
+                                          "value":  "NotSpecified"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.home-gallery",
+                      "category":  "explorer",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "minBuild":  22621,
+                      "name":  {
+                                   "sl":  "Skrij Domov in Galerijo v Raziskovalcu",
+                                   "en":  "Hide Home and Gallery in Explorer"
+                               },
+                      "description":  {
+                                          "sl":  "Odstrani vnosa Domov in Galerija iz navigacijskega podokna (Windows 11).",
+                                          "en":  "Removes Home and Gallery from the navigation pane (Windows 11)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+                                          "name":  "System.IsPinnedToNameSpaceTree",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+                                          "name":  "System.IsPinnedToNameSpaceTree",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.search-button",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Skrij iskanje v opravilni vrstici",
+                                   "en":  "Hide taskbar search"
+                               },
+                      "description":  {
+                                          "sl":  "Odstrani iskalno polje/ikono iz opravilne vrstice (iskanje ostane v meniju Start).",
+                                          "en":  "Removes the search box/icon from the taskbar (search stays in Start)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+                                          "name":  "SearchboxTaskbarMode",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.taskview-button",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Skrij gumb Pogled opravil",
+                                   "en":  "Hide Task View button"
+                               },
+                      "description":  {
+                                          "sl":  "Odstrani gumb Pogled opravil iz opravilne vrstice.",
+                                          "en":  "Removes the Task View button from the taskbar."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "ShowTaskViewButton",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.battery-percent",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "minBuild":  22621,
+                      "name":  {
+                                   "sl":  "Odstotek baterije v opravilni vrstici",
+                                   "en":  "Battery percentage in taskbar"
+                               },
+                      "description":  {
+                                          "sl":  "Prikaže odstotek baterije ob ikoni (Windows 11 prenosniki).",
+                                          "en":  "Shows the battery percentage next to the icon (Windows 11 laptops)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "IsBatteryPercentageEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.scrollbars",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Drsniki vedno vidni",
+                                   "en":  "Scrollbars always visible"
+                               },
+                      "description":  {
+                                          "sl":  "Drsniki se ne skrivajo samodejno.",
+                                          "en":  "Scrollbars no longer auto-hide."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Accessibility",
+                                          "name":  "DynamicScrollbars",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.numlock",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "NumLock vklopljen ob zagonu",
+                                   "en":  "Num Lock on at startup"
+                               },
+                      "description":  {
+                                          "sl":  "Številčnica je vklopljena na prijavnem zaslonu in po prijavi.",
+                                          "en":  "Num Lock is on at the sign-in screen and after sign-in."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKU:\\.DEFAULT\\Control Panel\\Keyboard",
+                                          "name":  "InitialKeyboardIndicators",
+                                          "valueType":  "String",
+                                          "value":  "2"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Keyboard",
+                                          "name":  "InitialKeyboardIndicators",
+                                          "valueType":  "String",
+                                          "value":  "2"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.window-snap-off",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči pripenjanje oken",
+                                   "en":  "Disable window snapping"
+                               },
+                      "description":  {
+                                          "sl":  "Okna se ne pripenjajo ob robove zaslona.",
+                                          "en":  "Windows no longer snap to screen edges."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Desktop",
+                                          "name":  "WindowArrangementActive",
+                                          "valueType":  "String",
+                                          "value":  "0"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.notifications-off",
+                      "category":  "appearance",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Brez obvestil in centra za obvestila",
+                                   "en":  "No notifications or notification center"
+                               },
+                      "description":  {
+                                          "sl":  "Izklopi pojavna obvestila in center za obvestila/koledar.",
+                                          "en":  "Disables toast notifications and the notification/calendar center."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+                                          "name":  "DisableNotificationCenter",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+                                          "name":  "ToastEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.start-recommended-off",
+                      "category":  "appearance",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "minBuild":  22000,
+                      "name":  {
+                                   "sl":  "Skrij razdelek Priporočeno v Start",
+                                   "en":  "Hide Recommended in Start"
+                               },
+                      "description":  {
+                                          "sl":  "Skrije razdelek Priporočeno v meniju Start (Windows 11). Opozorilo: izklopi tudi Windows Spotlight na zaklenjenem zaslonu.",
+                                          "en":  "Hides the Recommended section in Start (Windows 11). Note: also disables Windows Spotlight on the lock screen."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+                                          "name":  "HideRecommendedSection",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Start",
+                                          "name":  "HideRecommendedSection",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Education",
+                                          "name":  "IsEducationEnvironment",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.settings-home-off",
+                      "category":  "appearance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "minBuild":  22621,
+                      "name":  {
+                                   "sl":  "Skrij začetno stran Nastavitev",
+                                   "en":  "Hide Settings home page"
+                               },
+                      "description":  {
+                                          "sl":  "Nastavitve se odprejo brez strani Domov (Windows 11).",
+                                          "en":  "Settings opens without the Home page (Windows 11)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+                                          "name":  "SettingsPageVisibility",
+                                          "valueType":  "String",
+                                          "value":  "hide:home"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "ux.lockscreen-off",
+                      "category":  "appearance",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Brez zaklenjenega zaslona",
+                                   "en":  "No lock screen"
+                               },
+                      "description":  {
+                                          "sl":  "Takoj prijavni zaslon brez slike zaklenjenega zaslona (polno deluje na Enterprise/Education).",
+                                          "en":  "Goes straight to sign-in without the lock screen image (fully works on Enterprise/Education)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+                                          "name":  "NoLockScreen",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "system.verbose-logon",
+                      "category":  "system",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Podrobna sporočila ob prijavi",
+                                   "en":  "Verbose sign-in messages"
+                               },
+                      "description":  {
+                                          "sl":  "Ob zagonu/prijavi prikaže, kaj Windows trenutno počne (uporabno za iskanje napak).",
+                                          "en":  "Shows what Windows is doing during startup/sign-in (useful for troubleshooting)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+                                          "name":  "VerboseStatus",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "system.detailed-bsod",
+                      "category":  "system",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Podroben modri zaslon (BSOD)",
+                                   "en":  "Detailed blue screen (BSOD)"
+                               },
+                      "description":  {
+                                          "sl":  "Ob sesutju prikaže tehnične podatke namesto smeška.",
+                                          "en":  "Shows technical details instead of the sad face on a crash."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+                                          "name":  "DisplayParameters",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+                                          "name":  "DisableEmoticon",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "system.long-paths",
+                      "category":  "system",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Omogoči dolge poti (nad 260 znakov)",
+                                   "en":  "Enable long paths (over 260 chars)"
+                               },
+                      "description":  {
+                                          "sl":  "Programi, ki to podpirajo, lahko uporabljajo poti, daljše od 260 znakov.",
+                                          "en":  "Programs that support it can use paths longer than 260 characters."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+                                          "name":  "LongPathsEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "system.utc-clock",
+                      "category":  "system",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Strojna ura v UTC (dvojni zagon z Linuxom)",
+                                   "en":  "Hardware clock in UTC (dual boot with Linux)"
+                               },
+                      "description":  {
+                                          "sl":  "Prepreči napačen čas po preklopu med Windows in Linuxom.",
+                                          "en":  "Prevents a wrong clock after switching between Windows and Linux."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+                                          "name":  "RealTimeIsUniversal",
+                                          "valueType":  "QWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "system.registry-backup",
+                      "category":  "system",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Samodejna varnostna kopija registra",
+                                   "en":  "Automatic registry backup"
+                               },
+                      "description":  {
+                                          "sl":  "Windows znova redno shranjuje kopijo registra v RegBack (privzeto izklopljeno od Windows 10 1803).",
+                                          "en":  "Windows again regularly backs up the registry to RegBack (off by default since Windows 10 1803)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager",
+                                          "name":  "EnablePeriodicBackup",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "system.wpbt-off",
+                      "category":  "system",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči izvajanje programov iz BIOS-a (WPBT)",
+                                   "en":  "Disable BIOS-injected programs (WPBT)"
+                               },
+                      "description":  {
+                                          "sl":  "Prepreči, da bi proizvajalec iz BIOS-a samodejno namestil programsko opremo v Windows.",
+                                          "en":  "Prevents the vendor from auto-installing software into Windows from the BIOS."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+                                          "name":  "DisableWpbtExecution",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "system.legacy-f8",
+                      "category":  "system",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Klasičen F8 zagonski meni",
+                                   "en":  "Legacy F8 boot menu"
+                               },
+                      "description":  {
+                                          "sl":  "Ob zagonu omogoči tipko F8 za varni način (bcdedit bootmenupolicy legacy).",
+                                          "en":  "Enables F8 at boot for Safe Mode (bcdedit bootmenupolicy legacy)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "bcdedit /set {current} bootmenupolicy legacy",
+                                          "test":  "[bool]((bcdedit /enum \"{current}\") -match \"bootmenupolicy\\s+Legacy\")",
+                                          "apply":  "bcdedit /set \"{current}\" bootmenupolicy legacy | Out-Null",
+                                          "undo":  "bcdedit /set \"{current}\" bootmenupolicy standard | Out-Null"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.visual-effects",
+                      "category":  "performance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Vizualni učinki za najboljšo zmogljivost",
+                                   "en":  "Visual effects for best performance"
+                               },
+                      "description":  {
+                                          "sl":  "Izklopi animacije, sence in prosojnosti; ohrani glajenje pisav. Velja po odjavi.",
+                                          "en":  "Turns off animations, shadows and transparency; keeps font smoothing. Applies after sign-out."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+                                          "name":  "VisualFXSetting",
+                                          "valueType":  "DWord",
+                                          "value":  3
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Desktop",
+                                          "name":  "DragFullWindows",
+                                          "valueType":  "String",
+                                          "value":  "0"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Desktop",
+                                          "name":  "MenuShowDelay",
+                                          "valueType":  "String",
+                                          "value":  "200"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
+                                          "name":  "MinAnimate",
+                                          "valueType":  "String",
+                                          "value":  "0"
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "ListviewAlphaSelect",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "ListviewShadow",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                          "name":  "TaskbarAnimations",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\DWM",
+                                          "name":  "EnableAeroPeek",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Control Panel\\Desktop",
+                                          "name":  "UserPreferencesMask",
+                                          "valueType":  "Binary",
+                                          "value":  [
+                                                        144,
+                                                        18,
+                                                        3,
+                                                        128,
+                                                        16,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ]
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.background-apps-off",
+                      "category":  "performance",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči aplikacije v ozadju",
+                                   "en":  "Disable background apps"
+                               },
+                      "description":  {
+                                          "sl":  "Aplikacije iz trgovine ne tečejo v ozadju (manj porabe, lahko pa zamudiš obvestila).",
+                                          "en":  "Store apps do not run in the background (less usage, but you may miss notifications)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+                                          "name":  "GlobalUserDisabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.game-mode",
+                      "category":  "performance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Vklopi način za igre",
+                                   "en":  "Enable Game Mode"
+                               },
+                      "description":  {
+                                          "sl":  "Windows med igranjem da prednost igri.",
+                                          "en":  "Windows prioritises the game while playing."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\GameBar",
+                                          "name":  "AutoGameModeEnabled",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      },
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\GameBar",
+                                          "name":  "AllowAutoGameMode",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.search-indexing-off",
+                      "category":  "performance",
+                      "risk":  "high",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči indeksiranje iskanja",
+                                   "en":  "Disable search indexing"
+                               },
+                      "description":  {
+                                          "sl":  "Ustavi storitev Windows Search. Manj obremenitve diska, a iskanje po vsebini datotek in Outlooku postane počasno.",
+                                          "en":  "Stops the Windows Search service. Less disk load, but content and Outlook search become slow."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "service",
+                                          "name":  "WSearch",
+                                          "startup":  "Disabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.services-manual",
+                      "category":  "performance",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Redko uporabljene storitve na ročni zagon",
+                                   "en":  "Rarely used services to manual"
+                               },
+                      "description":  {
+                                          "sl":  "Faks, zemljevidi, demo trgovine, deljenje internetne povezave, poročanje o napakah, sledenje povezav ... se zaženejo le ob uporabi. Oddaljeni register se onemogoči.",
+                                          "en":  "Fax, maps, retail demo, internet connection sharing, error reporting, link tracking ... start only when used. Remote Registry is disabled."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "service",
+                                          "name":  "Fax",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "MapsBroker",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "RetailDemo",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "SharedAccess",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "WerSvc",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "TrkWks",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "StorSvc",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "WMPNetworkSvc",
+                                          "startup":  "Manual"
+                                      },
+                                      {
+                                          "type":  "service",
+                                          "name":  "RemoteRegistry",
+                                          "startup":  "Disabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.svchost-split",
+                      "category":  "performance",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Manj procesov svchost.exe",
+                                   "en":  "Fewer svchost.exe processes"
+                               },
+                      "description":  {
+                                          "sl":  "Storitve se združijo v manj procesov svchost (prag = velikost RAM). Manj procesov, a ob napaki ene storitve lahko pade več hkrati.",
+                                          "en":  "Services are grouped into fewer svchost processes (threshold = RAM size). Fewer processes, but one failing service can take down more."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "SvcHostSplitThresholdInKB = RAM",
+                                          "test":  "$ram = [int64]((Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB); [int64](Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name SvcHostSplitThresholdInKB -ErrorAction Stop).SvcHostSplitThresholdInKB -ge $ram",
+                                          "apply":  "$ram = [int64]((Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB); Set-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name SvcHostSplitThresholdInKB -Value ([int]$ram) -Type DWord",
+                                          "undo":  "Set-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name SvcHostSplitThresholdInKB -Value 3670016 -Type DWord"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "perf.storage-sense-off",
+                      "category":  "performance",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči Storage Sense",
+                                   "en":  "Disable Storage Sense"
+                               },
+                      "description":  {
+                                          "sl":  "Windows samodejno ne briše datotek (koš, prenosi, začasne datoteke).",
+                                          "en":  "Windows does not automatically delete files (recycle bin, downloads, temp files)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+                                          "name":  "01",
+                                          "valueType":  "DWord",
+                                          "value":  0
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "power.hibernate-off",
+                      "category":  "power",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči hibernacijo",
+                                   "en":  "Disable hibernation"
+                               },
+                      "description":  {
+                                          "sl":  "Izbriše hiberfil.sys (sprosti GB prostora) in izklopi hiter zagon. Ni priporočljivo za prenosnike.",
+                                          "en":  "Deletes hiberfil.sys (frees GBs) and turns off Fast Startup. Not recommended for laptops."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "powercfg /hibernate off",
+                                          "test":  "(Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\" -Name HibernateEnabled -ErrorAction Stop).HibernateEnabled -eq 0",
+                                          "apply":  "powercfg.exe /hibernate off",
+                                          "undo":  "powercfg.exe /hibernate on"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "power.ultimate",
+                      "category":  "power",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Načrt napajanja \"Ultimate Performance\"",
+                                   "en":  "\"Ultimate Performance\" power plan"
+                               },
+                      "description":  {
+                                          "sl":  "Doda in vklopi skriti načrt za največjo zmogljivost. Ni za prenosnike. Razveljavitev vrne Uravnoteženo in načrt izbriše.",
+                                          "en":  "Adds and activates the hidden maximum performance plan. Not for laptops. Undo restores Balanced and deletes the plan."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61",
+                                          "test":  "[bool]((powercfg /getactivescheme) -match \"7e1d6a3c-0f2d-4f1b-9b1e-3a4c5d6e7f80\")",
+                                          "apply":  "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 7e1d6a3c-0f2d-4f1b-9b1e-3a4c5d6e7f80 | Out-Null; powercfg /setactive 7e1d6a3c-0f2d-4f1b-9b1e-3a4c5d6e7f80",
+                                          "undo":  "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e; powercfg /delete 7e1d6a3c-0f2d-4f1b-9b1e-3a4c5d6e7f80"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.prefer-ipv4",
+                      "category":  "network",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "IPv4 ima prednost pred IPv6",
+                                   "en":  "Prefer IPv4 over IPv6"
+                               },
+                      "description":  {
+                                          "sl":  "IPv6 ostane vklopljen, povezave pa najprej poskusijo IPv4.",
+                                          "en":  "IPv6 stays on, but connections try IPv4 first."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+                                          "name":  "DisabledComponents",
+                                          "valueType":  "DWord",
+                                          "value":  32
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.teredo-off",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči Teredo",
+                                   "en":  "Disable Teredo"
+                               },
+                      "description":  {
+                                          "sl":  "Izklopi tunel Teredo (IPv6 prek IPv4), ki ga večina omrežij ne potrebuje.",
+                                          "en":  "Disables the Teredo tunnel (IPv6 over IPv4), which most networks do not need."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "Set-NetTeredoConfiguration -Type Disabled",
+                                          "test":  "(Get-NetTeredoConfiguration).Type -eq \"Disabled\"",
+                                          "apply":  "Set-NetTeredoConfiguration -Type Disabled",
+                                          "undo":  "Set-NetTeredoConfiguration -Type Default"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.ntp-pool",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Sinhronizacija časa z pool.ntp.org",
+                                   "en":  "Time sync with pool.ntp.org"
+                               },
+                      "description":  {
+                                          "sl":  "Namesto time.windows.com uporablja javni NTP pool (natančnejši čas).",
+                                          "en":  "Uses the public NTP pool instead of time.windows.com (more accurate time)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "w32tm /config /manualpeerlist:pool.ntp.org",
+                                          "test":  "[bool]((Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters\" -ErrorAction Stop).NtpServer -match \"pool\\.ntp\\.org\")",
+                                          "apply":  "w32tm /config /manualpeerlist:\"0.pool.ntp.org,0x9 1.pool.ntp.org,0x9 2.pool.ntp.org,0x9\" /syncfromflags:manual /update | Out-Null; Restart-Service w32time -ErrorAction SilentlyContinue; w32tm /resync | Out-Null",
+                                          "undo":  "w32tm /config /manualpeerlist:\"time.windows.com,0x9\" /syncfromflags:manual /update | Out-Null; Restart-Service w32time -ErrorAction SilentlyContinue"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.dns-cloudflare",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "DNS: Cloudflare (1.1.1.1)",
+                                   "en":  "DNS: Cloudflare (1.1.1.1)"
+                               },
+                      "description":  {
+                                          "sl":  "Hiter zasebni DNS. Izberi samo en DNS. Razveljavitev vrne prejšnje nastavitve vsake kartice (ali DHCP).",
+                                          "en":  "Fast private DNS. Pick only one DNS. Undo restores each adapter\u0027s previous setting (or DHCP)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "dns",
+                                          "servers":  [
+                                                          "1.1.1.1",
+                                                          "1.0.0.1"
+                                                      ]
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.dns-cloudflare-security",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "DNS: Cloudflare z zaščito pred zlonamernimi stranmi",
+                                   "en":  "DNS: Cloudflare with malware blocking"
+                               },
+                      "description":  {
+                                          "sl":  "Cloudflare 1.1.1.2 blokira znane zlonamerne domene. Izberi samo en DNS.",
+                                          "en":  "Cloudflare 1.1.1.2 blocks known malware domains. Pick only one DNS."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "dns",
+                                          "servers":  [
+                                                          "1.1.1.2",
+                                                          "1.0.0.2"
+                                                      ]
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.dns-quad9",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "DNS: Quad9 (9.9.9.9)",
+                                   "en":  "DNS: Quad9 (9.9.9.9)"
+                               },
+                      "description":  {
+                                          "sl":  "Neprofitni DNS z blokiranjem zlonamernih domen (Švica). Izberi samo en DNS.",
+                                          "en":  "Non-profit DNS with malware blocking (Switzerland). Pick only one DNS."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "dns",
+                                          "servers":  [
+                                                          "9.9.9.9",
+                                                          "149.112.112.112"
+                                                      ]
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.dns-google",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "DNS: Google (8.8.8.8)",
+                                   "en":  "DNS: Google (8.8.8.8)"
+                               },
+                      "description":  {
+                                          "sl":  "Googlov javni DNS. Izberi samo en DNS.",
+                                          "en":  "Google Public DNS. Pick only one DNS."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "dns",
+                                          "servers":  [
+                                                          "8.8.8.8",
+                                                          "8.8.4.4"
+                                                      ]
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.dns-adguard",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "DNS: AdGuard (blokira oglase)",
+                                   "en":  "DNS: AdGuard (blocks ads)"
+                               },
+                      "description":  {
+                                          "sl":  "Blokira oglase in sledilce na ravni DNS. Izberi samo en DNS.",
+                                          "en":  "Blocks ads and trackers at the DNS level. Pick only one DNS."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "dns",
+                                          "servers":  [
+                                                          "94.140.14.14",
+                                                          "94.140.15.15"
+                                                      ]
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "net.openssh-server",
+                      "category":  "network",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Omogoči strežnik OpenSSH",
+                                   "en":  "Enable OpenSSH Server"
+                               },
+                      "description":  {
+                                          "sl":  "Namesti in zažene vgrajeni strežnik SSH (dostop do ukazne vrstice od drugod). Odpre vrata 22 v požarnem zidu.",
+                                          "en":  "Installs and starts the built-in SSH server (remote shell access). Opens port 22 in the firewall."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "command",
+                                          "label":  "Add-WindowsCapability OpenSSH.Server",
+                                          "test":  "[bool](Get-Service sshd -ErrorAction SilentlyContinue)",
+                                          "apply":  "$c = Get-WindowsCapability -Online -Name \"OpenSSH.Server*\" | Select-Object -First 1; Add-WindowsCapability -Online -Name $c.Name | Out-Null; Set-Service sshd -StartupType Automatic; Start-Service sshd",
+                                          "undo":  "$c = Get-WindowsCapability -Online -Name \"OpenSSH.Server*\" | Select-Object -First 1; Stop-Service sshd -ErrorAction SilentlyContinue; Remove-WindowsCapability -Online -Name $c.Name | Out-Null"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "update.disable-auto",
+                      "category":  "updates",
+                      "risk":  "high",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Onemogoči samodejne posodobitve",
+                                   "en":  "Disable automatic updates"
+                               },
+                      "description":  {
+                                          "sl":  "Windows Update ne nameša posodobitev samodejno - nameščaš jih ročno. NI priporočljivo: brez varnostnih popravkov je sistem ranljiv.",
+                                          "en":  "Windows Update no longer installs updates automatically - you install them manually. NOT recommended: without security patches the system is vulnerable."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "registry",
+                                          "path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+                                          "name":  "NoAutoUpdate",
+                                          "valueType":  "DWord",
+                                          "value":  1
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "feature.netfx3",
+                      "category":  "features",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  ".NET Framework 3.5 (vključno z 2.0)",
+                                   "en":  ".NET Framework 3.5 (includes 2.0)"
+                               },
+                      "description":  {
+                                          "sl":  "Za starejše programe. Prenese se prek Windows Update.",
+                                          "en":  "For older programs. Downloaded via Windows Update."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "NetFx3",
+                                          "state":  "Enabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "feature.hyperv",
+                      "category":  "features",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Hyper-V",
+                                   "en":  "Hyper-V"
+                               },
+                      "description":  {
+                                          "sl":  "Microsoftova virtualizacija (Pro/Enterprise). Lahko vpliva na VirtualBox/VMware. Potreben ponovni zagon.",
+                                          "en":  "Microsoft virtualization (Pro/Enterprise). May affect VirtualBox/VMware. Restart required."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "Microsoft-Hyper-V-All",
+                                          "state":  "Enabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "feature.wsl",
+                      "category":  "features",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Windows Subsystem for Linux",
+                                   "en":  "Windows Subsystem for Linux"
+                               },
+                      "description":  {
+                                          "sl":  "Omogoči WSL in platformo navideznih računalnikov. Potreben ponovni zagon.",
+                                          "en":  "Enables WSL and the Virtual Machine Platform. Restart required."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "Microsoft-Windows-Subsystem-Linux",
+                                          "state":  "Enabled"
+                                      },
+                                      {
+                                          "type":  "feature",
+                                          "name":  "VirtualMachinePlatform",
+                                          "state":  "Enabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "feature.sandbox",
+                      "category":  "features",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Windows Sandbox",
+                                   "en":  "Windows Sandbox"
+                               },
+                      "description":  {
+                                          "sl":  "Izoliran začasni Windows za varno preizkušanje programov (Pro/Enterprise).",
+                                          "en":  "Isolated disposable Windows for safely testing programs (Pro/Enterprise)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "Containers-DisposableClientVM",
+                                          "state":  "Enabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "feature.legacy-media",
+                      "category":  "features",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Starejše medijske komponente (WMP, DirectPlay)",
+                                   "en":  "Legacy media components (WMP, DirectPlay)"
+                               },
+                      "description":  {
+                                          "sl":  "Windows Media Player in DirectPlay za starejše igre.",
+                                          "en":  "Windows Media Player and DirectPlay for older games."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "LegacyComponents",
+                                          "state":  "Enabled"
+                                      },
+                                      {
+                                          "type":  "feature",
+                                          "name":  "DirectPlay",
+                                          "state":  "Enabled"
+                                      },
+                                      {
+                                          "type":  "feature",
+                                          "name":  "MediaPlayback",
+                                          "state":  "Enabled"
+                                      },
+                                      {
+                                          "type":  "feature",
+                                          "name":  "WindowsMediaPlayer",
+                                          "state":  "Enabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "feature.nfs-client",
+                      "category":  "features",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Odjemalec NFS",
+                                   "en":  "NFS client"
+                               },
+                      "description":  {
+                                          "sl":  "Priklop map NFS (Linux/NAS strežniki).",
+                                          "en":  "Mount NFS shares (Linux/NAS servers)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "ServicesForNFS-ClientOnly",
+                                          "state":  "Enabled"
+                                      },
+                                      {
+                                          "type":  "feature",
+                                          "name":  "ClientForNFS-Infrastructure",
+                                          "state":  "Enabled"
+                                      },
+                                      {
+                                          "type":  "feature",
+                                          "name":  "NFS-Administration",
+                                          "state":  "Enabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "feature.telnet",
+                      "category":  "features",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "name":  {
+                                   "sl":  "Odjemalec Telnet",
+                                   "en":  "Telnet client"
+                               },
+                      "description":  {
+                                          "sl":  "Za preizkus odprtih vrat (telnet strežnik vrata).",
+                                          "en":  "For testing open ports (telnet host port)."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "TelnetClient",
+                                          "state":  "Enabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "security.smb1-off",
+                      "category":  "security",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Onemogoči SMB1",
+                                   "en":  "Disable SMB1"
+                               },
+                      "description":  {
+                                          "sl":  "Zastarel in nevaren protokol za deljenje datotek (WannaCry). Izklopi le, če nimaš zelo starega NAS-a.",
+                                          "en":  "Outdated and dangerous file sharing protocol (WannaCry). Turn off unless you have a very old NAS."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "SMB1Protocol",
+                                          "state":  "Disabled"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "security.ps2-off",
+                      "category":  "security",
+                      "risk":  "low",
+                      "recommended":  true,
+                      "name":  {
+                                   "sl":  "Onemogoči PowerShell 2.0",
+                                   "en":  "Disable PowerShell 2.0"
+                               },
+                      "description":  {
+                                          "sl":  "Stari PowerShell 2.0 napadalci uporabljajo za izogibanje beleženju.",
+                                          "en":  "Attackers use legacy PowerShell 2.0 to evade logging."
+                                      },
+                      "actions":  [
+                                      {
+                                          "type":  "feature",
+                                          "name":  "MicrosoftWindowsPowerShellV2Root",
+                                          "state":  "Disabled"
+                                      }
+                                  ]
+                  }
+              ]
+}

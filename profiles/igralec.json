@@ -1,0 +1,29 @@
+﻿{
+    "$schema":  "winforge-profile/v1",
+    "name":  "Igralec / Gamer",
+    "created":  "2026-12-01T19:07:43",
+    "packageManager":  "winget",
+    "tweaks":  [
+                   "perf.gamedvr",
+                   "perf.mouse-accel",
+                   "update.no-auto-reboot"
+               ],
+    "apps":  [
+                 "Valve.Steam",
+                 "EpicGames.EpicGamesLauncher",
+                 "GOG.Galaxy",
+                 "Discord.Discord",
+                 "Playnite.Playnite",
+                 "Guru3D.Afterburner",
+                 "Microsoft.VCRedist.2015+.x64",
+                 "Microsoft.DirectX",
+                 "Microsoft.DotNet.DesktopRuntime.8",
+                 "7zip.7zip"
+             ],
+    "debloat":  [
+
+                ],
+    "repairs":  [
+
+                ]
+}

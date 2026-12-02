@@ -1,0 +1,29 @@
+﻿{
+    "$schema":  "winforge-profile/v1",
+    "name":  "Osnovno / Essentials",
+    "created":  "2026-12-01T22:22:04",
+    "packageManager":  "winget",
+    "tweaks":  [
+                   "ux.file-extensions",
+                   "privacy.suggestions",
+                   "privacy.web-search",
+                   "ux.sticky-keys"
+               ],
+    "apps":  [
+                 "Mozilla.Firefox",
+                 "7zip.7zip",
+                 "voidtools.Everything",
+                 "Notepad++.Notepad++",
+                 "Microsoft.PowerToys",
+                 "Microsoft.VCRedist.2015+.x64",
+                 "Microsoft.DotNet.DesktopRuntime.8",
+                 "Greenshot.Greenshot",
+                 "Daum.PotPlayer"
+             ],
+    "debloat":  [
+
+                ],
+    "repairs":  [
+
+                ]
+}

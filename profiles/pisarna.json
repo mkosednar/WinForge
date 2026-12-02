@@ -1,0 +1,27 @@
+﻿{
+    "$schema":  "winforge-profile/v1",
+    "name":  "Pisarna / Office",
+    "created":  "2026-12-01T19:48:21",
+    "packageManager":  "winget",
+    "tweaks":  [
+                   "ux.file-extensions",
+                   "privacy.suggestions"
+               ],
+    "apps":  [
+                 "Microsoft.Office",
+                 "Microsoft.Teams",
+                 "Microsoft.OneDrive",
+                 "Microsoft.Edge",
+                 "Adobe.Acrobat.Reader.64-bit",
+                 "7zip.7zip",
+                 "voidtools.Everything",
+                 "Greenshot.Greenshot",
+                 "Microsoft.PowerToys"
+             ],
+    "debloat":  [
+
+                ],
+    "repairs":  [
+
+                ]
+}

@@ -1,0 +1,39 @@
+﻿{
+    "$schema":  "winforge-profile/v1",
+    "name":  "IT / Admin",
+    "created":  "2026-12-01T20:04:00",
+    "packageManager":  "winget",
+    "tweaks":  [
+                   "ux.file-extensions",
+                   "ux.hidden-files",
+                   "update.no-auto-reboot"
+               ],
+    "apps":  [
+                 "Devolutions.RemoteDesktopManager",
+                 "mRemoteNG.mRemoteNG",
+                 "Mobatek.MobaXterm",
+                 "PuTTY.PuTTY",
+                 "WinSCP.WinSCP",
+                 "WiresharkFoundation.Wireshark",
+                 "Famatech.AdvancedIPScanner",
+                 "Mikrotik.Winbox",
+                 "Microsoft.Sysinternals.Suite",
+                 "Microsoft.WindowsAdminCenter",
+                 "Microsoft.Sysinternals.BGInfo",
+                 "GlennDelahoy.SnappyDriverInstallerOrigin",
+                 "JGraph.Draw",
+                 "KeePassXCTeam.KeePassXC",
+                 "Notepad++.Notepad++",
+                 "7zip.7zip",
+                 "voidtools.Everything",
+                 "Microsoft.WindowsTerminal",
+                 "Microsoft.PowerShell",
+                 "Qalculate.Qalculate"
+             ],
+    "debloat":  [
+
+                ],
+    "repairs":  [
+
+                ]
+}

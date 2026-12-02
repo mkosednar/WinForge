@@ -1,0 +1,630 @@
+{
+    "items":  [
+                  {
+                      "id":  "repair.sfc",
+                      "category":  "repair",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "sfc /scannow",
+                      "name":  {
+                                   "sl":  "Preveri sistemske datoteke (SFC)",
+                                   "en":  "Check system files (SFC)"
+                               },
+                      "description":  {
+                                          "sl":  "Preveri in popravi poškodovane sistemske datoteke. Traja 5-15 min.",
+                                          "en":  "Checks and repairs corrupted system files. Takes 5-15 min."
+                                      }
+                  },
+                  {
+                      "id":  "repair.dism",
+                      "category":  "repair",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "DISM /Online /Cleanup-Image /RestoreHealth",
+                      "name":  {
+                                   "sl":  "Popravi sliko Windows (DISM)",
+                                   "en":  "Repair Windows image (DISM)"
+                               },
+                      "description":  {
+                                          "sl":  "Popravi shrambo komponent prek Windows Update. Zaženi pred SFC.",
+                                          "en":  "Repairs the component store using Windows Update. Run before SFC."
+                                      }
+                  },
+                  {
+                      "id":  "repair.print-spooler",
+                      "category":  "repair",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "net stop spooler; del %SystemRoot%\\System32\\spool\\PRINTERS\\*; net start spooler",
+                      "name":  {
+                                   "sl":  "Popravi tiskalno vrsto (Print Spooler)",
+                                   "en":  "Repair print queue (Print Spooler)"
+                               },
+                      "description":  {
+                                          "sl":  "Ustavi storitev Print Spooler, izbriše zataknjene tiskalne posle, nastavi samodejni zagon in storitev znova zažene. Za tiskalnike, ki ne tiskajo ali imajo zataknjeno vrsto. Čakajoči posli se izgubijo.",
+                                          "en":  "Stops the Print Spooler service, deletes stuck print jobs, sets automatic start and restarts the service. For printers that do not print or have a stuck queue. Pending jobs are lost."
+                                      }
+                  },
+                  {
+                      "id":  "repair.component-cleanup",
+                      "category":  "cleanup",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "DISM /Online /Cleanup-Image /StartComponentCleanup",
+                      "name":  {
+                                   "sl":  "Počisti shrambo komponent",
+                                   "en":  "Clean up component store"
+                               },
+                      "description":  {
+                                          "sl":  "Odstrani zastarele različice posodobitev in sprosti prostor.",
+                                          "en":  "Removes superseded update versions and frees disk space."
+                                      }
+                  },
+                  {
+                      "id":  "repair.temp-cleanup",
+                      "category":  "cleanup",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "Remove-Item %TEMP%\\*, C:\\Windows\\Temp\\*",
+                      "name":  {
+                                   "sl":  "Počisti začasne datoteke",
+                                   "en":  "Clean temporary files"
+                               },
+                      "description":  {
+                                          "sl":  "Izbriše vsebino %TEMP% in C:\\Windows\\Temp (datoteke v uporabi preskoči).",
+                                          "en":  "Deletes the contents of %TEMP% and C:\\Windows\\Temp (skips files in use)."
+                                      }
+                  },
+                  {
+                      "id":  "repair.reset-wu",
+                      "category":  "updates",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "command":  "net stop wuauserv bits cryptsvc msiserver; ren SoftwareDistribution, catroot2",
+                      "name":  {
+                                   "sl":  "Ponastavi komponente Windows Update",
+                                   "en":  "Reset Windows Update components"
+                               },
+                      "description":  {
+                                          "sl":  "Ustavi storitve, preimenuje SoftwareDistribution in catroot2 (varnostna kopija ostane) in jih znova zažene. Za zataknjene posodobitve.",
+                                          "en":  "Stops services, renames SoftwareDistribution and catroot2 (kept as backup) and restarts them. For stuck updates."
+                                      }
+                  },
+                  {
+                      "id":  "repair.winget-upgrade",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "winget upgrade --all --silent",
+                      "name":  {
+                                   "sl":  "Posodobi vse aplikacije (winget)",
+                                   "en":  "Upgrade all apps (winget)"
+                               },
+                      "description":  {
+                                          "sl":  "Posodobi vse aplikacije, ki jih winget pozna.",
+                                          "en":  "Upgrades every app winget knows about."
+                                      }
+                  },
+                  {
+                      "id":  "repair.choco-upgrade",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "choco upgrade all -y",
+                      "name":  {
+                                   "sl":  "Posodobi vse aplikacije (Chocolatey)",
+                                   "en":  "Upgrade all apps (Chocolatey)"
+                               },
+                      "description":  {
+                                          "sl":  "Posodobi vse pakete, nameščene prek Chocolatey. Zahteva nameščen Chocolatey.",
+                                          "en":  "Upgrades every package installed with Chocolatey. Requires Chocolatey."
+                                      }
+                  },
+                  {
+                      "id":  "repair.flush-dns",
+                      "category":  "network",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "ipconfig /flushdns",
+                      "name":  {
+                                   "sl":  "Počisti DNS predpomnilnik",
+                                   "en":  "Flush DNS cache"
+                               },
+                      "description":  {
+                                          "sl":  "Počisti lokalni DNS predpomnilnik.",
+                                          "en":  "Clears the local DNS resolver cache."
+                                      }
+                  },
+                  {
+                      "id":  "repair.network-reset",
+                      "category":  "network",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "command":  "netsh winsock reset; netsh int ip reset",
+                      "name":  {
+                                   "sl":  "Ponastavi omrežni sklad",
+                                   "en":  "Reset network stack"
+                               },
+                      "description":  {
+                                          "sl":  "Zahteva ponovni zagon; ročno nastavljeni IP-ji se lahko ponastavijo.",
+                                          "en":  "Requires a restart; manually configured IPs may be reset."
+                                      }
+                  },
+                  {
+                      "id":  "repair.disk-cleanup",
+                      "category":  "cleanup",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "cleanmgr /d C: /VERYLOWDISK",
+                      "name":  {
+                                   "sl":  "Čiščenje diska (Windows)",
+                                   "en":  "Disk Cleanup (Windows)"
+                               },
+                      "description":  {
+                                          "sl":  "Zažene vgrajeno Čiščenje diska s privzetimi kategorijami brez vprašanj.",
+                                          "en":  "Runs the built-in Disk Cleanup with default categories, no prompts."
+                                      }
+                  },
+                  {
+                      "id":  "repair.winget-reset",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "Reset-AppxPackage Microsoft.DesktopAppInstaller",
+                      "name":  {
+                                   "sl":  "Popravi winget (App Installer)",
+                                   "en":  "Repair winget (App Installer)"
+                               },
+                      "description":  {
+                                          "sl":  "Ponastavi paket App Installer, ko winget ne deluje ali ga ni mogoče najti.",
+                                          "en":  "Resets the App Installer package when winget is broken or missing."
+                                      }
+                  },
+                  {
+                      "id":  "repair.wu-detect",
+                      "category":  "updates",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "UsoClient StartScan; wuauclt /detectnow /reportnow",
+                      "name":  {
+                                   "sl":  "Takoj poišči posodobitve (wuauclt / UsoClient)",
+                                   "en":  "Check for updates now (wuauclt / UsoClient)"
+                               },
+                      "description":  {
+                                          "sl":  "Sproži iskanje posodobitev in poročanje strežniku (WSUS ali Microsoft Update). Uporabno, ko računalnik ne prikaže novih posodobitev ali se ne javi v konzoli WSUS.",
+                                          "en":  "Triggers an update scan and a status report to the server (WSUS or Microsoft Update). Useful when the PC shows no new updates or does not report to the WSUS console."
+                                      }
+                  },
+                  {
+                      "id":  "repair.wsus-reset",
+                      "category":  "updates",
+                      "risk":  "medium",
+                      "recommended":  false,
+                      "command":  "net stop wuauserv; reg delete ...\\WindowsUpdate /v SusClientId, SusClientIdValidation, PingID, AccountDomainSid; wuauclt /resetauthorization /detectnow",
+                      "name":  {
+                                   "sl":  "Ponovno registriraj odjemalca WSUS",
+                                   "en":  "Re-register WSUS client"
+                               },
+                      "description":  {
+                                          "sl":  "Izbriše ID odjemalca WSUS (SusClientId …) in sproži ponovno registracijo. Rešuje podvojene računalnike v konzoli WSUS (npr. po kloniranju slike brez sysprep) in računalnike, ki se ne javljajo. Prejšnji ID se zapiše v dnevnik.",
+                                          "en":  "Deletes the WSUS client ID (SusClientId …) and triggers re-registration. Fixes duplicate computers in the WSUS console (e.g. images cloned without sysprep) and PCs that stop reporting. The old ID is written to the log."
+                                      }
+                  },
+                  {
+                      "id":  "panel.compmgmtmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "compmgmt.msc",
+                      "open":  "compmgmt.msc",
+                      "name":  {
+                                   "sl":  "Upravljanje računalnika",
+                                   "en":  "Computer Management"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.control",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "control",
+                      "open":  "control",
+                      "name":  {
+                                   "sl":  "Nadzorna plošča",
+                                   "en":  "Control Panel"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.ncpacpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "ncpa.cpl",
+                      "open":  "ncpa.cpl",
+                      "name":  {
+                                   "sl":  "Omrežne povezave",
+                                   "en":  "Network Connections"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.servicesmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "services.msc",
+                      "open":  "services.msc",
+                      "name":  {
+                                   "sl":  "Storitve",
+                                   "en":  "Services"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.devmgmtmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "devmgmt.msc",
+                      "open":  "devmgmt.msc",
+                      "name":  {
+                                   "sl":  "Upravitelj naprav",
+                                   "en":  "Device Manager"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.diskmgmtmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "diskmgmt.msc",
+                      "open":  "diskmgmt.msc",
+                      "name":  {
+                                   "sl":  "Upravljanje diskov",
+                                   "en":  "Disk Management"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.eventvwrmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "eventvwr.msc",
+                      "open":  "eventvwr.msc",
+                      "name":  {
+                                   "sl":  "Pregledovalnik dogodkov",
+                                   "en":  "Event Viewer"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.taskschdmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "taskschd.msc",
+                      "open":  "taskschd.msc",
+                      "name":  {
+                                   "sl":  "Razporejevalnik opravil",
+                                   "en":  "Task Scheduler"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.appwizcpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "appwiz.cpl",
+                      "open":  "appwiz.cpl",
+                      "name":  {
+                                   "sl":  "Programi in funkcije",
+                                   "en":  "Programs and Features"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.sysdmcpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "sysdm.cpl",
+                      "open":  "sysdm.cpl",
+                      "name":  {
+                                   "sl":  "Lastnosti sistema",
+                                   "en":  "System Properties"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.powercfgcpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "powercfg.cpl",
+                      "open":  "powercfg.cpl",
+                      "name":  {
+                                   "sl":  "Možnosti napajanja",
+                                   "en":  "Power Options"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.mmsyscpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "mmsys.cpl",
+                      "open":  "mmsys.cpl",
+                      "name":  {
+                                   "sl":  "Zvok",
+                                   "en":  "Sound"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.maincpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "main.cpl",
+                      "open":  "main.cpl",
+                      "name":  {
+                                   "sl":  "Miška",
+                                   "en":  "Mouse"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.intlcpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "intl.cpl",
+                      "open":  "intl.cpl",
+                      "name":  {
+                                   "sl":  "Regija",
+                                   "en":  "Region"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.timedatecpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "timedate.cpl",
+                      "open":  "timedate.cpl",
+                      "name":  {
+                                   "sl":  "Datum in čas",
+                                   "en":  "Date and Time"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.firewallcpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "firewall.cpl",
+                      "open":  "firewall.cpl",
+                      "name":  {
+                                   "sl":  "Požarni zid Windows Defender",
+                                   "en":  "Windows Defender Firewall"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.wscuicpl",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "wscui.cpl",
+                      "open":  "wscui.cpl",
+                      "name":  {
+                                   "sl":  "Varnost in vzdrževanje",
+                                   "en":  "Security and Maintenance"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.rstruiexe",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "rstrui.exe",
+                      "open":  "rstrui.exe",
+                      "name":  {
+                                   "sl":  "Obnovitev sistema",
+                                   "en":  "System Restore"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.shella8a91a663a7d44248d2",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}",
+                      "open":  "shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}",
+                      "name":  {
+                                   "sl":  "Naprave in tiskalniki",
+                                   "en":  "Devices and Printers"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.lusrmgrmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "lusrmgr.msc",
+                      "open":  "lusrmgr.msc",
+                      "name":  {
+                                   "sl":  "Lokalni uporabniki in skupine",
+                                   "en":  "Local Users and Groups"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.gpeditmsc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "gpedit.msc",
+                      "open":  "gpedit.msc",
+                      "name":  {
+                                   "sl":  "Urejevalnik pravilnika skupine",
+                                   "en":  "Group Policy Editor"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.mmc",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "mmc.exe",
+                      "open":  "mmc.exe",
+                      "name":  {
+                                   "sl":  "Konzola MMC",
+                                   "en":  "Management Console (MMC)"
+                               },
+                      "description":  {
+                                          "sl":  "Prazna konzola Microsoft Management Console – dodaj lastne vstavke (Datoteka \u003e Dodaj/odstrani vstavek).",
+                                          "en":  "Empty Microsoft Management Console – add your own snap-ins (File \u003e Add/Remove Snap-in)."
+                                      }
+                  },
+                  {
+                      "id":  "panel.regeditexe",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "regedit.exe",
+                      "open":  "regedit.exe",
+                      "name":  {
+                                   "sl":  "Urejevalnik registra",
+                                   "en":  "Registry Editor"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.msinfo32exe",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "msinfo32.exe",
+                      "open":  "msinfo32.exe",
+                      "name":  {
+                                   "sl":  "Sistemske informacije",
+                                   "en":  "System Information"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.resmonexe",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "resmon.exe",
+                      "open":  "resmon.exe",
+                      "name":  {
+                                   "sl":  "Nadzornik virov",
+                                   "en":  "Resource Monitor"
+                               },
+                      "description":  {
+                                          "sl":  "Klasična nadzorna plošča - odpre se s klikom na gumb.",
+                                          "en":  "Classic control panel - opens with a single click."
+                                      }
+                  },
+                  {
+                      "id":  "panel.activation",
+                      "category":  "panels",
+                      "risk":  "low",
+                      "recommended":  false,
+                      "command":  "ms-settings:activation",
+                      "open":  "ms-settings:activation",
+                      "name":  {
+                                   "sl":  "Aktivacija sistema Windows",
+                                   "en":  "Windows activation"
+                               },
+                      "description":  {
+                                          "sl":  "Stanje licence in vnos lastnega ključa izdelka (Nastavitve \u003e Aktivacija).",
+                                          "en":  "License status and entering your own product key (Settings \u003e Activation)."
+                                      }
+                  }
+              ]
+}

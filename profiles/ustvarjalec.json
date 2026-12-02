@@ -1,0 +1,28 @@
+﻿{
+    "$schema":  "winforge-profile/v1",
+    "name":  "Ustvarjalec / Creator",
+    "created":  "2026-12-01T19:07:43",
+    "packageManager":  "winget",
+    "tweaks":  [
+                   "ux.file-extensions"
+               ],
+    "apps":  [
+                 "GIMP.GIMP.3",
+                 "Inkscape.Inkscape",
+                 "KDE.Krita",
+                 "BlenderFoundation.Blender",
+                 "Audacity.Audacity",
+                 "OBSProject.OBSStudio",
+                 "KDE.Kdenlive",
+                 "HandBrake.HandBrake",
+                 "darktable.darktable",
+                 "ShareX.ShareX",
+                 "VideoLAN.VLC"
+             ],
+    "debloat":  [
+
+                ],
+    "repairs":  [
+
+                ]
+}
