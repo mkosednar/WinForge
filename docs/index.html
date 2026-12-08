@@ -42,12 +42,23 @@
   nav a { color:var(--muted); }
   nav a:hover { color:var(--text); text-decoration:none; }
   .tools { display:flex; align-items:center; gap:10px; }
-  .lang { display:flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; }
-  .lang button { background:transparent; color:var(--muted); border:0; padding:5px 12px; cursor:pointer; font:600 12.5px var(--sans); }
-  .lang button.on { background:rgba(var(--accent-rgb),.15); color:var(--accent); }
-  .hbtn { display:inline-grid; place-items:center; width:36px; height:36px; border:1px solid var(--border); border-radius:50%; background:transparent; color:var(--text); cursor:pointer; }
-  .hbtn:hover { background:rgba(var(--accent-rgb),.12); border-color:var(--accent); }
-  .hbtn svg { width:19px; height:19px; fill:currentColor; }
+  /* Jezik, tema in piškotki: enaki gumbi kot na kosednar.eu */
+  .tools { gap:11px; }
+  .hbtn { display:inline-grid; place-items:center; flex:0 0 auto; width:40px; height:40px; margin:0; padding:0; border:1px solid var(--border); border-radius:50%; background:var(--glass); color:var(--text); cursor:pointer; transition:color .18s, background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+  .hbtn:hover, .hbtn:focus-visible, .hbtn[aria-expanded="true"] { background:rgba(var(--accent-rgb),.16); border-color:var(--accent); box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14); }
+  .hbtn:hover, .hbtn:focus-visible { transform:translateY(-1px); }
+  .hbtn:focus-visible, .sc-lang__opt:focus-visible { outline:3px solid rgba(var(--accent-rgb),.42); outline-offset:3px; }
+  .hbtn svg { display:block; width:20px; height:20px; fill:currentColor; }
+  .langtoggle { display:inline-flex; align-items:center; }
+  .langtoggle__pill { display:inline-flex; align-items:center; height:36px; max-width:0; margin-left:0; overflow:hidden; visibility:hidden; opacity:0; border:1px solid transparent; border-radius:999px; transition:max-width .25s, opacity .2s, margin .25s; }
+  .langtoggle[data-open="true"] .langtoggle__pill { max-width:140px; margin-left:8px; visibility:visible; opacity:1; border-color:var(--border); }
+  .sc-lang__opt { box-sizing:border-box; min-width:52px; min-height:34px; padding:7px 14px; border:1px solid transparent; border-radius:999px; background:transparent; color:var(--text); font:600 15.5px/1.2 var(--sans); cursor:pointer; transition:color .18s, background-color .18s, border-color .18s; }
+  .sc-lang__opt:not(.is-on):hover, .sc-lang__opt:not(.is-on):focus-visible { background:rgba(var(--accent-rgb),.16); border-color:var(--accent); }
+  .sc-lang__opt.is-on { color:var(--on-accent); background:var(--accent); border-color:var(--accent); }
+  html[data-md-color-scheme="slate"] .sc-lang__opt.is-on:hover { background:#77f0ac; border-color:#77f0ac; }
+  html[data-md-color-scheme="default"] .sc-lang__opt.is-on { background:#176b45; border-color:#176b45; color:#fff; }
+  html[data-md-color-scheme="default"] .hbtn:hover, html[data-md-color-scheme="default"] .hbtn:focus-visible { color:#176b45; background:#eaf3ed; border-color:#176b45; }
+  @media (prefers-reduced-motion: reduce) { .hbtn, .langtoggle__pill, .sc-lang__opt { transition:none; } .hbtn:hover { transform:none; } }
   .hbtn .sun { display:none; } html[data-md-color-scheme="default"] .hbtn .sun { display:block; } html[data-md-color-scheme="default"] .hbtn .moon { display:none; }
 
   /* Uvod: zelen sij in mreža kot na kosednar.eu */
@@ -128,11 +139,16 @@
   footer { border-top:1px solid var(--border); padding:26px 0 40px; color:var(--muted); font-size:14px; }
   footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   footer .sig { color:var(--text); font-weight:600; }
+  footer .wrap { align-items:center; }
+  footer .ckbtn { margin-left:auto; }
+  footer .ckbtn[hidden] { display:none; }
+  body:has(.consent:not([hidden])) footer .ckbtn { background:rgba(var(--accent-rgb),.12); border-color:var(--accent); }
 
   html:not([lang="en"]) [data-en], html[lang="en"] [data-sl] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .card:hover, .btn:hover { transform:none; } }
   @media (max-width: 760px) {
     nav { display:none; }
+    .tools { margin-left:auto; }
     .hero { padding-top:48px; }
     .stats { grid-template-columns:repeat(2,1fr); row-gap:28px; }
     .term pre { font-size:12px; padding:14px; }
@@ -150,6 +166,8 @@
   .consent .btns { display:flex; gap:10px; flex-wrap:wrap; flex-direction:row; justify-content:flex-start; align-items:center; max-width:none; margin:0; }
   .consent button { min-height:44px; padding:0 23px; border-radius:999px; font:600 15.5px var(--sans); cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:var(--on-accent); }
   .consent button:hover { filter:brightness(1.08); }
+  /* na ozkih telefonih ob odprti izbiri jezika skrij ime, da se gumbi ne prekrivajo */
+  @media (max-width: 420px) { header .wrap:has(.langtoggle[data-open="true"]) .brand-name { display:none; } }
   @media (max-width: 760px) { .consent { padding:0 12px 12px; } .consent .box { padding:20px; border-radius:20px; } }
   /* Navodila za začetnike */
   .steps { display:grid; gap:18px; counter-reset:st; margin-top:8px; }
@@ -207,15 +225,15 @@
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img src="winforge.png" alt=""> WinForge</a>
+    <a class="brand" href="#"><img src="winforge.png" alt=""> <span class="brand-name">WinForge</span></a>
     <nav>
       <a href="#why"><span data-sl>Prednosti</span><span data-en>Features</span></a>
       <a href="#install"><span data-sl>Namestitev</span><span data-en>Install</span></a>
       <a id="gh" href="#">GitHub</a>
     </nav>
     <div class="tools">
-      <div class="lang"><button id="bSl" class="on" onclick="setLang('sl')">SL</button><button id="bEn" onclick="setLang('en')">EN</button></div>
-      <button class="hbtn" onclick="toggleTheme()" title="Tema / Theme" aria-label="Tema / Theme"><svg class="moon" viewBox="0 0 24 24"><path d="M17.75 4.09 15.22 6.03l.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3 3.19.09m3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95 2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31Z"/></svg><svg class="sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5c-.84 0-1.65.15-2.39.42L12 2M3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29L3.34 7m.02 10 1.76-3.77a7.13 7.13 0 0 0 2.38 4.14L3.36 17M20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15l4.15.36m-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29L20.64 17M12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44L12 22Z"/></svg></button>
+      <div class="langtoggle" id="langToggle" role="group"><button type="button" class="hbtn langtoggle__btn" id="lBtn" aria-expanded="false" aria-controls="langPill" aria-label="Jezik / Language" title="Jezik / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></button><div class="langtoggle__pill" id="langPill"><button type="button" class="sc-lang__opt" id="bSl" data-l="sl" aria-pressed="false">SL</button><button type="button" class="sc-lang__opt" id="bEn" data-l="en" aria-pressed="false">EN</button></div></div>
+      <button type="button" class="hbtn sc-theme" onclick="toggleTheme()" title="Tema / Theme" aria-label="Tema / Theme"><svg class="moon" viewBox="0 0 24 24"><path d="M17.75 4.09 15.22 6.03l.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3 3.19.09m3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95 2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31Z"/></svg><svg class="sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5c-.84 0-1.65.15-2.39.42L12 2M3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29L3.34 7m.02 10 1.76-3.77a7.13 7.13 0 0 0 2.38 4.14L3.36 17M20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15l4.15.36m-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29L20.64 17M12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44L12 22Z"/></svg></button>
     </div>
   </div>
 </header>
@@ -461,7 +479,8 @@
 <footer>
   <div class="wrap">
     <div class="sig"><span data-sl>Izdelal Marko Kosednar · Sistemski inženir</span><span data-en>Made by Marko Kosednar · System Engineer</span></div>
-    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a> · <a href="https://www.kosednar.eu/">kosednar.eu</a><span class="ck"> · <a href="#" id="ckOpen"><span data-sl>Nastavitve piškotkov</span><span data-en>Cookie settings</span></a></span></div>
+    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a> · <a href="https://www.kosednar.eu/">kosednar.eu</a></div>
+    <button type="button" class="hbtn ckbtn ck" id="ckOpen" aria-haspopup="dialog" aria-controls="consent" aria-label="Nastavitve piškotkov / Cookie settings" title="Nastavitve piškotkov / Cookie settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.13-1.5-.27-.5-.87-.5-.87-.5h-2V9c0-1-1-1-1-1h-2V7c0-1-1-1-1-1h-1V4c0-1-1-1-1-1zm-2.5 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 1a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-5.5 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></button>
   </div>
 </footer>
 
@@ -478,7 +497,7 @@
   // Soglasje je shranjeno pod istim ključem kot na kosednar.eu (MkDocs Material), zato velja za obe strani.
   (function () {
     const GTM = 'GTM-WF4ZV3NS', CLARITY = 'zmu3u2khn7', HOSTS = ['kosednar.eu', 'www.kosednar.eu'], KEY = '/.__consent';
-    const box = document.getElementById('consent'), ck = document.querySelector('footer .ck');
+    const box = document.getElementById('consent'), ck = document.getElementById('ckOpen');
     if (HOSTS.indexOf(location.hostname) < 0) { ck.hidden = true; return; }
     function load() {
       if (window.__gtmLoaded) return; window.__gtmLoaded = 1;
@@ -562,14 +581,22 @@
       b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400);
     });
   }
-  // Jezik: isti ključ "lang" kot na kosednar.eu
+  // Jezik: isti ključ "lang" kot na kosednar.eu; globus odpre izbiro SL/EN kot tam
   function setLang(l) {
     document.documentElement.lang = l;
-    document.getElementById('bSl').classList.toggle('on', l === 'sl');
-    document.getElementById('bEn').classList.toggle('on', l === 'en');
+    ['sl', 'en'].forEach(k => { const b = document.getElementById(k === 'sl' ? 'bSl' : 'bEn'); b.classList.toggle('is-on', l === k); b.setAttribute('aria-pressed', l === k); });
     document.title = l === 'en' ? 'WinForge – safe Windows setup' : 'WinForge – varno nastavljanje Windows';
     try { localStorage.setItem('lang', l); } catch (e) {}
   }
+  const langToggle = document.getElementById('langToggle'), langBtn = document.getElementById('lBtn');
+  function toggleLangMenu(open) {
+    const o = typeof open === 'boolean' ? open : langToggle.dataset.open !== 'true';
+    langToggle.dataset.open = o; langBtn.setAttribute('aria-expanded', o);
+  }
+  langBtn.addEventListener('click', () => toggleLangMenu());
+  document.querySelectorAll('#langPill .sc-lang__opt').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); toggleLangMenu(false); langBtn.focus(); }));
+  document.addEventListener('click', e => { if (!langToggle.contains(e.target)) toggleLangMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && langToggle.dataset.open === 'true') { toggleLangMenu(false); langBtn.focus(); } });
   let saved = null; try { saved = localStorage.getItem('lang') || localStorage.getItem('wf-lang'); } catch (e) {}
   setLang(saved === 'sl' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().startsWith('sl') ? 'sl' : 'en'));
   // Tema: luna (slate) / sonce (default) - shranjeno kot paleta MkDocs Material na kosednar.eu
