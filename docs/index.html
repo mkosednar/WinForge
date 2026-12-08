@@ -33,8 +33,11 @@
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
   /* Glava */
-  header { position:sticky; top:0; z-index:40; background:var(--glass); -webkit-backdrop-filter:saturate(170%) blur(18px); backdrop-filter:saturate(170%) blur(18px); border-bottom:1px solid var(--border); }
-  header .wrap { display:flex; align-items:center; gap:22px; height:62px; }
+  /* Glava kot na blog.kosednar.eu: čez vso širino, steklena, gumbi 14 px od roba; rob šele ob pomiku, ob pomiku navzdol se skrije */
+  header { position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 40%, transparent); -webkit-backdrop-filter:saturate(160%) blur(24px); backdrop-filter:saturate(160%) blur(24px); border-bottom:1px solid transparent; transition:transform .28s ease, border-color .2s; }
+  header.scrolled { border-bottom-color:var(--border); }
+  header.hdr-hidden { transform:translateY(-110%); }
+  header .wrap { display:flex; align-items:center; gap:22px; max-width:none; min-height:70px; padding:max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left)); }
   .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; color:var(--text); }
   .brand img { width:30px; height:30px; }
   .brand:hover { text-decoration:none; }
@@ -46,24 +49,23 @@
   .tools { gap:11px; }
   .hbtn { display:inline-grid; place-items:center; flex:0 0 auto; width:40px; height:40px; margin:0; padding:0; border:1px solid var(--border); border-radius:50%; background:var(--glass); color:var(--text); cursor:pointer; transition:color .18s, background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
   .hbtn:hover, .hbtn:focus-visible, .hbtn[aria-expanded="true"] { background:rgba(var(--accent-rgb),.16); border-color:var(--accent); box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14); }
-  .hbtn:hover, .hbtn:focus-visible { transform:translateY(-1px); }
+  .hbtn:hover, .hbtn:focus-visible, .hbtn[aria-expanded="true"] { transform:translateY(-1px); }
   .hbtn:focus-visible, .sc-lang__opt:focus-visible { outline:3px solid rgba(var(--accent-rgb),.42); outline-offset:3px; }
   .hbtn svg { display:block; width:20px; height:20px; fill:currentColor; }
   .langtoggle { display:inline-flex; align-items:center; }
-  .langtoggle__pill { display:inline-flex; align-items:center; height:36px; max-width:0; margin-left:0; overflow:hidden; visibility:hidden; opacity:0; border:1px solid transparent; border-radius:999px; transition:max-width .25s, opacity .2s, margin .25s; }
-  .langtoggle[data-open="true"] .langtoggle__pill { max-width:140px; margin-left:8px; visibility:visible; opacity:1; border-color:var(--border); }
-  .sc-lang__opt { box-sizing:border-box; min-width:52px; min-height:34px; padding:7px 14px; border:1px solid transparent; border-radius:999px; background:transparent; color:var(--text); font:600 15.5px/1.2 var(--sans); cursor:pointer; transition:color .18s, background-color .18s, border-color .18s; }
-  .sc-lang__opt:not(.is-on):hover, .sc-lang__opt:not(.is-on):focus-visible { background:rgba(var(--accent-rgb),.16); border-color:var(--accent); }
-  .sc-lang__opt.is-on { color:var(--on-accent); background:var(--accent); border-color:var(--accent); }
-  html[data-md-color-scheme="slate"] .sc-lang__opt.is-on:hover { background:#77f0ac; border-color:#77f0ac; }
-  html[data-md-color-scheme="default"] .sc-lang__opt.is-on { background:#176b45; border-color:#176b45; color:#fff; }
+  .langtoggle__pill { display:inline-flex; align-items:center; gap:2px; box-sizing:border-box; height:40px; max-width:0; margin-left:0; padding:3px 0; overflow:hidden; visibility:hidden; opacity:0; border:1px solid transparent; border-radius:999px; transition:max-width .25s ease, opacity .2s ease, margin .25s ease, padding .25s ease; }
+  .langtoggle[data-open="true"] .langtoggle__pill { max-width:160px; margin-left:8px; padding:3px; visibility:visible; opacity:1; border-color:var(--border); }
+  .sc-lang__opt { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-width:50px; height:28px; margin:0; padding:0 12px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:700 14.4px/1 var(--sans); letter-spacing:.02em; cursor:pointer; }
+  .sc-lang__opt:hover:not(.is-on) { color:var(--text); }
+  html[data-md-color-scheme="slate"] .sc-lang__opt.is-on { background:#3ddc84; color:#07180f; }
+  html[data-md-color-scheme="default"] .sc-lang__opt.is-on { background:#176b45; color:#fff; }
   html[data-md-color-scheme="default"] .hbtn:hover, html[data-md-color-scheme="default"] .hbtn:focus-visible { color:#176b45; background:#eaf3ed; border-color:#176b45; }
-  @media (prefers-reduced-motion: reduce) { .hbtn, .langtoggle__pill, .sc-lang__opt { transition:none; } .hbtn:hover { transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .hbtn, .langtoggle__pill, .sc-lang__opt, header { transition:none; } .hbtn:hover, .hbtn[aria-expanded="true"] { transform:none; } }
   .hbtn .sun { display:none; } html[data-md-color-scheme="default"] .hbtn .sun { display:block; } html[data-md-color-scheme="default"] .hbtn .moon { display:none; }
 
   /* Uvod: zelen sij in mreža kot na kosednar.eu */
   .hero { position:relative; text-align:center; padding:72px 0 40px; isolation:isolate; }
-  .hero::before { content:""; position:absolute; inset:-62px 0 0; z-index:-1;
+  .hero::before { content:""; position:absolute; inset:-70px 0 0; z-index:-1;
     background: radial-gradient(50% 48% at 50% 0%, rgba(var(--accent-rgb),.22), transparent 72%),
                 linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
     background-size: auto, 48px 48px, 48px 48px;
@@ -596,6 +598,13 @@
   langBtn.addEventListener('click', () => toggleLangMenu());
   document.querySelectorAll('#langPill .sc-lang__opt').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); toggleLangMenu(false); langBtn.focus(); }));
   document.addEventListener('click', e => { if (!langToggle.contains(e.target)) toggleLangMenu(false); });
+  // Glava kot na blogu: rob ob pomiku; ob pomiku navzdol se skrije, navzgor (ali na vrhu) se pokaže
+  (function () {
+    const h = document.querySelector('header'); let last = scrollY, tick = false;
+    const busy = () => (h.contains(document.activeElement) && document.activeElement !== document.body) || langToggle.dataset.open === 'true';
+    function upd() { tick = false; const y = scrollY, d = y - last; h.classList.toggle('scrolled', y > 0); if (y < 80 || d < -6 || busy()) h.classList.remove('hdr-hidden'); else if (d > 6) h.classList.add('hdr-hidden'); if (Math.abs(d) > 6) last = y; }
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  })();
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && langToggle.dataset.open === 'true') { toggleLangMenu(false); langBtn.focus(); } });
   let saved = null; try { saved = localStorage.getItem('lang') || localStorage.getItem('wf-lang'); } catch (e) {}
   setLang(saved === 'sl' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().startsWith('sl') ? 'sl' : 'en'));
