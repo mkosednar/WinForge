@@ -144,7 +144,7 @@
   footer .wrap { align-items:center; }
   footer .ckbtn { margin-left:auto; }
   footer .ckbtn[hidden] { display:none; }
-  body:has(.consent:not([hidden])) footer .ckbtn { background:rgba(var(--accent-rgb),.12); border-color:var(--accent); }
+  body:has(.md-consent:not([hidden])) footer .ckbtn { background:rgba(var(--accent-rgb),.12); border-color:var(--accent); }
 
   html:not([lang="en"]) [data-en], html[lang="en"] [data-sl] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .card:hover, .btn:hover { transform:none; } }
@@ -159,18 +159,47 @@
     .copy { top:auto; bottom:9px; }
     .btns { flex-direction:column; align-items:stretch; max-width:380px; margin:0 auto; }
   }
-  /* Obvestilo o piškotkih (isto soglasje kot na kosednar.eu, ključ "/.__consent") */
-  .consent { position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; padding:0 16px 16px; background:rgba(0,0,0,.38); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
-  .consent[hidden] { display:none; }
-  .consent .box { width:100%; max-width:640px; padding:24px 28px; border-radius:22px; background:var(--bg); color:var(--text); border:1px solid var(--border); box-shadow:0 28px 90px rgba(0,0,0,.35); }
-  .consent h4 { margin:0 0 8px; font-size:21px; letter-spacing:-.015em; }
-  .consent p { margin:6px 0 20px; font-size:15px; color:var(--muted); }
-  .consent .btns { display:flex; gap:10px; flex-wrap:wrap; flex-direction:row; justify-content:flex-start; align-items:center; max-width:none; margin:0; }
-  .consent button { min-height:44px; padding:0 23px; border-radius:999px; font:600 15.5px var(--sans); cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:var(--on-accent); }
-  .consent button:hover { filter:brightness(1.08); }
+  /* Obvestilo o piškotkih: enako terminalsko okno cookies.conf kot na kosednar.eu (isto soglasje, ključ "/.__consent") */
+  .md-consent { position:fixed; inset:auto 0 0 auto; z-index:70; width:auto; height:auto; pointer-events:none; }
+  .md-consent[hidden] { display:none; }
+  .md-consent__overlay { display:none; }
+  /* odprto z ikono piškotka: zamegljeno ozadje čez celo stran; klik nanj okno zapre */
+  html.ck-modal .md-consent__overlay { display:block; position:fixed; inset:0; pointer-events:auto; cursor:default; background:rgba(4,7,5,.42); -webkit-backdrop-filter:blur(8px) saturate(.85); backdrop-filter:blur(8px) saturate(.85); animation:ck-fade .3s ease both; }
+  html[data-md-color-scheme="default"].ck-modal .md-consent__overlay { background:rgba(235,240,237,.38); }
+  @keyframes ck-fade { from { opacity:0; } to { opacity:1; } }
+  .md-consent__inner { position:relative; margin:0 max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) 0; pointer-events:auto; animation:ck-in .45s cubic-bezier(.22,.72,.24,1) both; }
+  @keyframes ck-in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .md-consent__form { position:relative; box-sizing:border-box; width:min(440px, calc(100vw - 28px)); margin:0; padding:0; overflow:hidden; border:1px solid rgba(130,160,141,.24); border-radius:14px; background:#0b0e0c; color:#d9e1dc; box-shadow:0 24px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.035); font-size:14.4px; line-height:1.55; text-align:left; }
+  .ck__bar { position:relative; display:flex; align-items:center; gap:7px; min-height:34px; padding:0 12px; border-bottom:1px solid rgba(255,255,255,.07); background:linear-gradient(180deg,#191e1b,#141815); }
+  .ck__bar i { display:block; width:10px; height:10px; border-radius:50%; }
+  .ck__bar i:nth-child(1) { background:#ff5f57; } .ck__bar i:nth-child(2) { background:#febc2e; } .ck__bar i:nth-child(3) { background:#28c840; }
+  .ck__bar span { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#aab3ac; font:500 12.4px/1 var(--mono); letter-spacing:.02em; }
+  .ck__close { display:none; position:absolute; top:3px; right:4px; z-index:1; width:28px; height:28px; padding:4px; border:0; border-radius:6px; background:transparent; color:#88928b; cursor:pointer; }
+  .ck__close svg { width:100%; height:100%; fill:currentColor; }
+  .ck__close:hover, .ck__close:focus-visible { color:#d9e1dc; background:rgba(255,255,255,.08); }
+  html.ck-has-choice .ck__close { display:block; }
+  .ck__body { padding:19px 21px 21px; }
+  .md-consent__form .ck__title { margin:0 0 8px; color:#eef3ef; font:600 15.6px/1.4 var(--mono); letter-spacing:0; }
+  .ck__prompt { color:#55e895; }
+  .md-consent__form .ck__text { margin:0 0 17px; color:#a3aea6; font-size:inherit; }
+  .md-consent__form .ck__links { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:-7px 0 17px; font-size:13.2px; }
+  .ck__links > span { color:#5f6b63; }
+  .ck__links a { color:#55e895; text-decoration:underline; text-decoration-color:rgba(85,232,149,.4); text-underline-offset:.18em; }
+  .ck__links a:hover { text-decoration-color:currentColor; }
+  .ck__links a:focus-visible { outline:2px solid #55e895; outline-offset:2px; border-radius:2px; }
+  .ck__controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0; }
+  .ck__btn { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:7px 19px; border:1px solid rgba(130,160,141,.42); border-radius:8px; background:rgba(255,255,255,.03); color:#e4ebe6; font:600 13.6px/1 var(--mono); cursor:pointer; transition:color .18s ease, background-color .18s ease, border-color .18s ease; }
+  .ck__btn:hover, .ck__btn:focus-visible { border-color:#3ddc84; background:rgba(61,220,132,.12); color:#eef3ef; }
+  .ck__btn:focus-visible, .ck__close:focus-visible { outline:2px solid #55e895; outline-offset:2px; }
+  @media (max-width: 600px) {
+    .md-consent { left:0; right:0; }
+    .md-consent__inner { width:auto; margin:0 max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+    .md-consent__form { width:auto; max-width:none; }
+    .ck__btn { flex:1 1 auto; min-height:42px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .md-consent__inner, html.ck-modal .md-consent__overlay { animation:none; } }
   /* na ozkih telefonih ob odprti izbiri jezika skrij ime, da se gumbi ne prekrivajo */
   @media (max-width: 420px) { header .wrap:has(.langtoggle[data-open="true"]) .brand-name { display:none; } }
-  @media (max-width: 760px) { .consent { padding:0 12px 12px; } .consent .box { padding:20px; border-radius:20px; } }
   /* Navodila za začetnike */
   .steps { display:grid; gap:18px; counter-reset:st; margin-top:8px; }
   .step { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap:26px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; }
@@ -486,12 +515,23 @@
   </div>
 </footer>
 
-<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="ckTitle" hidden>
-  <div class="box">
-    <h4 id="ckTitle"><span data-sl>Piškotki in zasebnost</span><span data-en>Cookies and privacy</span></h4>
-    <p><span data-sl>Uporabljam analitiko obiska (Google Analytics in Microsoft Clarity), da vidim, katere strani so uporabne. Brez tvojega soglasja se ne vklopi. Več: <a href="https://www.kosednar.eu/piskotki/">piškotki</a> in <a href="https://www.kosednar.eu/zasebnost/">zasebnost</a>.</span><span data-en>I use visit analytics (Google Analytics and Microsoft Clarity) to see which pages are useful. It stays off unless you agree. More: <a href="https://www.kosednar.eu/piskotki/">cookies</a> and <a href="https://www.kosednar.eu/zasebnost/">privacy</a>.</span></p>
-    <div class="btns"><button id="ckYes"><span data-sl>Sprejmi</span><span data-en>Accept</span></button><button id="ckNo"><span data-sl>Zavrni</span><span data-en>Reject</span></button></div>
-  </div>
+<div class="md-consent" id="consent" hidden>
+  <div class="md-consent__overlay"></div>
+  <aside class="md-consent__inner">
+    <form class="md-consent__form" name="consent" onsubmit="return false">
+      <div class="ck__bar" aria-hidden="true"><i></i><i></i><i></i><span>cookies.conf</span></div>
+      <button type="button" class="ck__close" id="ckClose" aria-label="Zapri / Close" title="Zapri / Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      <div class="ck__body">
+        <h4 class="ck__title" id="ckTitle"><span class="ck__prompt" aria-hidden="true">$</span> <span data-sl>Vaša zasebnost</span><span data-en>Your privacy</span></h4>
+        <p class="ck__text"><span data-sl>Uporabljamo nujne piškotke za delovanje spletne strani. Z vašim dovoljenjem uporabljamo tudi analitične tehnologije za razumevanje obiska in izboljšanje uporabniške izkušnje. Svojo odločitev lahko kadar koli spremenite.</span><span data-en>We use essential cookies to make the website work. With your permission, we also use analytics technologies to understand visits and improve the experience. You can change your decision at any time.</span></p>
+        <p class="ck__links"><a href="https://www.kosednar.eu/zasebnost/"><span data-sl>Politika zasebnosti</span><span data-en>Privacy policy</span></a><span aria-hidden="true">·</span><a href="https://www.kosednar.eu/piskotki/"><span data-sl>Politika piškotkov</span><span data-en>Cookie policy</span></a></p>
+        <div class="ck__controls">
+          <button type="button" class="ck__btn" id="ckYes"><span data-sl>Sprejmi</span><span data-en>Accept</span></button>
+          <button type="button" class="ck__btn" id="ckNo"><span data-sl>Zavrni</span><span data-en>Decline</span></button>
+        </div>
+      </div>
+    </form>
+  </aside>
 </div>
 
 <script>
@@ -520,16 +560,45 @@
         if (/^(_ga|_gid|_gat|_clck|_clsk)/.test(n)) doms.forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
       });
     }
+    const root = document.documentElement;
+    let hasChoice = false;
+    function setChoice() { hasChoice = true; root.classList.add('ck-has-choice'); }
+    // Kot na kosednar.eu: ob prvem obisku majhno okno spodaj desno (stran ostane uporabna); ikona piškotka odpre okno z zamegljenim ozadjem.
+    function openBox() {
+      const d = box.querySelector('.md-consent__inner');
+      d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'ckTitle');
+      root.classList.add('ck-modal'); box.hidden = false; document.getElementById('ckYes').focus({ preventScroll: true });
+    }
+    function closeBox() {
+      root.classList.remove('ck-modal');
+      const d = box.querySelector('.md-consent__inner'); d.removeAttribute('role'); d.removeAttribute('aria-modal'); d.removeAttribute('aria-labelledby');
+      if (box.hidden || !hasChoice) return; // brez shranjene izbire okno ostane, izgine le zameglitev
+      box.hidden = true; ck.focus({ preventScroll: true });
+    }
     function save(v) {
       try { localStorage.setItem(KEY, JSON.stringify(v ? { analytics: true } : {})); } catch (e) {}
-      box.hidden = true;
+      setChoice(); root.classList.remove('ck-modal'); box.hidden = true;
       if (v) load(); else if (window.__gtmLoaded) location.reload(); else clearGa();
     }
     let c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (c) setChoice();
     if (c && c.analytics) load(); else if (c) clearGa(); else box.hidden = false;
     document.getElementById('ckYes').addEventListener('click', function () { save(true); });
     document.getElementById('ckNo').addEventListener('click', function () { save(false); });
-    document.getElementById('ckOpen').addEventListener('click', function (e) { e.preventDefault(); box.hidden = false; });
+    document.getElementById('ckClose').addEventListener('click', closeBox);
+    box.querySelector('.md-consent__overlay').addEventListener('click', closeBox);
+    ck.addEventListener('click', function (e) { e.preventDefault(); openBox(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeBox();
+      // dokler je ozadje zamegljeno, tipka Tab kroži samo po elementih v oknu
+      if (e.key === 'Tab' && root.classList.contains('ck-modal')) {
+        const f = [].filter.call(box.querySelectorAll('a[href], button'), n => n.getClientRects().length); if (!f.length) return;
+        const a = document.activeElement, first = f[0], last = f[f.length - 1];
+        if (!box.contains(a)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   })();
 </script>
 
