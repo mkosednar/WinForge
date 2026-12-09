@@ -167,7 +167,7 @@
   html.ck-modal .md-consent__overlay { display:block; position:fixed; inset:0; pointer-events:auto; cursor:default; background:rgba(4,7,5,.42); -webkit-backdrop-filter:blur(8px) saturate(.85); backdrop-filter:blur(8px) saturate(.85); animation:ck-fade .3s ease both; }
   html[data-md-color-scheme="default"].ck-modal .md-consent__overlay { background:rgba(235,240,237,.38); }
   @keyframes ck-fade { from { opacity:0; } to { opacity:1; } }
-  .md-consent__inner { position:relative; margin:0 max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) 0; pointer-events:auto; animation:ck-in .45s cubic-bezier(.22,.72,.24,1) both; }
+  .md-consent__inner { position:relative; margin:0 max(14px, env(safe-area-inset-right)) calc(max(14px, env(safe-area-inset-bottom)) + 48px) 0; pointer-events:auto; animation:ck-in .45s cubic-bezier(.22,.72,.24,1) both; }
   @keyframes ck-in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
   .md-consent__form { position:relative; box-sizing:border-box; width:min(440px, calc(100vw - 28px)); margin:0; padding:0; overflow:hidden; border:1px solid rgba(130,160,141,.24); border-radius:14px; background:#0b0e0c; color:#d9e1dc; box-shadow:0 24px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.035); font-size:14.4px; line-height:1.55; text-align:left; }
   .ck__bar { position:relative; display:flex; align-items:center; gap:7px; min-height:34px; padding:0 12px; border-bottom:1px solid rgba(255,255,255,.07); background:linear-gradient(180deg,#191e1b,#141815); }
@@ -193,7 +193,7 @@
   .ck__btn:focus-visible, .ck__close:focus-visible { outline:2px solid #55e895; outline-offset:2px; }
   @media (max-width: 600px) {
     .md-consent { left:0; right:0; }
-    .md-consent__inner { width:auto; margin:0 max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+    .md-consent__inner { width:auto; margin:0 max(14px, env(safe-area-inset-right)) calc(max(14px, env(safe-area-inset-bottom)) + 48px) max(14px, env(safe-area-inset-left)); }
     .md-consent__form { width:auto; max-width:none; }
     .ck__btn { flex:1 1 auto; min-height:42px; }
   }
