@@ -642,7 +642,7 @@
     }
     function save(v) {
       try { localStorage.setItem(KEY, JSON.stringify(v ? { analytics: true } : {})); } catch (e) {}
-      setChoice(); root.classList.remove('ck-modal'); box.hidden = true;
+      setChoice(); root.classList.remove('ck-modal', 'ck-first'); box.hidden = true;
       if (v) load(); else if (window.__gtmLoaded) location.reload(); else clearGa();
     }
     let c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
