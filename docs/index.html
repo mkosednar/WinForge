@@ -252,6 +252,70 @@
   .to-top svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   @media (prefers-reduced-motion: reduce) { .to-top { transition:none; } }
 </style>
+<style>
+  /* ==========================================================
+     Usklajeno z marko.kosednar.eu (ena družina strani)
+     Vir mer in barv: repozitorij marko.kosednar, docs/stylesheets/extra.css (žetoni --k-*, glava, .display, .avail, .window, .md-button, .sitefoot).
+     ========================================================== */
+  :root, html[data-md-color-scheme="slate"] { --muted:#95a499; --faint:#7d8c80; --line-strong:rgba(61,220,132,.38); --gutter:clamp(16px,3vw,40px); }
+  html[data-md-color-scheme="default"] {
+    --bg:#ffffff; --bg-alt:#f4f7f4; --surface:#f8faf8; --surface2:#f4f7f4; --border:rgba(14,143,80,.2); --line-strong:rgba(14,143,80,.38);
+    --text:#0f1a14; --muted:#55645a; --faint:#5f6d64; --accent:#0a7a45; --accent-rgb:10,122,69; --on-accent:#ffffff; --link:#0a7a45; --glass:rgba(255,255,255,.72);
+  }
+  :root { --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace; }
+
+  /* Glava: enak rob kot marko.kosednar.eu, ime v mono pisavi (18 px, 700) */
+  header .wrap { padding-left:max(var(--gutter), env(safe-area-inset-left)); padding-right:max(var(--gutter), env(safe-area-inset-right)); }
+  .brand { font:700 18px/1 var(--mono); letter-spacing:-.02em; }
+  .brand img { width:28px; height:28px; }
+  nav a { font:500 13.5px var(--mono); }
+
+  /* Naslovi: mono, kot na marko.kosednar.eu; h2 z zelenim »## « */
+  h1, h2, h3, .eyebrow, .stat strong { font-family:var(--mono); }
+  h1 { font-weight:700; letter-spacing:-.04em; }
+  h1 .grad { background:none; -webkit-background-clip:initial; background-clip:initial; color:#2bf08f;
+    text-shadow:0 0 .05em rgba(43,240,143,.55), 0 0 .16em rgba(43,240,143,.6), 0 0 .42em rgba(43,240,143,.45), 0 0 .95em rgba(43,240,143,.3); }
+  html[data-md-color-scheme="default"] h1 .grad { color:#0f9d58; text-shadow:none; }
+  h2 { font-weight:700; letter-spacing:-.04em; }
+  h2::before { content:"## "; color:var(--accent); font-weight:400; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.12em; }
+  .stat strong { font-weight:700; }
+
+  /* Značka in podnaslov */
+  .badge { padding:6px 19px; border-color:rgba(48,209,88,.38); background:rgba(48,209,88,.14); color:var(--text); font:600 14px var(--sans); }
+  .lead { color:var(--muted); }
+
+  /* Gumbi: mono, polmer 6 px, obrobljeni sekundarni (kot md-button) */
+  .btn { border-radius:6px; font:500 15px/1.3 var(--mono); padding:0 1.4em; background:transparent; border-color:var(--line-strong); }
+  .btn:hover { background:rgba(var(--accent-rgb),.1); color:var(--accent); transform:none; }
+  .btn.primary { box-shadow:none; color:var(--on-accent); }
+  .btn.primary:hover { background:#6af0a6; border-color:#6af0a6; color:#04130a; filter:none; }
+  html[data-md-color-scheme="default"] .btn.primary:hover { background:#08663a; border-color:#08663a; color:#fff; }
+
+  /* Terminalsko okno in kartice: polmer 8 px, naslov okna v mono */
+  .term { border-radius:8px; box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 24px 70px rgba(0,0,0,.6); }
+  .bar { padding:13px 16px; }
+  .bar span { font:12px var(--mono); color:#95a499; }
+  .card { border-radius:8px; }
+
+  /* Noga: kot marko.kosednar.eu, mono, avtorske pravice na sredini (dve vrstici), ikona piškotka desno */
+  footer { padding:17px 0 max(14px, env(safe-area-inset-bottom)); color:var(--faint); font:13.2px/1.6 var(--mono); letter-spacing:.04em; }
+  footer .wrap.foot { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; column-gap:1.5rem; max-width:none;
+    padding-left:max(var(--gutter), env(safe-area-inset-left)); padding-right:max(var(--gutter), env(safe-area-inset-right)); }
+  footer .foot__links { grid-column:1; justify-self:start; }
+  footer .foot__copy { grid-column:2; margin:0; text-align:center; }
+  footer .foot__copy > span { display:block; }
+  footer .foot__copy > span:first-child { color:var(--text); }
+  footer .foot__copy .sig { color:var(--faint); font-weight:400; }
+  footer .ckbtn { grid-column:3; justify-self:end; margin:0; }
+  @media (max-width: 600px) {
+    footer { font-size:12.4px; }
+    footer .wrap.foot { grid-template-columns:40px minmax(0,1fr) 40px; grid-template-areas:"links links links" ". copy ck"; column-gap:.5rem; row-gap:.6rem; }
+    footer .foot__links { grid-area:links; justify-self:center; }
+    footer .foot__copy { grid-area:copy; }
+    footer .ckbtn { grid-area:ck; }
+  }
+</style>
 </head>
 <body>
 <header>
@@ -508,9 +572,9 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="sig"><span data-sl>Izdelal Marko Kosednar · Sistemski inženir</span><span data-en>Made by Marko Kosednar · System Engineer</span></div>
-    <div>© 2026 Marko Kosednar · <a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a> · <a href="https://www.kosednar.eu/">kosednar.eu</a></div>
+  <div class="wrap foot">
+    <div class="foot__links"><a id="lic" href="#">MIT</a> · <a id="gh2" href="#">GitHub</a> · <a href="https://www.kosednar.eu/">kosednar.eu</a></div>
+    <p class="foot__copy"><span>© 2026 Marko Kosednar</span><span class="sig"><span data-sl>Izdelal Marko Kosednar · Sistemski inženir</span><span data-en>Made by Marko Kosednar · System Engineer</span></span></p>
     <button type="button" class="hbtn ckbtn ck" id="ckOpen" aria-haspopup="dialog" aria-controls="consent" aria-label="Nastavitve piškotkov / Cookie settings" title="Nastavitve piškotkov / Cookie settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.13-1.5-.27-.5-.87-.5-.87-.5h-2V9c0-1-1-1-1-1h-2V7c0-1-1-1-1-1h-1V4c0-1-1-1-1-1zm-2.5 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 1a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-5.5 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></button>
   </div>
 </footer>
