@@ -270,12 +270,9 @@
   .brand img { width:28px; height:28px; }
   nav a { font:500 13.5px var(--mono); }
 
-  /* Naslovi: mono, kot na marko.kosednar.eu; h2 z zelenim »## « */
-  h1, h2, h3, .eyebrow, .stat strong { font-family:var(--mono); }
-  h1 { font-weight:700; letter-spacing:-.04em; }
-  h1 .grad { background:none; -webkit-background-clip:initial; background-clip:initial; color:#2bf08f;
-    text-shadow:0 0 .05em rgba(43,240,143,.55), 0 0 .16em rgba(43,240,143,.6), 0 0 .42em rgba(43,240,143,.45), 0 0 .95em rgba(43,240,143,.3); }
-  html[data-md-color-scheme="default"] h1 .grad { color:#0f9d58; text-shadow:none; }
+  /* Podnaslovi: mono, kot na marko.kosednar.eu; h2 z zelenim »## « */
+  h2, h3, .eyebrow, .stat strong { font-family:var(--mono); }
+  /* Naslov WinForge ostane kot prej: preliv in pisava znamke */
   h2 { font-weight:700; letter-spacing:-.04em; }
   h2::before { content:"## "; color:var(--accent); font-weight:400; }
   .eyebrow { font-size:12px; font-weight:600; letter-spacing:.12em; }
