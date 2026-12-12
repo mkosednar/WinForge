@@ -167,6 +167,8 @@
   html.ck-modal .md-consent__overlay { display:block; position:fixed; inset:0; pointer-events:auto; cursor:default; background:rgba(4,7,5,.42); -webkit-backdrop-filter:blur(8px) saturate(.85); backdrop-filter:blur(8px) saturate(.85); animation:ck-fade .3s ease both; }
   html[data-md-color-scheme="default"].ck-modal .md-consent__overlay { background:rgba(235,240,237,.38); }
   @keyframes ck-fade { from { opacity:0; } to { opacity:1; } }
+  html.ck-first .md-consent__inner, html.ck-first .md-consent__overlay { animation:none; }
+  .md-consent__form:focus { outline:none; }
   .md-consent__inner { position:relative; margin:0 max(14px, env(safe-area-inset-right)) calc(max(14px, env(safe-area-inset-bottom)) + 48px) 0; pointer-events:auto; animation:ck-in .45s cubic-bezier(.22,.72,.24,1) both; }
   @keyframes ck-in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
   .md-consent__form { position:relative; box-sizing:border-box; width:min(440px, calc(100vw - 28px)); margin:0; padding:0; overflow:hidden; border:1px solid rgba(130,160,141,.24); border-radius:14px; background:#0b0e0c; color:#d9e1dc; box-shadow:0 24px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.035); font-size:14.4px; line-height:1.55; text-align:left; }
@@ -628,7 +630,9 @@
     function openBox() {
       const d = box.querySelector('.md-consent__inner');
       d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'ckTitle');
-      root.classList.add('ck-modal'); box.hidden = false; document.getElementById('ckYes').focus({ preventScroll: true });
+      root.classList.add('ck-modal'); box.hidden = false;
+      // kot marko.kosednar.eu: fokus na okno, ne na gumb (nobena izbira ni vnaprej izbrana)
+      const f = box.querySelector('.md-consent__form'); f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true });
     }
     function closeBox() {
       root.classList.remove('ck-modal');
@@ -643,7 +647,7 @@
     }
     let c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (c) setChoice();
-    if (c && c.analytics) load(); else if (c) clearGa(); else box.hidden = false;
+    if (c && c.analytics) load(); else if (c) clearGa(); else { root.classList.add('ck-first'); openBox(); } // prvi obisk: zamegljeno ozadje do izbire, kot marko.kosednar.eu
     document.getElementById('ckYes').addEventListener('click', function () { save(true); });
     document.getElementById('ckNo').addEventListener('click', function () { save(false); });
     document.getElementById('ckClose').addEventListener('click', closeBox);
