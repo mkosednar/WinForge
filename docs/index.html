@@ -204,6 +204,8 @@
     .ck__btn { flex:1 1 auto; min-height:42px; }
   }
   @media (prefers-reduced-motion: reduce) { .md-consent__inner, html.ck-modal .md-consent__overlay { animation:none; } }
+  /* namizje: okno piškotkov na sredini zaslona (zamegljeno ozadje ostane); telefon: spodaj čez širino */
+  @media (min-width: 601px) { .md-consent__inner { position:fixed; inset:0; margin:auto; width:fit-content; height:fit-content; max-width:calc(100vw - 28px); } }
   /* na ozkih telefonih ob odprti izbiri jezika skrij ime, da se gumbi ne prekrivajo */
   @media (max-width: 420px) { header .wrap:has(.langtoggle[data-open="true"]) .brand-name { display:none; } }
   /* Navodila za začetnike */
