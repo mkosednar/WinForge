@@ -142,10 +142,10 @@
   footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   footer .sig { color:var(--text); font-weight:600; }
   footer .wrap { align-items:center; }
-  footer .ckbtn { margin-left:auto; position:fixed; z-index:60; right:max(14px, env(safe-area-inset-right)); bottom:max(14px, env(safe-area-inset-bottom)); opacity:.5; transition:opacity .18s ease, color .18s, background-color .18s, border-color .18s; } /* vedno vidna, polprosojna; ob usmeritvi, fokusu ali odprtem oknu polno vidna */
+  footer .ckbtn { margin-left:auto; position:fixed; z-index:60; right:max(14px, env(safe-area-inset-right)); bottom:calc(max(14px, env(safe-area-inset-bottom)) + 82px); opacity:.35; transition:opacity .18s ease, color .18s, background-color .18s, border-color .18s; } /* vedno vidna, polprosojna; ob usmeritvi, fokusu ali odprtem oknu polno vidna */
   footer .ckbtn:is(:hover, :focus-visible, [aria-expanded="true"]) { opacity:1; }
   body:has(.md-consent:not([hidden])) footer .ckbtn { opacity:1; }
-  @media (hover: none) { footer .ckbtn { opacity:.65; } }
+  @media (hover: none) { footer .ckbtn { opacity:.5; } }
   @media print { footer .ckbtn { display:none; } }
   footer .ckbtn[hidden] { display:none; }
   body:has(.md-consent:not([hidden])) footer .ckbtn { background:rgba(var(--accent-rgb),.12); border-color:var(--accent); }
